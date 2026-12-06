@@ -1,0 +1,1413 @@
+{
+  "definitions": [
+    {
+      "constructors": [
+        {
+          "arguments": [
+            {
+              "binder": "explicit",
+              "name": "ψ",
+              "type": "Fin K → ℂ"
+            },
+            {
+              "binder": "explicit",
+              "name": "W",
+              "type": "ℂ"
+            },
+            {
+              "binder": "explicit",
+              "name": "A",
+              "type": "ℂ"
+            },
+            {
+              "binder": "explicit",
+              "name": "φ",
+              "type": "ℂ"
+            }
+          ],
+          "name": "OptionPricingMSARJ.IETState.mk",
+          "type": "{K : ℕ} → (Fin K → ℂ) → ℂ → ℂ → ℂ → OptionPricingMSARJ.IETState K"
+        }
+      ],
+      "fields": [
+        {
+          "binder": "explicit",
+          "name": "ψ",
+          "projection": "OptionPricingMSARJ.IETState.ψ",
+          "type": "Fin K → ℂ"
+        },
+        {
+          "binder": "explicit",
+          "name": "W",
+          "projection": "OptionPricingMSARJ.IETState.W",
+          "type": "ℂ"
+        },
+        {
+          "binder": "explicit",
+          "name": "A",
+          "projection": "OptionPricingMSARJ.IETState.A",
+          "type": "ℂ"
+        },
+        {
+          "binder": "explicit",
+          "name": "φ",
+          "projection": "OptionPricingMSARJ.IETState.φ",
+          "type": "ℂ"
+        }
+      ],
+      "kind": "structure",
+      "name": "OptionPricingMSARJ.IETState",
+      "type": "ℕ → Type"
+    },
+    {
+      "kind": "def",
+      "name": "OptionPricingMSARJ.affineCharFunc",
+      "type": "{K : ℕ} → ℂ → ℂ → (Fin K → ℂ) → (Fin K → ℂ) → (Fin K → ℂ) → ℂ → ℂ",
+      "value": "fun {K : ℕ} (φ Dfast : ℂ) (c ψ Y : Fin K → ℂ) (Vfast : ℂ) =>\n  Complex.exp (φ + ∑ j : Fin K, c j * ψ j * Y j + Dfast * Vfast)"
+    },
+    {
+      "kind": "def",
+      "name": "OptionPricingMSARJ.alpha0",
+      "type": "ℂ → ℂ → ℂ → ℂ",
+      "value": "fun (lamV μJ u : ℂ) => -(1 / 2) * (u ^ 2 + Complex.I * u) + lamV * OptionPricingMSARJ.psiJumpDown μJ u"
+    },
+    {
+      "kind": "def",
+      "name": "OptionPricingMSARJ.alpha0DE",
+      "type": "ℂ → ℂ → ℂ → ℂ → ℂ → ℂ",
+      "value": "fun (lamV μJ lamVUp μJUp u : ℂ) => OptionPricingMSARJ.alpha0 lamV μJ u + lamVUp * OptionPricingMSARJ.psiJumpUp μJUp u"
+    },
+    {
+      "kind": "def",
+      "name": "OptionPricingMSARJ.alpha1",
+      "type": "ℂ → ℂ → ℂ → ℂ → ℂ",
+      "value": "fun (ρ ν κ u : ℂ) => Complex.I * u * ρ * ν - κ"
+    },
+    {
+      "kind": "def",
+      "name": "OptionPricingMSARJ.alpha2",
+      "type": "ℂ → ℂ",
+      "value": "fun (ν : ℂ) => 1 / 2 * ν ^ 2"
+    },
+    {
+      "kind": "def",
+      "name": "OptionPricingMSARJ.batesVPRiccatiRHS",
+      "type": "ℂ → ℂ → ℂ → ℂ → ℂ → ℂ → ℂ → ℂ",
+      "value": "fun (lamV μJ ρ ν κ u D : ℂ) =>\n  -(1 / 2) * (u ^ 2 + Complex.I * u) + lamV * OptionPricingMSARJ.psiJumpDown μJ u + (Complex.I * u * ρ * ν - κ) * D +\n    1 / 2 * ν ^ 2 * D ^ 2"
+    },
+    {
+      "kind": "def",
+      "name": "OptionPricingMSARJ.betaOfH",
+      "type": "ℝ → ℝ",
+      "value": "fun (H : ℝ) => 1 / 2 - H"
+    },
+    {
+      "kind": "def",
+      "name": "OptionPricingMSARJ.callPayoff",
+      "type": "ℝ → ℝ → ℝ",
+      "value": "fun (K x : ℝ) => max (x - K) 0"
+    },
+    {
+      "kind": "def",
+      "name": "OptionPricingMSARJ.callPrice",
+      "type": "{Ω : Type u_1} → [inst : MeasurableSpace Ω] → MeasureTheory.Measure Ω → (Ω → ℝ) → ℝ → ℝ",
+      "value": "fun {Ω : Type u_1} [MeasurableSpace Ω] (μ : MeasureTheory.Measure Ω) (F : Ω → ℝ) (K : ℝ) =>\n  ∫ (ω : Ω), OptionPricingMSARJ.callPayoff K (F ω) ∂μ"
+    },
+    {
+      "kind": "def",
+      "name": "OptionPricingMSARJ.cirFastD",
+      "type": "ℂ → ℂ → ℂ → ℂ → ℂ → ℂ → ℂ → ℂ",
+      "value": "fun (lamV μJ ρ ν γFast u τ : ℂ) =>\n  have bf := γFast - Complex.I * u * ρ * ν;\n  have df := OptionPricingMSARJ.principalSqrtPosRe (bf ^ 2 - 2 * ν ^ 2 * OptionPricingMSARJ.alpha0 lamV μJ u);\n  have gf := (bf - df) / (bf + df);\n  have e := Complex.exp (-df * τ);\n  (bf - df) / ν ^ 2 * ((1 - e) / (1 - gf * e))"
+    },
+    {
+      "kind": "def",
+      "name": "OptionPricingMSARJ.cosSumPrice",
+      "type": "{N K : ℕ} →\n  (Fin N → ℝ) → (Fin N → ℂ) → (Fin N → ℂ) → (Fin N → ℂ) → (Fin K → ℂ) → (Fin N → Fin K → ℂ) → (Fin K → ℝ) → ℝ → ℝ",
+      "value": "fun {N K : ℕ} (v : Fin N → ℝ) (phase φ Dfast : Fin N → ℂ) (c : Fin K → ℂ) (ψ : Fin N → Fin K → ℂ) (Y : Fin K → ℝ)\n    (Vfast : ℝ) =>\n  ∑ m : Fin N,\n    v m * (phase m * OptionPricingMSARJ.affineCharFunc (φ m) (Dfast m) c (ψ m) (fun (j : Fin K) => ↑(Y j)) ↑Vfast).re",
+      "value_typed": "fun {N K : ℕ} (v : Fin N → ℝ) (phase φ Dfast : Fin N → ℂ) (c : Fin K → ℂ) (ψ : Fin N → Fin K → ℂ) (Y : Fin K → ℝ)\n    (Vfast : ℝ) =>\n  ∑ m : Fin N,\n    v m *\n      (phase m *\n          OptionPricingMSARJ.affineCharFunc (φ m) (Dfast m) c (ψ m) (fun (j : Fin K) => (↑(Y j) : ℂ)) (↑Vfast : ℂ)).re"
+    },
+    {
+      "kind": "def",
+      "name": "OptionPricingMSARJ.exactKernel",
+      "type": "ℝ → ℝ → ℝ",
+      "value": "fun (H t : ℝ) => t ^ (H - 1 / 2) / Real.Gamma (H + 1 / 2)"
+    },
+    {
+      "kind": "def",
+      "name": "OptionPricingMSARJ.expJumpDensity",
+      "type": "ℝ → ℝ → ℝ",
+      "value": "fun (μ x : ℝ) => 1 / μ * Real.exp (-(1 / μ) * x)"
+    },
+    {
+      "kind": "def",
+      "name": "OptionPricingMSARJ.hestonRiccatiRHS",
+      "type": "ℂ → ℂ → ℂ → ℂ → ℂ → ℂ",
+      "value": "fun (ρ ν κ u D : ℂ) => -(1 / 2) * (u ^ 2 + Complex.I * u) + (Complex.I * u * ρ * ν - κ) * D + 1 / 2 * ν ^ 2 * D ^ 2"
+    },
+    {
+      "kind": "def",
+      "name": "OptionPricingMSARJ.ietAmplification",
+      "type": "ℝ → ℂ → ℂ",
+      "value": "fun (z : ℝ) (ζ : ℂ) =>\n  (↑(Real.exp (-z)) + ζ * ↑(OptionPricingMSARJ.phi1 z - OptionPricingMSARJ.phi2 z)) /\n    (1 - ζ * ↑(OptionPricingMSARJ.phi2 z))",
+      "value_typed": "fun (z : ℝ) (ζ : ℂ) =>\n  ((↑(Real.exp (-z)) : ℂ) + ζ * (↑(OptionPricingMSARJ.phi1 z - OptionPricingMSARJ.phi2 z) : ℂ)) /\n    (1 - ζ * (↑(OptionPricingMSARJ.phi2 z) : ℂ))"
+    },
+    {
+      "kind": "def",
+      "name": "OptionPricingMSARJ.ietGamma",
+      "type": "{K : ℕ} → (Fin K → ℝ) → (Fin K → ℝ) → ℝ → ℝ",
+      "value": "fun {K : ℕ} (c lam : Fin K → ℝ) (dt : ℝ) => ∑ j : Fin K, c j * OptionPricingMSARJ.ietW2 dt (lam j)"
+    },
+    {
+      "kind": "def",
+      "name": "OptionPricingMSARJ.ietInitState",
+      "type": "(K : ℕ) → ℂ → ℂ → ℂ → OptionPricingMSARJ.IETState K",
+      "value": "fun (K : ℕ) (lamV μJ u : ℂ) => { ψ := 0, W := 0, A := OptionPricingMSARJ.alpha0 lamV μJ u, φ := 0 }"
+    },
+    {
+      "equations": [
+        {
+          "name": "OptionPricingMSARJ.ietRun.eq_1",
+          "statement": "∀ {K : ℕ} (c lam : Fin K → ℝ) (vBase lamV μJ ρ ν κ θ u : ℂ) (dt : ℕ → ℝ), OptionPricingMSARJ.ietRun c lam vBase lamV μJ ρ ν κ θ u dt 0 = OptionPricingMSARJ.ietInitState K lamV μJ u"
+        },
+        {
+          "name": "OptionPricingMSARJ.ietRun.eq_2",
+          "statement": "∀ {K : ℕ} (c lam : Fin K → ℝ) (vBase lamV μJ ρ ν κ θ u : ℂ) (dt : ℕ → ℝ) (j : ℕ), OptionPricingMSARJ.ietRun c lam vBase lamV μJ ρ ν κ θ u dt j.succ = OptionPricingMSARJ.ietStep c lam vBase lamV μJ ρ ν κ θ u (dt j) (OptionPricingMSARJ.ietRun c lam vBase lamV μJ ρ ν κ θ u dt j)"
+        }
+      ],
+      "kind": "def",
+      "name": "OptionPricingMSARJ.ietRun",
+      "type": "{K : ℕ} → (Fin K → ℝ) → (Fin K → ℝ) → ℂ → ℂ → ℂ → ℂ → ℂ → ℂ → ℂ → ℂ → (ℕ → ℝ) → ℕ → OptionPricingMSARJ.IETState K",
+      "value": "fun {K : ℕ} (c lam : Fin K → ℝ) (vBase lamV μJ ρ ν κ θ u : ℂ) (dt : ℕ → ℝ) (x : ℕ) =>\n  Nat.brecOn x (OptionPricingMSARJ.ietRun._f c lam vBase lamV μJ ρ ν κ θ u dt)"
+    },
+    {
+      "equations": [
+        {
+          "name": "OptionPricingMSARJ.ietStep.eq_1",
+          "statement": "∀ {K : ℕ} (c lam : Fin K → ℝ) (vBase lamV μJ ρ ν κ θ u : ℂ) (dt : ℝ) (st : OptionPricingMSARJ.IETState K), OptionPricingMSARJ.ietStep c lam vBase lamV μJ ρ ν κ θ u dt st = { ψ := fun (j : Fin K) => (↑(Real.exp (-lam j * dt)) : ℂ) * st.ψ j + (↑(OptionPricingMSARJ.ietW1 dt (lam j)) : ℂ) * st.A + (↑(OptionPricingMSARJ.ietW2 dt (lam j)) : ℂ) * (OptionPricingMSARJ.alpha0 lamV μJ u + OptionPricingMSARJ.alpha1 ρ ν κ u * (2 * (∑ j : Fin K, (↑(c j) : ℂ) * (↑(Real.exp (-lam j * dt)) : ℂ) * st.ψ j + (∑ j : Fin K, (↑(c j) : ℂ) * (↑(OptionPricingMSARJ.ietW1 dt (lam j)) : ℂ)) * st.A + (↑(OptionPricingMSARJ.ietGamma c lam dt) : ℂ) * OptionPricingMSARJ.alpha0 lamV μJ u) / (1 - (↑(OptionPricingMSARJ.ietGamma c lam dt) : ℂ) * OptionPricingMSARJ.alpha1 ρ ν κ u + OptionPricingMSARJ.principalSqrtPosRe ((1 - (↑(OptionPricingMSARJ.ietGamma c lam dt) : ℂ) * OptionPricingMSARJ.alpha1 ρ ν κ u) ^ 2 - 4 * ((↑(OptionPricingMSARJ.ietGamma c lam dt) : ℂ) * OptionPricingMSARJ.alpha2 ν) * (∑ j : Fin K, (↑(c j) : ℂ) * (↑(Real.exp (-lam j * dt)) : ℂ) * st.ψ j + (∑ j : Fin K, (↑(c j) : ℂ) * (↑(OptionPricingMSARJ.ietW1 dt (lam j)) : ℂ)) * st.A + (↑(OptionPricingMSARJ.ietGamma c lam dt) : ℂ) * OptionPricingMSARJ.alpha0 lamV μJ u)))) + OptionPricingMSARJ.alpha2 ν * (2 * (∑ j : Fin K, (↑(c j) : ℂ) * (↑(Real.exp (-lam j * dt)) : ℂ) * st.ψ j + (∑ j : Fin K, (↑(c j) : ℂ) * (↑(OptionPricingMSARJ.ietW1 dt (lam j)) : ℂ)) * st.A + (↑(OptionPricingMSARJ.ietGamma c lam dt) : ℂ) * OptionPricingMSARJ.alpha0 lamV μJ u) / (1 - (↑(OptionPricingMSARJ.ietGamma c lam dt) : ℂ) * OptionPricingMSARJ.alpha1 ρ ν κ u + OptionPricingMSARJ.principalSqrtPosRe ((1 - (↑(OptionPricingMSARJ.ietGamma c lam dt) : ℂ) * OptionPricingMSARJ.alpha1 ρ ν κ u) ^ 2 - 4 * ((↑(OptionPricingMSARJ.ietGamma c lam dt) : ℂ) * OptionPricingMSARJ.alpha2 ν) * (∑ j : Fin K, (↑(c j) : ℂ) * (↑(Real.exp (-lam j * dt)) : ℂ) * st.ψ j + (∑ j : Fin K, (↑(c j) : ℂ) * (↑(OptionPricingMSARJ.ietW1 dt (lam j)) : ℂ)) * st.A + (↑(OptionPricingMSARJ.ietGamma c lam dt) : ℂ) * OptionPricingMSARJ.alpha0 lamV μJ u)))) ^ 2), W := 2 * (∑ j : Fin K, (↑(c j) : ℂ) * (↑(Real.exp (-lam j * dt)) : ℂ) * st.ψ j + (∑ j : Fin K, (↑(c j) : ℂ) * (↑(OptionPricingMSARJ.ietW1 dt (lam j)) : ℂ)) * st.A + (↑(OptionPricingMSARJ.ietGamma c lam dt) : ℂ) * OptionPricingMSARJ.alpha0 lamV μJ u) / (1 - (↑(OptionPricingMSARJ.ietGamma c lam dt) : ℂ) * OptionPricingMSARJ.alpha1 ρ ν κ u + OptionPricingMSARJ.principalSqrtPosRe ((1 - (↑(OptionPricingMSARJ.ietGamma c lam dt) : ℂ) * OptionPricingMSARJ.alpha1 ρ ν κ u) ^ 2 - 4 * ((↑(OptionPricingMSARJ.ietGamma c lam dt) : ℂ) * OptionPricingMSARJ.alpha2 ν) * (∑ j : Fin K, (↑(c j) : ℂ) * (↑(Real.exp (-lam j * dt)) : ℂ) * st.ψ j + (∑ j : Fin K, (↑(c j) : ℂ) * (↑(OptionPricingMSARJ.ietW1 dt (lam j)) : ℂ)) * st.A + (↑(OptionPricingMSARJ.ietGamma c lam dt) : ℂ) * OptionPricingMSARJ.alpha0 lamV μJ u))), A := OptionPricingMSARJ.alpha0 lamV μJ u + OptionPricingMSARJ.alpha1 ρ ν κ u * (2 * (∑ j : Fin K, (↑(c j) : ℂ) * (↑(Real.exp (-lam j * dt)) : ℂ) * st.ψ j + (∑ j : Fin K, (↑(c j) : ℂ) * (↑(OptionPricingMSARJ.ietW1 dt (lam j)) : ℂ)) * st.A + (↑(OptionPricingMSARJ.ietGamma c lam dt) : ℂ) * OptionPricingMSARJ.alpha0 lamV μJ u) / (1 - (↑(OptionPricingMSARJ.ietGamma c lam dt) : ℂ) * OptionPricingMSARJ.alpha1 ρ ν κ u + OptionPricingMSARJ.principalSqrtPosRe ((1 - (↑(OptionPricingMSARJ.ietGamma c lam dt) : ℂ) * OptionPricingMSARJ.alpha1 ρ ν κ u) ^ 2 - 4 * ((↑(OptionPricingMSARJ.ietGamma c lam dt) : ℂ) * OptionPricingMSARJ.alpha2 ν) * (∑ j : Fin K, (↑(c j) : ℂ) * (↑(Real.exp (-lam j * dt)) : ℂ) * st.ψ j + (∑ j : Fin K, (↑(c j) : ℂ) * (↑(OptionPricingMSARJ.ietW1 dt (lam j)) : ℂ)) * st.A + (↑(OptionPricingMSARJ.ietGamma c lam dt) : ℂ) * OptionPricingMSARJ.alpha0 lamV μJ u)))) + OptionPricingMSARJ.alpha2 ν * (2 * (∑ j : Fin K, (↑(c j) : ℂ) * (↑(Real.exp (-lam j * dt)) : ℂ) * st.ψ j + (∑ j : Fin K, (↑(c j) : ℂ) * (↑(OptionPricingMSARJ.ietW1 dt (lam j)) : ℂ)) * st.A + (↑(OptionPricingMSARJ.ietGamma c lam dt) : ℂ) * OptionPricingMSARJ.alpha0 lamV μJ u) / (1 - (↑(OptionPricingMSARJ.ietGamma c lam dt) : ℂ) * OptionPricingMSARJ.alpha1 ρ ν κ u + OptionPricingMSARJ.principalSqrtPosRe ((1 - (↑(OptionPricingMSARJ.ietGamma c lam dt) : ℂ) * OptionPricingMSARJ.alpha1 ρ ν κ u) ^ 2 - 4 * ((↑(OptionPricingMSARJ.ietGamma c lam dt) : ℂ) * OptionPricingMSARJ.alpha2 ν) * (∑ j : Fin K, (↑(c j) : ℂ) * (↑(Real.exp (-lam j * dt)) : ℂ) * st.ψ j + (∑ j : Fin K, (↑(c j) : ℂ) * (↑(OptionPricingMSARJ.ietW1 dt (lam j)) : ℂ)) * st.A + (↑(OptionPricingMSARJ.ietGamma c lam dt) : ℂ) * OptionPricingMSARJ.alpha0 lamV μJ u)))) ^ 2, φ := st.φ + (↑(dt / 2) : ℂ) * (vBase * (st.A + (OptionPricingMSARJ.alpha0 lamV μJ u + OptionPricingMSARJ.alpha1 ρ ν κ u * (2 * (∑ j : Fin K, (↑(c j) : ℂ) * (↑(Real.exp (-lam j * dt)) : ℂ) * st.ψ j + (∑ j : Fin K, (↑(c j) : ℂ) * (↑(OptionPricingMSARJ.ietW1 dt (lam j)) : ℂ)) * st.A + (↑(OptionPricingMSARJ.ietGamma c lam dt) : ℂ) * OptionPricingMSARJ.alpha0 lamV μJ u) / (1 - (↑(OptionPricingMSARJ.ietGamma c lam dt) : ℂ) * OptionPricingMSARJ.alpha1 ρ ν κ u + OptionPricingMSARJ.principalSqrtPosRe ((1 - (↑(OptionPricingMSARJ.ietGamma c lam dt) : ℂ) * OptionPricingMSARJ.alpha1 ρ ν κ u) ^ 2 - 4 * ((↑(OptionPricingMSARJ.ietGamma c lam dt) : ℂ) * OptionPricingMSARJ.alpha2 ν) * (∑ j : Fin K, (↑(c j) : ℂ) * (↑(Real.exp (-lam j * dt)) : ℂ) * st.ψ j + (∑ j : Fin K, (↑(c j) : ℂ) * (↑(OptionPricingMSARJ.ietW1 dt (lam j)) : ℂ)) * st.A + (↑(OptionPricingMSARJ.ietGamma c lam dt) : ℂ) * OptionPricingMSARJ.alpha0 lamV μJ u)))) + OptionPricingMSARJ.alpha2 ν * (2 * (∑ j : Fin K, (↑(c j) : ℂ) * (↑(Real.exp (-lam j * dt)) : ℂ) * st.ψ j + (∑ j : Fin K, (↑(c j) : ℂ) * (↑(OptionPricingMSARJ.ietW1 dt (lam j)) : ℂ)) * st.A + (↑(OptionPricingMSARJ.ietGamma c lam dt) : ℂ) * OptionPricingMSARJ.alpha0 lamV μJ u) / (1 - (↑(OptionPricingMSARJ.ietGamma c lam dt) : ℂ) * OptionPricingMSARJ.alpha1 ρ ν κ u + OptionPricingMSARJ.principalSqrtPosRe ((1 - (↑(OptionPricingMSARJ.ietGamma c lam dt) : ℂ) * OptionPricingMSARJ.alpha1 ρ ν κ u) ^ 2 - 4 * ((↑(OptionPricingMSARJ.ietGamma c lam dt) : ℂ) * OptionPricingMSARJ.alpha2 ν) * (∑ j : Fin K, (↑(c j) : ℂ) * (↑(Real.exp (-lam j * dt)) : ℂ) * st.ψ j + (∑ j : Fin K, (↑(c j) : ℂ) * (↑(OptionPricingMSARJ.ietW1 dt (lam j)) : ℂ)) * st.A + (↑(OptionPricingMSARJ.ietGamma c lam dt) : ℂ) * OptionPricingMSARJ.alpha0 lamV μJ u)))) ^ 2)) + κ * θ * (st.W + 2 * (∑ j : Fin K, (↑(c j) : ℂ) * (↑(Real.exp (-lam j * dt)) : ℂ) * st.ψ j + (∑ j : Fin K, (↑(c j) : ℂ) * (↑(OptionPricingMSARJ.ietW1 dt (lam j)) : ℂ)) * st.A + (↑(OptionPricingMSARJ.ietGamma c lam dt) : ℂ) * OptionPricingMSARJ.alpha0 lamV μJ u) / (1 - (↑(OptionPricingMSARJ.ietGamma c lam dt) : ℂ) * OptionPricingMSARJ.alpha1 ρ ν κ u + OptionPricingMSARJ.principalSqrtPosRe ((1 - (↑(OptionPricingMSARJ.ietGamma c lam dt) : ℂ) * OptionPricingMSARJ.alpha1 ρ ν κ u) ^ 2 - 4 * ((↑(OptionPricingMSARJ.ietGamma c lam dt) : ℂ) * OptionPricingMSARJ.alpha2 ν) * (∑ j : Fin K, (↑(c j) : ℂ) * (↑(Real.exp (-lam j * dt)) : ℂ) * st.ψ j + (∑ j : Fin K, (↑(c j) : ℂ) * (↑(OptionPricingMSARJ.ietW1 dt (lam j)) : ℂ)) * st.A + (↑(OptionPricingMSARJ.ietGamma c lam dt) : ℂ) * OptionPricingMSARJ.alpha0 lamV μJ u))))) }"
+        }
+      ],
+      "kind": "def",
+      "name": "OptionPricingMSARJ.ietStep",
+      "type": "{K : ℕ} →\n  (Fin K → ℝ) →\n    (Fin K → ℝ) → ℂ → ℂ → ℂ → ℂ → ℂ → ℂ → ℂ → ℂ → ℝ → OptionPricingMSARJ.IETState K → OptionPricingMSARJ.IETState K",
+      "value": "fun {K : ℕ} (c lam : Fin K → ℝ) (vBase lamV μJ ρ ν κ θ u : ℂ) (dt : ℝ) (st : OptionPricingMSARJ.IETState K) =>\n  have α0 := OptionPricingMSARJ.alpha0 lamV μJ u;\n  have α1 := OptionPricingMSARJ.alpha1 ρ ν κ u;\n  have α2 := OptionPricingMSARJ.alpha2 ν;\n  have g := ↑(OptionPricingMSARJ.ietGamma c lam dt);\n  have bRhs :=\n    ∑ j : Fin K, ↑(c j) * ↑(Real.exp (-lam j * dt)) * st.ψ j +\n      (∑ j : Fin K, ↑(c j) * ↑(OptionPricingMSARJ.ietW1 dt (lam j))) * st.A;\n  have aQ := g * α2;\n  have qLin := 1 - g * α1;\n  have cRhs := bRhs + g * α0;\n  have disc := OptionPricingMSARJ.principalSqrtPosRe (qLin ^ 2 - 4 * aQ * cRhs);\n  have wNext := 2 * cRhs / (qLin + disc);\n  have aNext := α0 + α1 * wNext + α2 * wNext ^ 2;\n  have ψNext := fun (j : Fin K) =>\n    ↑(Real.exp (-lam j * dt)) * st.ψ j + ↑(OptionPricingMSARJ.ietW1 dt (lam j)) * st.A +\n      ↑(OptionPricingMSARJ.ietW2 dt (lam j)) * aNext;\n  have φNext := st.φ + ↑(dt / 2) * (vBase * (st.A + aNext) + κ * θ * (st.W + wNext));\n  { ψ := ψNext, W := wNext, A := aNext, φ := φNext }",
+      "value_typed": "fun {K : ℕ} (c lam : Fin K → ℝ) (vBase lamV μJ ρ ν κ θ u : ℂ) (dt : ℝ) (st : OptionPricingMSARJ.IETState K) =>\n  have α0 := OptionPricingMSARJ.alpha0 lamV μJ u;\n  have α1 := OptionPricingMSARJ.alpha1 ρ ν κ u;\n  have α2 := OptionPricingMSARJ.alpha2 ν;\n  have g := (↑(OptionPricingMSARJ.ietGamma c lam dt) : ℂ);\n  have bRhs :=\n    ∑ j : Fin K, (↑(c j) : ℂ) * (↑(Real.exp (-lam j * dt)) : ℂ) * st.ψ j +\n      (∑ j : Fin K, (↑(c j) : ℂ) * (↑(OptionPricingMSARJ.ietW1 dt (lam j)) : ℂ)) * st.A;\n  have aQ := g * α2;\n  have qLin := 1 - g * α1;\n  have cRhs := bRhs + g * α0;\n  have disc := OptionPricingMSARJ.principalSqrtPosRe (qLin ^ 2 - 4 * aQ * cRhs);\n  have wNext := 2 * cRhs / (qLin + disc);\n  have aNext := α0 + α1 * wNext + α2 * wNext ^ 2;\n  have ψNext := fun (j : Fin K) =>\n    (↑(Real.exp (-lam j * dt)) : ℂ) * st.ψ j + (↑(OptionPricingMSARJ.ietW1 dt (lam j)) : ℂ) * st.A +\n      (↑(OptionPricingMSARJ.ietW2 dt (lam j)) : ℂ) * aNext;\n  have φNext := st.φ + (↑(dt / 2) : ℂ) * (vBase * (st.A + aNext) + κ * θ * (st.W + wNext));\n  { ψ := ψNext, W := wNext, A := aNext, φ := φNext }"
+    },
+    {
+      "kind": "def",
+      "name": "OptionPricingMSARJ.ietW1",
+      "type": "ℝ → ℝ → ℝ",
+      "value": "fun (dt lam : ℝ) => dt * (OptionPricingMSARJ.phi1 (lam * dt) - OptionPricingMSARJ.phi2 (lam * dt))"
+    },
+    {
+      "kind": "def",
+      "name": "OptionPricingMSARJ.ietW2",
+      "type": "ℝ → ℝ → ℝ",
+      "value": "fun (dt lam : ℝ) => dt * OptionPricingMSARJ.phi2 (lam * dt)"
+    },
+    {
+      "kind": "def",
+      "name": "OptionPricingMSARJ.ietZeroState",
+      "type": "(K : ℕ) → OptionPricingMSARJ.IETState K",
+      "value": "fun (K : ℕ) => { ψ := 0, W := 0, A := 0, φ := 0 }"
+    },
+    {
+      "kind": "def",
+      "name": "OptionPricingMSARJ.itoDriftResidual",
+      "type": "{K : ℕ} →\n  (Fin K → ℂ) →\n    (Fin K → ℂ) → (Fin K → ℂ) → (Fin K → ℂ) → (Fin K → ℂ) → ℂ → ℂ → ℂ → ℂ → ℂ → ℂ → ℂ → ℂ → ℂ → ℂ → ℂ → ℂ → ℂ → ℂ",
+      "value": "fun {K : ℕ} (c lam Y ψ dψ : Fin K → ℂ) (vBase Vfast Dfast dDfast dphi lamV μJ ρ ν κ θ γFast u : ℂ) =>\n  have Vrough := vBase + ∑ j : Fin K, c j * Y j;\n  have W := OptionPricingMSARJ.weightedSum c ψ;\n  -dphi - ∑ j : Fin K, c j * dψ j * Y j - dDfast * Vfast + OptionPricingMSARJ.alpha0 lamV μJ u * (Vrough + Vfast) +\n              ∑ j : Fin K, c j * ψ j * (-lam j * Y j - κ * (Vrough - θ)) +\n            Complex.I * u * ρ * ν * W * Vrough +\n          1 / 2 * ν ^ 2 * W ^ 2 * Vrough +\n        Dfast * (-γFast * Vfast) +\n      Complex.I * u * ρ * ν * Dfast * Vfast +\n    1 / 2 * ν ^ 2 * Dfast ^ 2 * Vfast"
+    },
+    {
+      "kind": "def",
+      "name": "OptionPricingMSARJ.itoDriftResidualDE",
+      "type": "{K : ℕ} →\n  (Fin K → ℂ) →\n    (Fin K → ℂ) →\n      (Fin K → ℂ) → (Fin K → ℂ) → (Fin K → ℂ) → ℂ → ℂ → ℂ → ℂ → ℂ → ℂ → ℂ → ℂ → ℂ → ℂ → ℂ → ℂ → ℂ → ℂ → ℂ → ℂ",
+      "value": "fun {K : ℕ} (c lam Y ψ dψ : Fin K → ℂ) (vBase Vfast Dfast dDfast dphi lamV μJ lamVUp μJUp ρ ν κ θ γFast u : ℂ) =>\n  have Vrough := vBase + ∑ j : Fin K, c j * Y j;\n  have W := OptionPricingMSARJ.weightedSum c ψ;\n  -dphi - ∑ j : Fin K, c j * dψ j * Y j - dDfast * Vfast +\n                OptionPricingMSARJ.alpha0DE lamV μJ lamVUp μJUp u * (Vrough + Vfast) +\n              ∑ j : Fin K, c j * ψ j * (-lam j * Y j - κ * (Vrough - θ)) +\n            Complex.I * u * ρ * ν * W * Vrough +\n          1 / 2 * ν ^ 2 * W ^ 2 * Vrough +\n        Dfast * (-γFast * Vfast) +\n      Complex.I * u * ρ * ν * Dfast * Vfast +\n    1 / 2 * ν ^ 2 * Dfast ^ 2 * Vfast"
+    },
+    {
+      "kind": "def",
+      "name": "OptionPricingMSARJ.kappaDown",
+      "type": "ℂ → ℂ",
+      "value": "fun (μJ : ℂ) => -μJ / (1 + μJ)"
+    },
+    {
+      "kind": "def",
+      "name": "OptionPricingMSARJ.kappaUp",
+      "type": "ℂ → ℂ",
+      "value": "fun (μJUp : ℂ) => μJUp / (1 - μJUp)"
+    },
+    {
+      "kind": "def",
+      "name": "OptionPricingMSARJ.kernelLift",
+      "type": "ℕ → ℝ → ℝ → ℝ → ℝ → ℝ",
+      "value": "fun (K : ℕ) (s0 h H t : ℝ) =>\n  ∑ j : Fin K, OptionPricingMSARJ.liftWeight s0 h H ↑j * Real.exp (-OptionPricingMSARJ.liftRate s0 h H ↑j * t)",
+      "value_typed": "fun (K : ℕ) (s0 h H t : ℝ) =>\n  ∑ j : Fin K,\n    OptionPricingMSARJ.liftWeight s0 h H (↑j : ℕ) * Real.exp (-OptionPricingMSARJ.liftRate s0 h H (↑j : ℕ) * t)"
+    },
+    {
+      "cast_targets": [
+        "Nat.cast : ℕ → ℝ"
+      ],
+      "kind": "def",
+      "name": "OptionPricingMSARJ.liftRate",
+      "type": "ℝ → ℝ → ℝ → ℕ → ℝ",
+      "value": "fun (s0 h H : ℝ) (x : ℕ) =>\n  match x with\n  | 0 =>\n    have β := OptionPricingMSARJ.betaOfH H;\n    Real.exp s0 * ((1 - Real.exp (-β * h)) / (1 - Real.exp (-(β + 1) * h)))\n  | j.succ => Real.exp (s0 + ↑(j + 1) * h)",
+      "value_typed": "fun (s0 h H : ℝ) (x : ℕ) =>\n  match x with\n  | 0 =>\n    have β := OptionPricingMSARJ.betaOfH H;\n    Real.exp s0 * ((1 - Real.exp (-β * h)) / (1 - Real.exp (-(β + 1) * h)))\n  | j.succ => Real.exp (s0 + (↑(j + 1) : ℝ) * h)"
+    },
+    {
+      "cast_targets": [
+        "Nat.cast : ℕ → ℝ"
+      ],
+      "kind": "def",
+      "name": "OptionPricingMSARJ.liftWeight",
+      "type": "ℝ → ℝ → ℝ → ℕ → ℝ",
+      "value": "fun (s0 h H : ℝ) (x : ℕ) =>\n  match x with\n  | 0 =>\n    have β := OptionPricingMSARJ.betaOfH H;\n    Real.sin (Real.pi * β) / Real.pi * (h * Real.exp (β * s0) / (1 - Real.exp (-β * h)))\n  | j.succ =>\n    have β := OptionPricingMSARJ.betaOfH H;\n    Real.sin (Real.pi * β) / Real.pi * h * Real.exp (β * (s0 + ↑(j + 1) * h))",
+      "value_typed": "fun (s0 h H : ℝ) (x : ℕ) =>\n  match x with\n  | 0 =>\n    have β := OptionPricingMSARJ.betaOfH H;\n    Real.sin (Real.pi * β) / Real.pi * (h * Real.exp (β * s0) / (1 - Real.exp (-β * h)))\n  | j.succ =>\n    have β := OptionPricingMSARJ.betaOfH H;\n    Real.sin (Real.pi * β) / Real.pi * h * Real.exp (β * (s0 + (↑(j + 1) : ℝ) * h))"
+    },
+    {
+      "kind": "def",
+      "name": "OptionPricingMSARJ.mvDeltaConstIntensity",
+      "type": "ℝ → ℝ → ℝ → ℝ → ℝ → ℝ → ℝ → ℝ → ℝ → ℝ",
+      "value": "fun (F V CF vegaRough ρ ν lam0 EjC Ej2 : ℝ) =>\n  (CF * F ^ 2 * V + ρ * ν * F * V * vegaRough + F * lam0 * EjC) / (F ^ 2 * V + F ^ 2 * lam0 * Ej2)"
+    },
+    {
+      "kind": "def",
+      "name": "OptionPricingMSARJ.mvDeltaFast",
+      "type": "ℝ → ℝ → ℝ → ℝ → ℝ → ℝ → ℝ → ℝ → ℝ",
+      "value": "fun (F CF vegaFast ρ ν lamV EjC Ej2 : ℝ) => (CF + ρ * ν / F * vegaFast + lamV / F * EjC) / (1 + lamV * Ej2)"
+    },
+    {
+      "kind": "def",
+      "name": "OptionPricingMSARJ.mvDeltaRaw",
+      "type": "ℝ → ℝ → ℝ → ℝ → ℝ → ℝ → ℝ → ℝ → ℝ → ℝ → ℝ → ℝ",
+      "value": "fun (F Vrough Vfast CF vegaRough vegaFast ρ ν lamV EjC Ej2 : ℝ) =>\n  OptionPricingMSARJ.quadCovCF F Vrough Vfast CF vegaRough vegaFast ρ ν lamV EjC /\n    OptionPricingMSARJ.quadCovFF F Vrough Vfast lamV Ej2"
+    },
+    {
+      "kind": "def",
+      "name": "OptionPricingMSARJ.mvDeltaRawY",
+      "type": "{K : ℕ} → ℝ → ℝ → ℝ → ℝ → (Fin K → ℝ) → ℝ → ℝ → ℝ → ℝ → ℝ → ℝ → ℝ",
+      "value": "fun {K : ℕ} (F Vrough Vfast CF : ℝ) (dCY : Fin K → ℝ) (vegaFast ρ ν lamV EjC Ej2 : ℝ) =>\n  OptionPricingMSARJ.mvDeltaRaw F Vrough Vfast CF (OptionPricingMSARJ.vegaRoughSum dCY) vegaFast ρ ν lamV EjC Ej2"
+    },
+    {
+      "kind": "def",
+      "name": "OptionPricingMSARJ.mvDeltaRough",
+      "type": "ℝ → ℝ → ℝ → ℝ → ℝ → ℝ → ℝ → ℝ → ℝ",
+      "value": "fun (F CF vegaRough ρ ν lamV EjC Ej2 : ℝ) => (CF + ρ * ν / F * vegaRough + lamV / F * EjC) / (1 + lamV * Ej2)"
+    },
+    {
+      "kind": "def",
+      "name": "OptionPricingMSARJ.ntbClamp",
+      "type": "ℝ → ℝ → ℝ → ℝ",
+      "value": "fun (hPrev Δ δ : ℝ) => min (max hPrev (Δ - δ)) (Δ + δ)"
+    },
+    {
+      "equations": [
+        {
+          "name": "OptionPricingMSARJ.ntbHalfWidth.eq_1",
+          "statement": "∀ (cNtb κTc F Γ : ℝ), OptionPricingMSARJ.ntbHalfWidth cNtb κTc F Γ = cNtb * (κTc * (F * Γ) ^ 2) ^ (1 / 3)"
+        }
+      ],
+      "kind": "def",
+      "name": "OptionPricingMSARJ.ntbHalfWidth",
+      "type": "ℝ → ℝ → ℝ → ℝ → ℝ",
+      "value": "fun (cNtb κTc F Γ : ℝ) => cNtb * (κTc * (F * Γ) ^ 2) ^ (1 / 3)"
+    },
+    {
+      "kind": "def",
+      "name": "OptionPricingMSARJ.phi1",
+      "type": "ℝ → ℝ",
+      "value": "fun (z : ℝ) => if z = 0 then 1 else (1 - Real.exp (-z)) / z"
+    },
+    {
+      "equations": [
+        {
+          "name": "OptionPricingMSARJ.phi2.eq_1",
+          "statement": "∀ (z : ℝ), OptionPricingMSARJ.phi2 z = if z = 0 then 1 / 2 else (z - 1 + Real.exp (-z)) / z ^ 2"
+        }
+      ],
+      "kind": "def",
+      "name": "OptionPricingMSARJ.phi2",
+      "type": "ℝ → ℝ",
+      "value": "fun (z : ℝ) => if z = 0 then 1 / 2 else (z - 1 + Real.exp (-z)) / z ^ 2"
+    },
+    {
+      "kind": "def",
+      "name": "OptionPricingMSARJ.principalSqrtPosRe",
+      "type": "ℂ → ℂ",
+      "value": "fun (z : ℂ) =>\n  have r := ‖z‖;\n  have a := √((r + z.re) / 2);\n  have b := √((r - z.re) / 2);\n  { re := a, im := if 0 ≤ z.im then b else -b }"
+    },
+    {
+      "kind": "def",
+      "name": "OptionPricingMSARJ.psiJumpDown",
+      "type": "ℂ → ℂ → ℂ",
+      "value": "fun (μJ u : ℂ) => 1 / (1 + Complex.I * u * μJ) - 1 - Complex.I * u * OptionPricingMSARJ.kappaDown μJ"
+    },
+    {
+      "kind": "def",
+      "name": "OptionPricingMSARJ.psiJumpUp",
+      "type": "ℂ → ℂ → ℂ",
+      "value": "fun (μJUp u : ℂ) => 1 / (1 - Complex.I * u * μJUp) - 1 - Complex.I * u * OptionPricingMSARJ.kappaUp μJUp"
+    },
+    {
+      "kind": "def",
+      "name": "OptionPricingMSARJ.putPayoff",
+      "type": "ℝ → ℝ → ℝ",
+      "value": "fun (K x : ℝ) => max (K - x) 0"
+    },
+    {
+      "kind": "def",
+      "name": "OptionPricingMSARJ.putPrice",
+      "type": "{Ω : Type u_1} → [inst : MeasurableSpace Ω] → MeasureTheory.Measure Ω → (Ω → ℝ) → ℝ → ℝ",
+      "value": "fun {Ω : Type u_1} [MeasurableSpace Ω] (μ : MeasureTheory.Measure Ω) (F : Ω → ℝ) (K : ℝ) =>\n  ∫ (ω : Ω), OptionPricingMSARJ.putPayoff K (F ω) ∂μ"
+    },
+    {
+      "kind": "def",
+      "name": "OptionPricingMSARJ.quadCovCF",
+      "type": "ℝ → ℝ → ℝ → ℝ → ℝ → ℝ → ℝ → ℝ → ℝ → ℝ → ℝ",
+      "value": "fun (F Vrough Vfast CF vegaRough vegaFast ρ ν lamV EjC : ℝ) =>\n  CF * F ^ 2 * (Vrough + Vfast) + ρ * ν * F * (Vrough * vegaRough + Vfast * vegaFast) +\n    F * lamV * (Vrough + Vfast) * EjC"
+    },
+    {
+      "kind": "def",
+      "name": "OptionPricingMSARJ.quadCovFF",
+      "type": "ℝ → ℝ → ℝ → ℝ → ℝ → ℝ",
+      "value": "fun (F Vrough Vfast lamV Ej2 : ℝ) => F ^ 2 * (Vrough + Vfast) * (1 + lamV * Ej2)"
+    },
+    {
+      "kind": "def",
+      "name": "OptionPricingMSARJ.riccatiF",
+      "type": "ℂ → ℂ → ℂ → ℂ → ℂ → ℂ → ℂ → ℂ",
+      "value": "fun (lamV μJ ρ ν κ u w : ℂ) =>\n  OptionPricingMSARJ.alpha0 lamV μJ u + OptionPricingMSARJ.alpha1 ρ ν κ u * w + OptionPricingMSARJ.alpha2 ν * w ^ 2"
+    },
+    {
+      "kind": "def",
+      "name": "OptionPricingMSARJ.riccatiFDE",
+      "type": "ℂ → ℂ → ℂ → ℂ → ℂ → ℂ → ℂ → ℂ → ℂ → ℂ",
+      "value": "fun (lamV μJ lamVUp μJUp ρ ν κ u w : ℂ) =>\n  OptionPricingMSARJ.alpha0DE lamV μJ lamVUp μJUp u + OptionPricingMSARJ.alpha1 ρ ν κ u * w +\n    OptionPricingMSARJ.alpha2 ν * w ^ 2"
+    },
+    {
+      "kind": "def",
+      "name": "OptionPricingMSARJ.riccatiRHS_fast",
+      "type": "ℂ → ℂ → ℂ → ℂ → ℂ → ℂ → ℂ → ℂ",
+      "value": "fun (lamV μJ ρ ν γFast u Dfast : ℂ) =>\n  OptionPricingMSARJ.alpha0 lamV μJ u + (Complex.I * u * ρ * ν - γFast) * Dfast +\n    OptionPricingMSARJ.alpha2 ν * Dfast ^ 2"
+    },
+    {
+      "kind": "def",
+      "name": "OptionPricingMSARJ.riccatiRHS_fast_DE",
+      "type": "ℂ → ℂ → ℂ → ℂ → ℂ → ℂ → ℂ → ℂ → ℂ → ℂ",
+      "value": "fun (lamV μJ lamVUp μJUp ρ ν γFast u Dfast : ℂ) =>\n  OptionPricingMSARJ.alpha0DE lamV μJ lamVUp μJUp u + (Complex.I * u * ρ * ν - γFast) * Dfast +\n    OptionPricingMSARJ.alpha2 ν * Dfast ^ 2"
+    },
+    {
+      "kind": "def",
+      "name": "OptionPricingMSARJ.riccatiRHS_phi",
+      "type": "{K : ℕ} → (Fin K → ℂ) → ℂ → ℂ → ℂ → ℂ → ℂ → ℂ → ℂ → ℂ → (Fin K → ℂ) → ℂ",
+      "value": "fun {K : ℕ} (c : Fin K → ℂ) (vBase lamV μJ ρ ν κ θ u : ℂ) (ψ : Fin K → ℂ) =>\n  vBase * OptionPricingMSARJ.riccatiF lamV μJ ρ ν κ u (OptionPricingMSARJ.weightedSum c ψ) +\n    κ * θ * OptionPricingMSARJ.weightedSum c ψ"
+    },
+    {
+      "kind": "def",
+      "name": "OptionPricingMSARJ.riccatiRHS_phi_DE",
+      "type": "{K : ℕ} → (Fin K → ℂ) → ℂ → ℂ → ℂ → ℂ → ℂ → ℂ → ℂ → ℂ → ℂ → ℂ → (Fin K → ℂ) → ℂ",
+      "value": "fun {K : ℕ} (c : Fin K → ℂ) (vBase lamV μJ lamVUp μJUp ρ ν κ θ u : ℂ) (ψ : Fin K → ℂ) =>\n  vBase * OptionPricingMSARJ.riccatiFDE lamV μJ lamVUp μJUp ρ ν κ u (OptionPricingMSARJ.weightedSum c ψ) +\n    κ * θ * OptionPricingMSARJ.weightedSum c ψ"
+    },
+    {
+      "kind": "def",
+      "name": "OptionPricingMSARJ.riccatiRHS_rough",
+      "type": "{K : ℕ} → (Fin K → ℂ) → (Fin K → ℂ) → ℂ → ℂ → ℂ → ℂ → ℂ → ℂ → (Fin K → ℂ) → Fin K → ℂ",
+      "value": "fun {K : ℕ} (c lam : Fin K → ℂ) (lamV μJ ρ ν κ u : ℂ) (ψ : Fin K → ℂ) (j : Fin K) =>\n  -lam j * ψ j + OptionPricingMSARJ.riccatiF lamV μJ ρ ν κ u (OptionPricingMSARJ.weightedSum c ψ)"
+    },
+    {
+      "kind": "def",
+      "name": "OptionPricingMSARJ.riccatiRHS_rough_DE",
+      "type": "{K : ℕ} → (Fin K → ℂ) → (Fin K → ℂ) → ℂ → ℂ → ℂ → ℂ → ℂ → ℂ → ℂ → ℂ → (Fin K → ℂ) → Fin K → ℂ",
+      "value": "fun {K : ℕ} (c lam : Fin K → ℂ) (lamV μJ lamVUp μJUp ρ ν κ u : ℂ) (ψ : Fin K → ℂ) (j : Fin K) =>\n  -lam j * ψ j + OptionPricingMSARJ.riccatiFDE lamV μJ lamVUp μJUp ρ ν κ u (OptionPricingMSARJ.weightedSum c ψ)"
+    },
+    {
+      "kind": "def",
+      "name": "OptionPricingMSARJ.ssviDurrlemanG",
+      "type": "ℝ → ℝ → ℝ → ℝ → ℝ",
+      "value": "fun (k θ φ ρ : ℝ) =>\n  have w := OptionPricingMSARJ.ssviTotalVar k θ φ ρ;\n  have wp := OptionPricingMSARJ.ssviTotalVarDeriv k θ φ ρ;\n  have wpp := OptionPricingMSARJ.ssviTotalVarSecondDeriv k θ φ ρ;\n  (1 - 1 / 2 * k * wp / w) ^ 2 - 1 / 4 * wp ^ 2 * (1 / w + 1 / 4) + 1 / 2 * wpp"
+    },
+    {
+      "kind": "def",
+      "name": "OptionPricingMSARJ.ssviRad",
+      "type": "ℝ → ℝ → ℝ → ℝ",
+      "value": "fun (k φ ρ : ℝ) => √((φ * k + ρ) ^ 2 + (1 - ρ ^ 2))"
+    },
+    {
+      "kind": "def",
+      "name": "OptionPricingMSARJ.ssviTotalVar",
+      "type": "ℝ → ℝ → ℝ → ℝ → ℝ",
+      "value": "fun (k θ φ ρ : ℝ) => 1 / 2 * θ * (1 + ρ * (φ * k) + OptionPricingMSARJ.ssviRad k φ ρ)"
+    },
+    {
+      "kind": "def",
+      "name": "OptionPricingMSARJ.ssviTotalVarDeriv",
+      "type": "ℝ → ℝ → ℝ → ℝ → ℝ",
+      "value": "fun (k θ φ ρ : ℝ) => 1 / 2 * θ * φ * (ρ + (φ * k + ρ) / OptionPricingMSARJ.ssviRad k φ ρ)"
+    },
+    {
+      "kind": "def",
+      "name": "OptionPricingMSARJ.ssviTotalVarSecondDeriv",
+      "type": "ℝ → ℝ → ℝ → ℝ → ℝ",
+      "value": "fun (k θ φ ρ : ℝ) => 1 / 2 * θ * φ ^ 2 * (1 - ρ ^ 2) / OptionPricingMSARJ.ssviRad k φ ρ ^ 3"
+    },
+    {
+      "kind": "def",
+      "name": "OptionPricingMSARJ.ssviTotalVarThetaDeriv",
+      "type": "ℝ → ℝ → ℝ → ℝ → ℝ → ℝ",
+      "value": "fun (k θ φ φ' ρ : ℝ) =>\n  1 / 2 * (1 + ρ * (φ * k) + OptionPricingMSARJ.ssviRad k φ ρ) +\n    1 / 2 * θ * (ρ * (φ' * k) + (φ * k + ρ) * (φ' * k) / OptionPricingMSARJ.ssviRad k φ ρ)"
+    },
+    {
+      "kind": "def",
+      "name": "OptionPricingMSARJ.varShare",
+      "type": "ℝ → ℝ → ℝ",
+      "value": "fun (Vrough Vfast : ℝ) => Vrough / (Vrough + Vfast)"
+    },
+    {
+      "kind": "def",
+      "name": "OptionPricingMSARJ.vegaRoughSum",
+      "type": "{K : ℕ} → (Fin K → ℝ) → ℝ",
+      "value": "fun {K : ℕ} (dCY : Fin K → ℝ) => ∑ j : Fin K, dCY j"
+    },
+    {
+      "kind": "def",
+      "name": "OptionPricingMSARJ.weightedSum",
+      "type": "{K : ℕ} → (Fin K → ℂ) → (Fin K → ℂ) → ℂ",
+      "value": "fun {K : ℕ} (c ψ : Fin K → ℂ) => ∑ j : Fin K, c j * ψ j"
+    }
+  ],
+  "footguns": [
+    {
+      "declaration": "OptionPricingMSARJ.alpha0",
+      "details": [
+        "HDiv.hDiv",
+        "HDiv.hDiv at Complex"
+      ],
+      "kind": "division_operator"
+    },
+    {
+      "declaration": "OptionPricingMSARJ.alpha2",
+      "details": [
+        "HDiv.hDiv",
+        "HDiv.hDiv at Complex"
+      ],
+      "kind": "division_operator"
+    },
+    {
+      "declaration": "OptionPricingMSARJ.batesVPRiccatiRHS",
+      "details": [
+        "HDiv.hDiv",
+        "HDiv.hDiv at Complex"
+      ],
+      "kind": "division_operator"
+    },
+    {
+      "declaration": "OptionPricingMSARJ.betaOfH",
+      "details": [
+        "HDiv.hDiv",
+        "HDiv.hDiv at Real"
+      ],
+      "kind": "division_operator"
+    },
+    {
+      "declaration": "OptionPricingMSARJ.bsm_exact_char_exponent",
+      "details": [
+        "HDiv.hDiv",
+        "HDiv.hDiv at Complex"
+      ],
+      "kind": "division_operator"
+    },
+    {
+      "declaration": "OptionPricingMSARJ.callPrice",
+      "details": [
+        "MeasureTheory.integral"
+      ],
+      "kind": "junk_value_api"
+    },
+    {
+      "declaration": "OptionPricingMSARJ.cirFastD",
+      "details": [
+        "HDiv.hDiv",
+        "HDiv.hDiv at Complex"
+      ],
+      "kind": "division_operator"
+    },
+    {
+      "declaration": "OptionPricingMSARJ.cirFastD_hasDerivAt",
+      "details": [
+        "HDiv.hDiv",
+        "HDiv.hDiv at Complex"
+      ],
+      "kind": "division_operator"
+    },
+    {
+      "declaration": "OptionPricingMSARJ.exactKernel",
+      "details": [
+        "HDiv.hDiv",
+        "HDiv.hDiv at Real"
+      ],
+      "kind": "division_operator"
+    },
+    {
+      "declaration": "OptionPricingMSARJ.expJumpDensity",
+      "details": [
+        "HDiv.hDiv",
+        "HDiv.hDiv at Real"
+      ],
+      "kind": "division_operator"
+    },
+    {
+      "declaration": "OptionPricingMSARJ.exp_jump_char_func",
+      "details": [
+        "HDiv.hDiv",
+        "HDiv.hDiv at Complex",
+        "HDiv.hDiv at Real"
+      ],
+      "kind": "division_operator"
+    },
+    {
+      "declaration": "OptionPricingMSARJ.exp_jump_char_func",
+      "details": [
+        "MeasureTheory.integral"
+      ],
+      "kind": "junk_value_api"
+    },
+    {
+      "declaration": "OptionPricingMSARJ.exp_jump_first_moment",
+      "details": [
+        "HDiv.hDiv",
+        "HDiv.hDiv at Real"
+      ],
+      "kind": "division_operator"
+    },
+    {
+      "declaration": "OptionPricingMSARJ.exp_jump_first_moment",
+      "details": [
+        "MeasureTheory.integral"
+      ],
+      "kind": "junk_value_api"
+    },
+    {
+      "declaration": "OptionPricingMSARJ.exp_jump_second_moment",
+      "details": [
+        "HDiv.hDiv",
+        "HDiv.hDiv at Real"
+      ],
+      "kind": "division_operator"
+    },
+    {
+      "declaration": "OptionPricingMSARJ.exp_jump_second_moment",
+      "details": [
+        "MeasureTheory.integral"
+      ],
+      "kind": "junk_value_api"
+    },
+    {
+      "declaration": "OptionPricingMSARJ.exp_up_jump_first_moment",
+      "details": [
+        "HDiv.hDiv",
+        "HDiv.hDiv at Real"
+      ],
+      "kind": "division_operator"
+    },
+    {
+      "declaration": "OptionPricingMSARJ.exp_up_jump_first_moment",
+      "details": [
+        "MeasureTheory.integral"
+      ],
+      "kind": "junk_value_api"
+    },
+    {
+      "declaration": "OptionPricingMSARJ.exp_up_jump_second_moment",
+      "details": [
+        "HDiv.hDiv",
+        "HDiv.hDiv at Real"
+      ],
+      "kind": "division_operator"
+    },
+    {
+      "declaration": "OptionPricingMSARJ.exp_up_jump_second_moment",
+      "details": [
+        "MeasureTheory.integral"
+      ],
+      "kind": "junk_value_api"
+    },
+    {
+      "declaration": "OptionPricingMSARJ.gamma_reflection_pole_cancel",
+      "details": [
+        "HDiv.hDiv",
+        "HDiv.hDiv at Real"
+      ],
+      "kind": "division_operator"
+    },
+    {
+      "declaration": "OptionPricingMSARJ.hestonRiccatiRHS",
+      "details": [
+        "HDiv.hDiv",
+        "HDiv.hDiv at Complex"
+      ],
+      "kind": "division_operator"
+    },
+    {
+      "declaration": "OptionPricingMSARJ.ietAmplification",
+      "details": [
+        "HDiv.hDiv",
+        "HDiv.hDiv at Complex"
+      ],
+      "kind": "division_operator"
+    },
+    {
+      "declaration": "OptionPricingMSARJ.ietStep",
+      "details": [
+        "HDiv.hDiv",
+        "HDiv.hDiv at Complex",
+        "HDiv.hDiv at Real"
+      ],
+      "kind": "division_operator"
+    },
+    {
+      "declaration": "OptionPricingMSARJ.itoDriftResidual",
+      "details": [
+        "HDiv.hDiv",
+        "HDiv.hDiv at Complex"
+      ],
+      "kind": "division_operator"
+    },
+    {
+      "declaration": "OptionPricingMSARJ.itoDriftResidualDE",
+      "details": [
+        "HDiv.hDiv",
+        "HDiv.hDiv at Complex"
+      ],
+      "kind": "division_operator"
+    },
+    {
+      "declaration": "OptionPricingMSARJ.kappaDown",
+      "details": [
+        "HDiv.hDiv",
+        "HDiv.hDiv at Complex"
+      ],
+      "kind": "division_operator"
+    },
+    {
+      "declaration": "OptionPricingMSARJ.kappaUp",
+      "details": [
+        "HDiv.hDiv",
+        "HDiv.hDiv at Complex"
+      ],
+      "kind": "division_operator"
+    },
+    {
+      "declaration": "OptionPricingMSARJ.kernelLift_pos",
+      "details": [
+        "HDiv.hDiv",
+        "HDiv.hDiv at Real"
+      ],
+      "kind": "division_operator"
+    },
+    {
+      "declaration": "OptionPricingMSARJ.kernel_lift_completely_monotone",
+      "details": [
+        "HDiv.hDiv",
+        "HDiv.hDiv at Real"
+      ],
+      "kind": "division_operator"
+    },
+    {
+      "declaration": "OptionPricingMSARJ.kernel_lift_l1_three_way_closed_head",
+      "details": [
+        "HDiv.hDiv",
+        "HDiv.hDiv at Real"
+      ],
+      "kind": "division_operator"
+    },
+    {
+      "declaration": "OptionPricingMSARJ.kernel_lift_l1_three_way_closed_head",
+      "details": [
+        "intervalIntegral"
+      ],
+      "kind": "junk_value_api"
+    },
+    {
+      "declaration": "OptionPricingMSARJ.kernel_lift_limit_half",
+      "details": [
+        "HDiv.hDiv",
+        "HDiv.hDiv at Real"
+      ],
+      "kind": "division_operator"
+    },
+    {
+      "declaration": "OptionPricingMSARJ.kernel_lift_uniform_limit_half",
+      "details": [
+        "HDiv.hDiv",
+        "HDiv.hDiv at Real"
+      ],
+      "kind": "division_operator"
+    },
+    {
+      "declaration": "OptionPricingMSARJ.liftRate",
+      "details": [
+        "HDiv.hDiv",
+        "HDiv.hDiv at Real"
+      ],
+      "kind": "division_operator"
+    },
+    {
+      "declaration": "OptionPricingMSARJ.liftRate_pos",
+      "details": [
+        "HDiv.hDiv",
+        "HDiv.hDiv at Real"
+      ],
+      "kind": "division_operator"
+    },
+    {
+      "declaration": "OptionPricingMSARJ.liftRate_strictMono",
+      "details": [
+        "HDiv.hDiv",
+        "HDiv.hDiv at Real"
+      ],
+      "kind": "division_operator"
+    },
+    {
+      "declaration": "OptionPricingMSARJ.liftRate_zero_tendsto_zero",
+      "details": [
+        "HDiv.hDiv",
+        "HDiv.hDiv at Real"
+      ],
+      "kind": "division_operator"
+    },
+    {
+      "declaration": "OptionPricingMSARJ.liftWeight",
+      "details": [
+        "HDiv.hDiv",
+        "HDiv.hDiv at Real"
+      ],
+      "kind": "division_operator"
+    },
+    {
+      "declaration": "OptionPricingMSARJ.liftWeight_mul_rate_zero_hasSum",
+      "details": [
+        "HDiv.hDiv",
+        "HDiv.hDiv at Real"
+      ],
+      "kind": "division_operator"
+    },
+    {
+      "declaration": "OptionPricingMSARJ.liftWeight_pos",
+      "details": [
+        "HDiv.hDiv",
+        "HDiv.hDiv at Real"
+      ],
+      "kind": "division_operator"
+    },
+    {
+      "declaration": "OptionPricingMSARJ.liftWeight_succ_tendsto_zero",
+      "details": [
+        "HDiv.hDiv",
+        "HDiv.hDiv at Real"
+      ],
+      "kind": "division_operator"
+    },
+    {
+      "declaration": "OptionPricingMSARJ.liftWeight_zero_hasSum",
+      "details": [
+        "HDiv.hDiv",
+        "HDiv.hDiv at Real"
+      ],
+      "kind": "division_operator"
+    },
+    {
+      "declaration": "OptionPricingMSARJ.liftWeight_zero_tendsto_one",
+      "details": [
+        "HDiv.hDiv",
+        "HDiv.hDiv at Real"
+      ],
+      "kind": "division_operator"
+    },
+    {
+      "declaration": "OptionPricingMSARJ.martingale_all_six_static_no_arbitrage_laws",
+      "details": [
+        "HDiv.hDiv",
+        "HDiv.hDiv at Real"
+      ],
+      "kind": "division_operator"
+    },
+    {
+      "declaration": "OptionPricingMSARJ.martingale_all_six_static_no_arbitrage_laws",
+      "details": [
+        "MeasureTheory.integral"
+      ],
+      "kind": "junk_value_api"
+    },
+    {
+      "declaration": "OptionPricingMSARJ.martingale_normalized_calendar_monotonicity",
+      "details": [
+        "HDiv.hDiv",
+        "HDiv.hDiv at Real"
+      ],
+      "kind": "division_operator"
+    },
+    {
+      "declaration": "OptionPricingMSARJ.mvDeltaConstIntensity",
+      "details": [
+        "HDiv.hDiv",
+        "HDiv.hDiv at Real"
+      ],
+      "kind": "division_operator"
+    },
+    {
+      "declaration": "OptionPricingMSARJ.mvDeltaFast",
+      "details": [
+        "HDiv.hDiv",
+        "HDiv.hDiv at Real"
+      ],
+      "kind": "division_operator"
+    },
+    {
+      "declaration": "OptionPricingMSARJ.mvDeltaRaw",
+      "details": [
+        "HDiv.hDiv",
+        "HDiv.hDiv at Real"
+      ],
+      "kind": "division_operator"
+    },
+    {
+      "declaration": "OptionPricingMSARJ.mvDeltaRough",
+      "details": [
+        "HDiv.hDiv",
+        "HDiv.hDiv at Real"
+      ],
+      "kind": "division_operator"
+    },
+    {
+      "declaration": "OptionPricingMSARJ.mv_delta_constant_intensity_deriv_V",
+      "details": [
+        "HDiv.hDiv",
+        "HDiv.hDiv at Real"
+      ],
+      "kind": "division_operator"
+    },
+    {
+      "declaration": "OptionPricingMSARJ.mv_delta_single_scale_heston_limit",
+      "details": [
+        "HDiv.hDiv",
+        "HDiv.hDiv at Real"
+      ],
+      "kind": "division_operator"
+    },
+    {
+      "declaration": "OptionPricingMSARJ.mv_delta_single_scale_residual_form",
+      "details": [
+        "HDiv.hDiv",
+        "HDiv.hDiv at Real"
+      ],
+      "kind": "division_operator"
+    },
+    {
+      "declaration": "OptionPricingMSARJ.mv_delta_two_scale_deriv_Vrough",
+      "details": [
+        "HDiv.hDiv",
+        "HDiv.hDiv at Real"
+      ],
+      "kind": "division_operator"
+    },
+    {
+      "declaration": "OptionPricingMSARJ.mv_delta_two_scale_deriv_Vrough_ne_zero",
+      "details": [
+        "HDiv.hDiv",
+        "HDiv.hDiv at Real"
+      ],
+      "kind": "division_operator"
+    },
+    {
+      "declaration": "OptionPricingMSARJ.mv_delta_two_scale_naive_bias",
+      "details": [
+        "HDiv.hDiv",
+        "HDiv.hDiv at Real"
+      ],
+      "kind": "division_operator"
+    },
+    {
+      "declaration": "OptionPricingMSARJ.ntbHalfWidth",
+      "details": [
+        "HDiv.hDiv",
+        "HDiv.hDiv at Real"
+      ],
+      "kind": "division_operator"
+    },
+    {
+      "declaration": "OptionPricingMSARJ.ntbHalfWidth_scale_invariant",
+      "details": [
+        "HDiv.hDiv",
+        "HDiv.hDiv at Real"
+      ],
+      "kind": "division_operator"
+    },
+    {
+      "declaration": "OptionPricingMSARJ.phi1",
+      "details": [
+        "HDiv.hDiv",
+        "HDiv.hDiv at Real"
+      ],
+      "kind": "division_operator"
+    },
+    {
+      "declaration": "OptionPricingMSARJ.phi2",
+      "details": [
+        "HDiv.hDiv",
+        "HDiv.hDiv at Real"
+      ],
+      "kind": "division_operator"
+    },
+    {
+      "declaration": "OptionPricingMSARJ.principalSqrtPosRe",
+      "details": [
+        "HDiv.hDiv",
+        "HDiv.hDiv at Real"
+      ],
+      "kind": "division_operator"
+    },
+    {
+      "declaration": "OptionPricingMSARJ.principalSqrtPosRe",
+      "details": [
+        "Real.sqrt"
+      ],
+      "kind": "junk_value_api"
+    },
+    {
+      "declaration": "OptionPricingMSARJ.psiJumpDown",
+      "details": [
+        "HDiv.hDiv",
+        "HDiv.hDiv at Complex"
+      ],
+      "kind": "division_operator"
+    },
+    {
+      "declaration": "OptionPricingMSARJ.psiJumpUp",
+      "details": [
+        "HDiv.hDiv",
+        "HDiv.hDiv at Complex"
+      ],
+      "kind": "division_operator"
+    },
+    {
+      "declaration": "OptionPricingMSARJ.putPrice",
+      "details": [
+        "MeasureTheory.integral"
+      ],
+      "kind": "junk_value_api"
+    },
+    {
+      "declaration": "OptionPricingMSARJ.ssviDurrlemanG",
+      "details": [
+        "HDiv.hDiv",
+        "HDiv.hDiv at Real"
+      ],
+      "kind": "division_operator"
+    },
+    {
+      "declaration": "OptionPricingMSARJ.ssviRad",
+      "details": [
+        "Real.sqrt"
+      ],
+      "kind": "junk_value_api"
+    },
+    {
+      "declaration": "OptionPricingMSARJ.ssviTotalVar",
+      "details": [
+        "HDiv.hDiv",
+        "HDiv.hDiv at Real"
+      ],
+      "kind": "division_operator"
+    },
+    {
+      "declaration": "OptionPricingMSARJ.ssviTotalVarDeriv",
+      "details": [
+        "HDiv.hDiv",
+        "HDiv.hDiv at Real"
+      ],
+      "kind": "division_operator"
+    },
+    {
+      "declaration": "OptionPricingMSARJ.ssviTotalVarSecondDeriv",
+      "details": [
+        "HDiv.hDiv",
+        "HDiv.hDiv at Real"
+      ],
+      "kind": "division_operator"
+    },
+    {
+      "declaration": "OptionPricingMSARJ.ssviTotalVarThetaDeriv",
+      "details": [
+        "HDiv.hDiv",
+        "HDiv.hDiv at Real"
+      ],
+      "kind": "division_operator"
+    },
+    {
+      "declaration": "OptionPricingMSARJ.ssvi_thm41_calendar_hasDerivAt_nonneg",
+      "details": [
+        "HDiv.hDiv",
+        "HDiv.hDiv at Real"
+      ],
+      "kind": "division_operator"
+    },
+    {
+      "declaration": "OptionPricingMSARJ.ssvi_thm41_calendar_hasDerivAt_nonneg",
+      "details": [
+        "Real.sqrt"
+      ],
+      "kind": "junk_value_api"
+    },
+    {
+      "declaration": "OptionPricingMSARJ.varShare",
+      "details": [
+        "HDiv.hDiv",
+        "HDiv.hDiv at Real"
+      ],
+      "kind": "division_operator"
+    }
+  ],
+  "kind": "fidelity-packet",
+  "schema_version": 1,
+  "spec_module": "Challenge",
+  "theorems": [
+    {
+      "name": "OptionPricingMSARJ.affineCharFunc_hasDerivAt_Vfast",
+      "statement": "∀ {K : ℕ} (φ Dfast : ℂ) (c ψ Y : Fin K → ℂ) (Vfast : ℂ), HasDerivAt (fun (vf : ℂ) => OptionPricingMSARJ.affineCharFunc φ Dfast c ψ Y vf) (Dfast * OptionPricingMSARJ.affineCharFunc φ Dfast c ψ Y Vfast) Vfast",
+      "statement_sha256": "dc2899d71405618592060fbe6b4621705d7ce301439a75a616a154aafad89c0a"
+    },
+    {
+      "name": "OptionPricingMSARJ.affineCharFunc_hasDerivAt_Y",
+      "statement": "∀ {K : ℕ} (φ Dfast : ℂ) (c ψ Y : Fin K → ℂ) (Vfast : ℂ) (k : Fin K), HasDerivAt (fun (y : ℂ) => OptionPricingMSARJ.affineCharFunc φ Dfast c ψ (Function.update Y k y) Vfast) (c k * ψ k * OptionPricingMSARJ.affineCharFunc φ Dfast c ψ Y Vfast) (Y k)",
+      "statement_sha256": "7b4f2c6f114c4e440070dffbe1ccababa4f24b8d1301466a8275ecc2cc0638ca"
+    },
+    {
+      "name": "OptionPricingMSARJ.affineCharFunc_sum_Y_deriv",
+      "statement": "∀ {K : ℕ} (φ Dfast : ℂ) (c ψ Y : Fin K → ℂ) (Vfast : ℂ), ∑ k : Fin K, c k * ψ k * OptionPricingMSARJ.affineCharFunc φ Dfast c ψ Y Vfast = (∑ k : Fin K, c k * ψ k) * OptionPricingMSARJ.affineCharFunc φ Dfast c ψ Y Vfast",
+      "statement_sha256": "b923946a4ca05948b8fcb646e70ed9bd8871ddfcdd1ff116b88b7a20fc814268"
+    },
+    {
+      "name": "OptionPricingMSARJ.bates_vp_riccati_exact_limit",
+      "statement": "∀ (vBase lamV μJ ρ ν κ θ u D : ℂ),\n  have c := fun (x : Fin 1) => 1;\n  have lam := fun (x : Fin 1) => 0;\n  have ψ := fun (x : Fin 1) => D;\n  OptionPricingMSARJ.riccatiRHS_rough c lam lamV μJ ρ ν κ u ψ 0 = OptionPricingMSARJ.batesVPRiccatiRHS lamV μJ ρ ν κ u D ∧ OptionPricingMSARJ.riccatiRHS_phi c vBase lamV μJ ρ ν κ θ u ψ = vBase * OptionPricingMSARJ.batesVPRiccatiRHS lamV μJ ρ ν κ u D + κ * θ * D",
+      "statement_sha256": "10f9f54e4daccb946691c54980021fbcc927a4560a7b51b241cf039b221a9d63"
+    },
+    {
+      "name": "OptionPricingMSARJ.bsm_exact_char_exponent",
+      "statement": "∀ {K : ℕ} (c : Fin K → ℂ) (v0 μJ ρ κ θ u τ : ℂ) (ψ : Fin K → ℂ), κ = 0 ∨ θ = v0 → HasDerivAt (fun (t : ℂ) => -(1 / 2) * v0 * (u ^ 2 + Complex.I * u) * t) (OptionPricingMSARJ.riccatiRHS_phi c v0 0 μJ ρ 0 κ θ u ψ) τ ∧ -(1 / 2) * v0 * (u ^ 2 + Complex.I * u) * 0 = 0",
+      "statement_sha256": "616e4c3cc8d61e0b9605b81909551c4531c36db91b9ce1cca26a238b215d3c87"
+    },
+    {
+      "name": "OptionPricingMSARJ.cirFastD_hasDerivAt",
+      "statement": "∀ (lamV μJ ρ ν γFast u τ : ℂ), ν ≠ 0 → γFast - Complex.I * u * ρ * ν + OptionPricingMSARJ.principalSqrtPosRe ((γFast - Complex.I * u * ρ * ν) ^ 2 - 2 * ν ^ 2 * OptionPricingMSARJ.alpha0 lamV μJ u) ≠ 0 → 1 - (γFast - Complex.I * u * ρ * ν - OptionPricingMSARJ.principalSqrtPosRe ((γFast - Complex.I * u * ρ * ν) ^ 2 - 2 * ν ^ 2 * OptionPricingMSARJ.alpha0 lamV μJ u)) / (γFast - Complex.I * u * ρ * ν + OptionPricingMSARJ.principalSqrtPosRe ((γFast - Complex.I * u * ρ * ν) ^ 2 - 2 * ν ^ 2 * OptionPricingMSARJ.alpha0 lamV μJ u)) * Complex.exp (-OptionPricingMSARJ.principalSqrtPosRe ((γFast - Complex.I * u * ρ * ν) ^ 2 - 2 * ν ^ 2 * OptionPricingMSARJ.alpha0 lamV μJ u) * τ) ≠ 0 → HasDerivAt (fun (t : ℂ) => OptionPricingMSARJ.cirFastD lamV μJ ρ ν γFast u t) (OptionPricingMSARJ.riccatiRHS_fast lamV μJ ρ ν γFast u (OptionPricingMSARJ.cirFastD lamV μJ ρ ν γFast u τ)) τ",
+      "statement_sha256": "17686f1c1f415abbe6388254dcdad459365e696cf5f56c3c7376492c67ef1676"
+    },
+    {
+      "name": "OptionPricingMSARJ.cirFastD_neg_I",
+      "statement": "∀ (lamV ρ ν γFast τ : ℂ) {μJ : ℂ}, 1 + μJ ≠ 0 → 0 < (γFast - ρ * ν).re → OptionPricingMSARJ.cirFastD lamV μJ ρ ν γFast (-Complex.I) τ = 0",
+      "statement_sha256": "bb5793493e5fdd42aaed8cf209ec60d76325681e3b9995a147b390cf5cc82544"
+    },
+    {
+      "name": "OptionPricingMSARJ.cirFastD_zero_tau",
+      "statement": "∀ (lamV μJ ρ ν γFast u : ℂ), OptionPricingMSARJ.cirFastD lamV μJ ρ ν γFast u 0 = 0",
+      "statement_sha256": "4d89221a592b64a69a45a3a2f06c3b43d0b11bdfccb59cf0b5374cac1d878848"
+    },
+    {
+      "name": "OptionPricingMSARJ.cosSumPrice_single_solve_accumulators",
+      "statement": "∀ {N K : ℕ} (v : Fin N → ℝ) (phase φ Dfast : Fin N → ℂ) (c : Fin K → ℂ) (ψ : Fin N → Fin K → ℂ) (Y : Fin K → ℝ) (Vfast : ℝ), (∀ (k : Fin K), HasDerivAt (fun (y : ℝ) => OptionPricingMSARJ.cosSumPrice v phase φ Dfast c ψ (Function.update Y k y) Vfast) (∑ m : Fin N, v m * (phase m * (c k * ψ m k * OptionPricingMSARJ.affineCharFunc (φ m) (Dfast m) c (ψ m) (fun (j : Fin K) => ↑(Y j)) ↑Vfast)).re) (Y k)) ∧ ∑ k : Fin K, ∑ m : Fin N, v m * (phase m * (c k * ψ m k * OptionPricingMSARJ.affineCharFunc (φ m) (Dfast m) c (ψ m) (fun (j : Fin K) => ↑(Y j)) ↑Vfast)).re = ∑ m : Fin N, v m * (phase m * (OptionPricingMSARJ.weightedSum c (ψ m) * OptionPricingMSARJ.affineCharFunc (φ m) (Dfast m) c (ψ m) (fun (j : Fin K) => ↑(Y j)) ↑Vfast)).re ∧ HasDerivAt (fun (vf : ℝ) => OptionPricingMSARJ.cosSumPrice v phase φ Dfast c ψ Y vf) (∑ m : Fin N, v m * (phase m * (Dfast m * OptionPricingMSARJ.affineCharFunc (φ m) (Dfast m) c (ψ m) (fun (j : Fin K) => ↑(Y j)) ↑Vfast)).re) Vfast",
+      "statement_sha256": "67154bdbeeed21865b7dce393b19f7044fccb262fb2f526929f15df4d6b7aba6",
+      "statement_typed": "∀ {N K : ℕ} (v : Fin N → ℝ) (phase φ Dfast : Fin N → ℂ) (c : Fin K → ℂ) (ψ : Fin N → Fin K → ℂ) (Y : Fin K → ℝ) (Vfast : ℝ), (∀ (k : Fin K), HasDerivAt (fun (y : ℝ) => OptionPricingMSARJ.cosSumPrice v phase φ Dfast c ψ (Function.update Y k y) Vfast) (∑ m : Fin N, v m * (phase m * (c k * ψ m k * OptionPricingMSARJ.affineCharFunc (φ m) (Dfast m) c (ψ m) (fun (j : Fin K) => (↑(Y j) : ℂ)) (↑Vfast : ℂ))).re) (Y k)) ∧ ∑ k : Fin K, ∑ m : Fin N, v m * (phase m * (c k * ψ m k * OptionPricingMSARJ.affineCharFunc (φ m) (Dfast m) c (ψ m) (fun (j : Fin K) => (↑(Y j) : ℂ)) (↑Vfast : ℂ))).re = ∑ m : Fin N, v m * (phase m * (OptionPricingMSARJ.weightedSum c (ψ m) * OptionPricingMSARJ.affineCharFunc (φ m) (Dfast m) c (ψ m) (fun (j : Fin K) => (↑(Y j) : ℂ)) (↑Vfast : ℂ))).re ∧ HasDerivAt (fun (vf : ℝ) => OptionPricingMSARJ.cosSumPrice v phase φ Dfast c ψ Y vf) (∑ m : Fin N, v m * (phase m * (Dfast m * OptionPricingMSARJ.affineCharFunc (φ m) (Dfast m) c (ψ m) (fun (j : Fin K) => (↑(Y j) : ℂ)) (↑Vfast : ℂ))).re) Vfast"
+    },
+    {
+      "name": "OptionPricingMSARJ.exp_jump_char_func",
+      "statement": "∀ {μ : ℝ}, 0 < μ → ∀ {u : ℂ}, u.im < 1 / μ → ∫ (x : ℝ) in Set.Ioi 0, Complex.exp (-Complex.I * u * ↑x) * ↑(OptionPricingMSARJ.expJumpDensity μ x) = 1 / (1 + Complex.I * u * ↑μ)",
+      "statement_sha256": "acbdcd348657c6a4951620a5aadbec3260234db72f89b0c7689983cf3f3846a6",
+      "statement_typed": "∀ {μ : ℝ}, 0 < μ → ∀ {u : ℂ}, u.im < 1 / μ → ∫ (x : ℝ) in Set.Ioi 0, Complex.exp (-Complex.I * u * (↑x : ℂ)) * (↑(OptionPricingMSARJ.expJumpDensity μ x) : ℂ) = 1 / (1 + Complex.I * u * (↑μ : ℂ))"
+    },
+    {
+      "name": "OptionPricingMSARJ.exp_jump_first_moment",
+      "statement": "∀ {μ : ℝ}, 0 < μ → ∫ (x : ℝ) in Set.Ioi 0, (Real.exp (-x) - 1) * OptionPricingMSARJ.expJumpDensity μ x = -μ / (1 + μ)",
+      "statement_sha256": "ccde87b3da36ee59edd943d9713fe33101cea0288161b4851302a06850b4de2d"
+    },
+    {
+      "name": "OptionPricingMSARJ.exp_jump_second_moment",
+      "statement": "∀ {μ : ℝ}, 0 < μ → ∫ (x : ℝ) in Set.Ioi 0, (Real.exp (-x) - 1) ^ 2 * OptionPricingMSARJ.expJumpDensity μ x = 2 * μ ^ 2 / ((1 + μ) * (1 + 2 * μ))",
+      "statement_sha256": "f3dd93a9815b71cec7e2c323ee8579b6ddea337ba670c55e403d5f9f1e095c23"
+    },
+    {
+      "name": "OptionPricingMSARJ.exp_up_jump_first_moment",
+      "statement": "∀ {μ : ℝ}, 0 < μ → μ < 1 → ∫ (x : ℝ) in Set.Ioi 0, (Real.exp x - 1) * OptionPricingMSARJ.expJumpDensity μ x = μ / (1 - μ)",
+      "statement_sha256": "1669316148958e8a2cb94811c86049e694bd4cca8dd523d5252e75ce70f49fe3"
+    },
+    {
+      "name": "OptionPricingMSARJ.exp_up_jump_second_moment",
+      "statement": "∀ {μ : ℝ}, 0 < μ → μ < 1 / 2 → ∫ (x : ℝ) in Set.Ioi 0, (Real.exp x - 1) ^ 2 * OptionPricingMSARJ.expJumpDensity μ x = 2 * μ ^ 2 / ((1 - μ) * (1 - 2 * μ))",
+      "statement_sha256": "b43860a2e9d5a8186cfcb75708eefe16c2e1e9b6e5dc30b76c2506259e0f2d7e"
+    },
+    {
+      "name": "OptionPricingMSARJ.gamma_reflection_pole_cancel",
+      "statement": "∀ {β : ℝ}, 0 < β → β < 1 → Real.Gamma (1 - β) * (Real.sin (Real.pi * β) / Real.pi) = β / Real.Gamma (β + 1)",
+      "statement_sha256": "805300a8a0a702107256007f6b22cdf159bdbe34d0a91f76bce81d011e20f791"
+    },
+    {
+      "name": "OptionPricingMSARJ.heston_riccati_exact_limit",
+      "statement": "∀ (vBase μJ ρ ν κ θ u D : ℂ),\n  have c := fun (x : Fin 1) => 1;\n  have lam := fun (x : Fin 1) => 0;\n  have ψ := fun (x : Fin 1) => D;\n  OptionPricingMSARJ.riccatiRHS_rough c lam 0 μJ ρ ν κ u ψ 0 = OptionPricingMSARJ.hestonRiccatiRHS ρ ν κ u D ∧ OptionPricingMSARJ.riccatiRHS_phi c vBase 0 μJ ρ ν κ θ u ψ = vBase * OptionPricingMSARJ.hestonRiccatiRHS ρ ν κ u D + κ * θ * D",
+      "statement_sha256": "712249b0953a01e0f538a46a1828a616970c45afe833874a21a325d19480e64c"
+    },
+    {
+      "name": "OptionPricingMSARJ.heston_riccati_exact_limit_via_rate",
+      "statement": "∀ (μJ ρ ν κ u D : ℂ),\n  have c := fun (x : Fin 1) => 1;\n  have lam := fun (x : Fin 1) => κ;\n  have ψ := fun (x : Fin 1) => D;\n  OptionPricingMSARJ.riccatiRHS_rough c lam 0 μJ ρ ν 0 u ψ 0 = OptionPricingMSARJ.hestonRiccatiRHS ρ ν κ u D",
+      "statement_sha256": "f0626e84be88b60e59b1f8ff55158b106e1bc69983229af1e043d7337e81a0ee"
+    },
+    {
+      "name": "OptionPricingMSARJ.ietGamma_pos",
+      "statement": "∀ {K : ℕ}, 1 ≤ K → ∀ {c lam : Fin K → ℝ} {dt : ℝ}, (∀ (j : Fin K), 0 < c j) → (∀ (j : Fin K), 0 ≤ lam j) → 0 < dt → 0 < OptionPricingMSARJ.ietGamma c lam dt",
+      "statement_sha256": "a73d181d068f17ab10ed8fc49e020c4dc856f7feca482ce4815a6c7a5f1f19cb"
+    },
+    {
+      "name": "OptionPricingMSARJ.ietStep_satisfies_quadratic",
+      "statement": "∀ {K : ℕ} (c lam : Fin K → ℝ) (vBase lamV μJ ρ ν κ θ u : ℂ) (dt : ℝ) (st : OptionPricingMSARJ.IETState K),\n  1 - ↑(OptionPricingMSARJ.ietGamma c lam dt) * OptionPricingMSARJ.alpha1 ρ ν κ u + OptionPricingMSARJ.principalSqrtPosRe ((1 - ↑(OptionPricingMSARJ.ietGamma c lam dt) * OptionPricingMSARJ.alpha1 ρ ν κ u) ^ 2 - 4 * (↑(OptionPricingMSARJ.ietGamma c lam dt) * OptionPricingMSARJ.alpha2 ν) * (∑ j : Fin K, ↑(c j) * ↑(Real.exp (-lam j * dt)) * st.ψ j + (∑ j : Fin K, ↑(c j) * ↑(OptionPricingMSARJ.ietW1 dt (lam j))) * st.A + ↑(OptionPricingMSARJ.ietGamma c lam dt) * OptionPricingMSARJ.alpha0 lamV μJ u)) ≠ 0 →\n    have st' := OptionPricingMSARJ.ietStep c lam vBase lamV μJ ρ ν κ θ u dt st;\n    have g := ↑(OptionPricingMSARJ.ietGamma c lam dt);\n    have bRhs := ∑ j : Fin K, ↑(c j) * ↑(Real.exp (-lam j * dt)) * st.ψ j + (∑ j : Fin K, ↑(c j) * ↑(OptionPricingMSARJ.ietW1 dt (lam j))) * st.A;\n    g * OptionPricingMSARJ.alpha2 ν * st'.W ^ 2 - (1 - g * OptionPricingMSARJ.alpha1 ρ ν κ u) * st'.W + (bRhs + g * OptionPricingMSARJ.alpha0 lamV μJ u) = 0 ∧ OptionPricingMSARJ.weightedSum (fun (j : Fin K) => ↑(c j)) st'.ψ = st'.W",
+      "statement_sha256": "2f354d1098687c976d1b8c14bf9c4f477657cffe05b6392cc730ddf0cfff8006",
+      "statement_typed": "∀ {K : ℕ} (c lam : Fin K → ℝ) (vBase lamV μJ ρ ν κ θ u : ℂ) (dt : ℝ) (st : OptionPricingMSARJ.IETState K),\n  1 - (↑(OptionPricingMSARJ.ietGamma c lam dt) : ℂ) * OptionPricingMSARJ.alpha1 ρ ν κ u + OptionPricingMSARJ.principalSqrtPosRe ((1 - (↑(OptionPricingMSARJ.ietGamma c lam dt) : ℂ) * OptionPricingMSARJ.alpha1 ρ ν κ u) ^ 2 - 4 * ((↑(OptionPricingMSARJ.ietGamma c lam dt) : ℂ) * OptionPricingMSARJ.alpha2 ν) * (∑ j : Fin K, (↑(c j) : ℂ) * (↑(Real.exp (-lam j * dt)) : ℂ) * st.ψ j + (∑ j : Fin K, (↑(c j) : ℂ) * (↑(OptionPricingMSARJ.ietW1 dt (lam j)) : ℂ)) * st.A + (↑(OptionPricingMSARJ.ietGamma c lam dt) : ℂ) * OptionPricingMSARJ.alpha0 lamV μJ u)) ≠ 0 →\n    have st' := OptionPricingMSARJ.ietStep c lam vBase lamV μJ ρ ν κ θ u dt st;\n    have g := (↑(OptionPricingMSARJ.ietGamma c lam dt) : ℂ);\n    have bRhs := ∑ j : Fin K, (↑(c j) : ℂ) * (↑(Real.exp (-lam j * dt)) : ℂ) * st.ψ j + (∑ j : Fin K, (↑(c j) : ℂ) * (↑(OptionPricingMSARJ.ietW1 dt (lam j)) : ℂ)) * st.A;\n    g * OptionPricingMSARJ.alpha2 ν * st'.W ^ 2 - (1 - g * OptionPricingMSARJ.alpha1 ρ ν κ u) * st'.W + (bRhs + g * OptionPricingMSARJ.alpha0 lamV μJ u) = 0 ∧ OptionPricingMSARJ.weightedSum (fun (j : Fin K) => (↑(c j) : ℂ)) st'.ψ = st'.W"
+    },
+    {
+      "name": "OptionPricingMSARJ.iet_run_preserves_martingale",
+      "statement": "∀ {K : ℕ} (c lam : Fin K → ℝ) (vBase lamV ρ ν κ θ : ℂ) {μJ : ℂ}, 1 + μJ ≠ 0 → ∀ (dt : ℕ → ℝ) (n : ℕ), OptionPricingMSARJ.ietRun c lam vBase lamV μJ ρ ν κ θ (-Complex.I) dt n = OptionPricingMSARJ.ietZeroState K ∧ Complex.exp (OptionPricingMSARJ.ietRun c lam vBase lamV μJ ρ ν κ θ (-Complex.I) dt n).φ = 1",
+      "statement_sha256": "a279c2cb44c9b5e151ac79e8cb8df429d6296862885478faa141891d640709f9"
+    },
+    {
+      "name": "OptionPricingMSARJ.iet_step_martingale_denom_ne_zero",
+      "statement": "∀ {K : ℕ} (c lam : Fin K → ℝ) (lamV ρ ν κ : ℂ) {μJ : ℂ} (dt : ℝ),\n  1 + μJ ≠ 0 →\n    0 < (1 - ↑(OptionPricingMSARJ.ietGamma c lam dt) * (ρ * ν - κ)).re →\n      have g := ↑(OptionPricingMSARJ.ietGamma c lam dt);\n      have qLin := 1 - g * OptionPricingMSARJ.alpha1 ρ ν κ (-Complex.I);\n      have cRhs := g * OptionPricingMSARJ.alpha0 lamV μJ (-Complex.I);\n      qLin + OptionPricingMSARJ.principalSqrtPosRe (qLin ^ 2 - 4 * (g * OptionPricingMSARJ.alpha2 ν) * cRhs) ≠ 0",
+      "statement_sha256": "6278594bdc1d46b3fe8b7a495928077c477804a84bcf8977ec28e8d87153ce19",
+      "statement_typed": "∀ {K : ℕ} (c lam : Fin K → ℝ) (lamV ρ ν κ : ℂ) {μJ : ℂ} (dt : ℝ),\n  1 + μJ ≠ 0 →\n    0 < (1 - (↑(OptionPricingMSARJ.ietGamma c lam dt) : ℂ) * (ρ * ν - κ)).re →\n      have g := (↑(OptionPricingMSARJ.ietGamma c lam dt) : ℂ);\n      have qLin := 1 - g * OptionPricingMSARJ.alpha1 ρ ν κ (-Complex.I);\n      have cRhs := g * OptionPricingMSARJ.alpha0 lamV μJ (-Complex.I);\n      qLin + OptionPricingMSARJ.principalSqrtPosRe (qLin ^ 2 - 4 * (g * OptionPricingMSARJ.alpha2 ν) * cRhs) ≠ 0"
+    },
+    {
+      "name": "OptionPricingMSARJ.iet_trapezoidal_A_stability",
+      "statement": "∀ {ζ : ℂ}, ζ.re < 0 → 1 - ζ * ↑(OptionPricingMSARJ.phi2 0) ≠ 0 ∧ ‖OptionPricingMSARJ.ietAmplification 0 ζ‖ < 1",
+      "statement_sha256": "f45d7c19a972c5e3c02a063d62424a03a56704e1b2184a792c7febeb7a70a763",
+      "statement_typed": "∀ {ζ : ℂ}, ζ.re < 0 → 1 - ζ * (↑(OptionPricingMSARJ.phi2 0) : ℂ) ≠ 0 ∧ ‖OptionPricingMSARJ.ietAmplification 0 ζ‖ < 1"
+    },
+    {
+      "name": "OptionPricingMSARJ.iet_unconditional_A_stability",
+      "statement": "∀ {z : ℝ}, 0 < z → ∀ {ζ : ℂ}, ζ.re ≤ 0 → 1 - ζ * ↑(OptionPricingMSARJ.phi2 z) ≠ 0 ∧ ‖OptionPricingMSARJ.ietAmplification z ζ‖ < 1",
+      "statement_sha256": "7f9d722a5fd324fb5fc08cee62dd29889928d60774f925d7e7eb322bc98d31b4",
+      "statement_typed": "∀ {z : ℝ}, 0 < z → ∀ {ζ : ℂ}, ζ.re ≤ 0 → 1 - ζ * (↑(OptionPricingMSARJ.phi2 z) : ℂ) ≠ 0 ∧ ‖OptionPricingMSARJ.ietAmplification z ζ‖ < 1"
+    },
+    {
+      "name": "OptionPricingMSARJ.kernelLift_pos",
+      "statement": "∀ {K : ℕ}, 1 ≤ K → ∀ (s0 : ℝ) {h H : ℝ}, 0 < h → 0 < H → H < 1 / 2 → ∀ (t : ℝ), 0 < OptionPricingMSARJ.kernelLift K s0 h H t",
+      "statement_sha256": "5a6c7936d0cbc2469f5126830da68c38a03969e6240ba21c53bf3e95b46a680e"
+    },
+    {
+      "name": "OptionPricingMSARJ.kernel_lift_completely_monotone",
+      "statement": "∀ {K : ℕ}, 1 ≤ K → ∀ (s0 : ℝ) {h H : ℝ}, 0 < h → 0 < H → H < 1 / 2 → ∀ (m : ℕ) (t : ℝ), 0 < (-1) ^ m * iteratedDeriv m (OptionPricingMSARJ.kernelLift K s0 h H) t",
+      "statement_sha256": "b1a337700eb14bec78ce072f395b5b92720e19e5fde7e12ff0edf18b295254b0"
+    },
+    {
+      "name": "OptionPricingMSARJ.kernel_lift_completely_monotone_eq",
+      "statement": "∀ (K : ℕ) (s0 h H : ℝ) (m : ℕ) (t : ℝ), (-1) ^ m * iteratedDeriv m (OptionPricingMSARJ.kernelLift K s0 h H) t = ∑ j : Fin K, OptionPricingMSARJ.liftWeight s0 h H ↑j * OptionPricingMSARJ.liftRate s0 h H ↑j ^ m * Real.exp (-OptionPricingMSARJ.liftRate s0 h H ↑j * t)",
+      "statement_sha256": "8f8455e5b6d304c9e36f3cb04479aee303e669bbaa9bdc50b56f5d58b8ed745f",
+      "statement_typed": "∀ (K : ℕ) (s0 h H : ℝ) (m : ℕ) (t : ℝ), (-1) ^ m * iteratedDeriv m (OptionPricingMSARJ.kernelLift K s0 h H) t = ∑ j : Fin K, OptionPricingMSARJ.liftWeight s0 h H (↑j : ℕ) * OptionPricingMSARJ.liftRate s0 h H (↑j : ℕ) ^ m * Real.exp (-OptionPricingMSARJ.liftRate s0 h H (↑j : ℕ) * t)"
+    },
+    {
+      "name": "OptionPricingMSARJ.kernel_lift_l1_three_way_closed_head",
+      "statement": "∀ (K : ℕ) (s0 : ℝ) {h H ε t₀ : ℝ}, 0 < h → 0 < H → H < 1 / 2 → 0 ≤ ε → ε ≤ t₀ → t₀ ≤ 1 → ∫ (t : ℝ) in 0..1, |OptionPricingMSARJ.kernelLift K s0 h H t - OptionPricingMSARJ.exactKernel H t| ≤ (ε ^ (1 - OptionPricingMSARJ.betaOfH H) / Real.Gamma (2 - OptionPricingMSARJ.betaOfH H) + ε * ∑ j : Fin K, OptionPricingMSARJ.liftWeight s0 h H ↑j + ∫ (t : ℝ) in ε..t₀, |OptionPricingMSARJ.kernelLift K s0 h H t - OptionPricingMSARJ.exactKernel H t|) + ∫ (t : ℝ) in t₀..1, |OptionPricingMSARJ.kernelLift K s0 h H t - OptionPricingMSARJ.exactKernel H t|",
+      "statement_sha256": "4791b49be9fb692702bed4c9e9574d78d076b3c292b037279e4f2f00ae0c2864",
+      "statement_typed": "∀ (K : ℕ) (s0 : ℝ) {h H ε t₀ : ℝ}, 0 < h → 0 < H → H < 1 / 2 → 0 ≤ ε → ε ≤ t₀ → t₀ ≤ 1 → ∫ (t : ℝ) in 0..1, |OptionPricingMSARJ.kernelLift K s0 h H t - OptionPricingMSARJ.exactKernel H t| ≤ (ε ^ (1 - OptionPricingMSARJ.betaOfH H) / Real.Gamma (2 - OptionPricingMSARJ.betaOfH H) + ε * ∑ j : Fin K, OptionPricingMSARJ.liftWeight s0 h H (↑j : ℕ) + ∫ (t : ℝ) in ε..t₀, |OptionPricingMSARJ.kernelLift K s0 h H t - OptionPricingMSARJ.exactKernel H t|) + ∫ (t : ℝ) in t₀..1, |OptionPricingMSARJ.kernelLift K s0 h H t - OptionPricingMSARJ.exactKernel H t|"
+    },
+    {
+      "name": "OptionPricingMSARJ.kernel_lift_limit_half",
+      "statement": "∀ {K : ℕ}, 1 ≤ K → ∀ (s0 : ℝ) {h : ℝ}, 0 < h → ∀ (t : ℝ), Filter.Tendsto (fun (H : ℝ) => OptionPricingMSARJ.kernelLift K s0 h H t) (nhdsWithin (1 / 2) (Set.Iio (1 / 2))) (nhds 1)",
+      "statement_sha256": "a9783cf9564aa3823a156b2999530e669d2940f1ac96430b5e8b8cded5ea86cc"
+    },
+    {
+      "name": "OptionPricingMSARJ.kernel_lift_uniform_limit_half",
+      "statement": "∀ {K : ℕ}, 1 ≤ K → ∀ (s0 : ℝ) {h T : ℝ}, 0 < h → TendstoUniformlyOn (fun (H t : ℝ) => OptionPricingMSARJ.kernelLift K s0 h H t) (fun (x : ℝ) => 1) (nhdsWithin (1 / 2) (Set.Iio (1 / 2))) (Set.Icc 0 T)",
+      "statement_sha256": "d766b502f5e8e2e239907729a1af2ab65c3ed8fd85dfc9f995fc0a5449a994f9"
+    },
+    {
+      "name": "OptionPricingMSARJ.liftRate_pos",
+      "statement": "∀ (s0 : ℝ) {h H : ℝ}, 0 < h → H < 1 / 2 → ∀ (j : ℕ), 0 < OptionPricingMSARJ.liftRate s0 h H j",
+      "statement_sha256": "fe288ad8dda4c0f69135e4e65f72053bf1bd21febd524891a58e17887e22d6db"
+    },
+    {
+      "name": "OptionPricingMSARJ.liftRate_strictMono",
+      "statement": "∀ (s0 : ℝ) {h H : ℝ}, 0 < h → H < 1 / 2 → StrictMono (OptionPricingMSARJ.liftRate s0 h H)",
+      "statement_sha256": "3465f8023638232587d30d1ad2a77c76c20f1bf32cf90a238d747c5b45b3353a"
+    },
+    {
+      "name": "OptionPricingMSARJ.liftRate_zero_tendsto_zero",
+      "statement": "∀ (s0 : ℝ) {h : ℝ}, 0 < h → Filter.Tendsto (fun (H : ℝ) => OptionPricingMSARJ.liftRate s0 h H 0) (nhdsWithin (1 / 2) (Set.Iio (1 / 2))) (nhds 0)",
+      "statement_sha256": "8055a9516f7b4e31027baaa0417254d8142b51f78645887e65a28944ec7f6219"
+    },
+    {
+      "cast_targets": [
+        "Nat.cast : ℕ → ℝ"
+      ],
+      "name": "OptionPricingMSARJ.liftWeight_mul_rate_zero_hasSum",
+      "statement": "∀ (s0 : ℝ) {h H : ℝ}, 0 < h → H < 1 / 2 → HasSum (fun (n : ℕ) => Real.sin (Real.pi * OptionPricingMSARJ.betaOfH H) / Real.pi * h * Real.exp (OptionPricingMSARJ.betaOfH H * (s0 - ↑n * h)) * Real.exp (s0 - ↑n * h)) (OptionPricingMSARJ.liftWeight s0 h H 0 * OptionPricingMSARJ.liftRate s0 h H 0)",
+      "statement_sha256": "280ed782d25377fbb62f94bf2565cc110f57f021d2ba92585980873092f0eefc",
+      "statement_typed": "∀ (s0 : ℝ) {h H : ℝ}, 0 < h → H < 1 / 2 → HasSum (fun (n : ℕ) => Real.sin (Real.pi * OptionPricingMSARJ.betaOfH H) / Real.pi * h * Real.exp (OptionPricingMSARJ.betaOfH H * (s0 - (↑n : ℝ) * h)) * Real.exp (s0 - (↑n : ℝ) * h)) (OptionPricingMSARJ.liftWeight s0 h H 0 * OptionPricingMSARJ.liftRate s0 h H 0)"
+    },
+    {
+      "name": "OptionPricingMSARJ.liftWeight_pos",
+      "statement": "∀ (s0 : ℝ) {h H : ℝ}, 0 < h → 0 < H → H < 1 / 2 → ∀ (j : ℕ), 0 < OptionPricingMSARJ.liftWeight s0 h H j",
+      "statement_sha256": "9ca4d23a9e3a73309b86b2814c589b0ccbcfef18ac10e4c81824558b70d7e99f"
+    },
+    {
+      "name": "OptionPricingMSARJ.liftWeight_succ_tendsto_zero",
+      "statement": "∀ (s0 h : ℝ) (j : ℕ), Filter.Tendsto (fun (H : ℝ) => OptionPricingMSARJ.liftWeight s0 h H (j + 1)) (nhdsWithin (1 / 2) (Set.Iio (1 / 2))) (nhds 0)",
+      "statement_sha256": "e879c5585cf3d099f6bbb72ea82c85cff3a9d8b380f8901221a1da165aa7c940"
+    },
+    {
+      "cast_targets": [
+        "Nat.cast : ℕ → ℝ"
+      ],
+      "name": "OptionPricingMSARJ.liftWeight_zero_hasSum",
+      "statement": "∀ (s0 : ℝ) {h H : ℝ}, 0 < h → H < 1 / 2 → HasSum (fun (n : ℕ) => Real.sin (Real.pi * OptionPricingMSARJ.betaOfH H) / Real.pi * h * Real.exp (OptionPricingMSARJ.betaOfH H * (s0 - ↑n * h))) (OptionPricingMSARJ.liftWeight s0 h H 0)",
+      "statement_sha256": "c58598c027ad54d8cfb4351350b17a888d41cbf142d2fa9be771321ca71e5c9f",
+      "statement_typed": "∀ (s0 : ℝ) {h H : ℝ}, 0 < h → H < 1 / 2 → HasSum (fun (n : ℕ) => Real.sin (Real.pi * OptionPricingMSARJ.betaOfH H) / Real.pi * h * Real.exp (OptionPricingMSARJ.betaOfH H * (s0 - (↑n : ℝ) * h))) (OptionPricingMSARJ.liftWeight s0 h H 0)"
+    },
+    {
+      "name": "OptionPricingMSARJ.liftWeight_zero_tendsto_one",
+      "statement": "∀ (s0 : ℝ) {h : ℝ}, 0 < h → Filter.Tendsto (fun (H : ℝ) => OptionPricingMSARJ.liftWeight s0 h H 0) (nhdsWithin (1 / 2) (Set.Iio (1 / 2))) (nhds 1)",
+      "statement_sha256": "2228ca3bbf282d84295192ad5829ca6defae3ab3c0e5d0376d4ac2fdc0395872"
+    },
+    {
+      "name": "OptionPricingMSARJ.martingale_all_six_static_no_arbitrage_laws",
+      "statement": "∀ {Ω : Type u_1} {m₁ m₀ : MeasurableSpace Ω} (hm : m₁ ≤ m₀) (μ : MeasureTheory.Measure Ω) [MeasureTheory.IsProbabilityMeasure μ] [MeasureTheory.SigmaFinite (μ.trim hm)] {F₁ F₂ : Ω → ℝ} {F₀ : ℝ}, MeasureTheory.Integrable F₂ μ → 0 ≤ᵐ[μ] F₂ → ∫ (ω : Ω), F₂ ω ∂μ = F₀ → F₁ =ᵐ[μ] μ[F₂ | m₁] → (∀ (K : ℝ), OptionPricingMSARJ.callPrice μ F₂ K - OptionPricingMSARJ.putPrice μ F₂ K = F₀ - K) ∧ (∀ (K : ℝ), 0 ≤ K → max (F₀ - K) 0 ≤ OptionPricingMSARJ.callPrice μ F₂ K ∧ OptionPricingMSARJ.callPrice μ F₂ K ≤ F₀) ∧ (∀ (K₁ K₂ : ℝ), K₁ ≤ K₂ → OptionPricingMSARJ.callPrice μ F₂ K₂ ≤ OptionPricingMSARJ.callPrice μ F₂ K₁) ∧ (∀ (K₁ K₂ : ℝ), K₁ < K₂ → -1 ≤ (OptionPricingMSARJ.callPrice μ F₂ K₂ - OptionPricingMSARJ.callPrice μ F₂ K₁) / (K₂ - K₁) ∧ (OptionPricingMSARJ.callPrice μ F₂ K₂ - OptionPricingMSARJ.callPrice μ F₂ K₁) / (K₂ - K₁) ≤ 0) ∧ (∀ (K₁ K₂ K₃ : ℝ), K₁ < K₂ → K₂ < K₃ → (K₃ - K₁) * OptionPricingMSARJ.callPrice μ F₂ K₂ ≤ (K₃ - K₂) * OptionPricingMSARJ.callPrice μ F₂ K₁ + (K₂ - K₁) * OptionPricingMSARJ.callPrice μ F₂ K₃) ∧ ∀ (K : ℝ), OptionPricingMSARJ.callPrice μ F₁ K ≤ OptionPricingMSARJ.callPrice μ F₂ K",
+      "statement_sha256": "cb578c02dd6c4502ad3ceb222ae251d3952157a2b6d29f4f2c4572f74631509a"
+    },
+    {
+      "name": "OptionPricingMSARJ.martingale_normalized_calendar_monotonicity",
+      "statement": "∀ {Ω : Type u_1} {m₁ m₀ : MeasurableSpace Ω} (hm : m₁ ≤ m₀) (μ : MeasureTheory.Measure Ω) [MeasureTheory.IsProbabilityMeasure μ] [MeasureTheory.SigmaFinite (μ.trim hm)] {M₁ M₂ : Ω → ℝ}, MeasureTheory.Integrable M₂ μ → M₁ =ᵐ[μ] μ[M₂ | m₁] → ∀ {F₁ F₂ : ℝ}, 0 < F₁ → 0 < F₂ → ∀ (m : ℝ), OptionPricingMSARJ.callPrice μ (fun (ω : Ω) => F₁ * M₁ ω) (m * F₁) / F₁ ≤ OptionPricingMSARJ.callPrice μ (fun (ω : Ω) => F₂ * M₂ ω) (m * F₂) / F₂",
+      "statement_sha256": "a2472588589ce2ac7d75fd53b22bb7e4e6e2a1e5b8d6e5a283fc71c88df1e3a7"
+    },
+    {
+      "name": "OptionPricingMSARJ.mv_delta_constant_intensity_deriv_V",
+      "statement": "∀ {F V : ℝ}, F ≠ 0 → ∀ (CF vegaRough ρ ν lam0 EjC Ej2 : ℝ), V + lam0 * Ej2 ≠ 0 → HasDerivAt (fun (v : ℝ) => OptionPricingMSARJ.mvDeltaConstIntensity F v CF vegaRough ρ ν lam0 EjC Ej2) (lam0 * ((CF * F + ρ * ν * vegaRough) * Ej2 - EjC) / (F * (V + lam0 * Ej2) ^ 2)) V",
+      "statement_sha256": "160b3df568b678c0262063313a41b606aa7f22dcb6bd2d02c218680f39cf487e"
+    },
+    {
+      "name": "OptionPricingMSARJ.mv_delta_single_scale_Y_vt_independent",
+      "statement": "∀ {K : ℕ} {F V₁ V₂ : ℝ}, F ≠ 0 → V₁ ≠ 0 → V₂ ≠ 0 → ∀ (CF : ℝ) (dCY : Fin K → ℝ) (vegaFast ρ ν lamV EjC Ej2 : ℝ), 1 + lamV * Ej2 ≠ 0 → OptionPricingMSARJ.mvDeltaRawY F V₁ 0 CF dCY vegaFast ρ ν lamV EjC Ej2 = OptionPricingMSARJ.mvDeltaRawY F V₂ 0 CF dCY vegaFast ρ ν lamV EjC Ej2",
+      "statement_sha256": "4282ff0128e9a2e84d288cb387eb378aee0d060019ebfa718475da7f2ac6aac4"
+    },
+    {
+      "name": "OptionPricingMSARJ.mv_delta_single_scale_deriv_V_zero",
+      "statement": "∀ {F V : ℝ}, F ≠ 0 → 0 < V → ∀ (CF vegaRough vegaFast ρ ν lamV EjC Ej2 : ℝ), 1 + lamV * Ej2 ≠ 0 → HasDerivAt (fun (v : ℝ) => OptionPricingMSARJ.mvDeltaRaw F v 0 CF vegaRough vegaFast ρ ν lamV EjC Ej2) 0 V",
+      "statement_sha256": "d530e728315e918ad034fc91c5961e74dbd128c0293944ccdee278a30856c8a9"
+    },
+    {
+      "name": "OptionPricingMSARJ.mv_delta_single_scale_heston_limit",
+      "statement": "∀ (F CF vegaRough ρ ν EjC Ej2 : ℝ), OptionPricingMSARJ.mvDeltaRough F CF vegaRough ρ ν 0 EjC Ej2 = CF + ρ * ν / F * vegaRough",
+      "statement_sha256": "db97a525bbec36531090fa5ff871a8b45155147bd7179c892c6b7ce8d702b281"
+    },
+    {
+      "name": "OptionPricingMSARJ.mv_delta_single_scale_residual_form",
+      "statement": "∀ {F : ℝ}, F ≠ 0 → ∀ (CF vegaRough ρ ν lamV EjC Ej2 : ℝ), 1 + lamV * Ej2 ≠ 0 → OptionPricingMSARJ.mvDeltaRough F CF vegaRough ρ ν lamV EjC Ej2 = CF + (ρ * ν / F * vegaRough + lamV / F * (EjC - CF * F * Ej2)) / (1 + lamV * Ej2)",
+      "statement_sha256": "1f4c484108b2af59283d082d4c1ba3d87625a65a2d24540031b8c36d759c291d"
+    },
+    {
+      "name": "OptionPricingMSARJ.mv_delta_single_scale_vt_independent",
+      "statement": "∀ {F V : ℝ}, F ≠ 0 → V ≠ 0 → ∀ (CF vegaRough vegaFast ρ ν lamV EjC Ej2 : ℝ), 1 + lamV * Ej2 ≠ 0 → OptionPricingMSARJ.mvDeltaRaw F V 0 CF vegaRough vegaFast ρ ν lamV EjC Ej2 = OptionPricingMSARJ.mvDeltaRough F CF vegaRough ρ ν lamV EjC Ej2",
+      "statement_sha256": "946c187e6031afcbd78bc6bbb749839ff248b6fc5c799637e1f6cd0d865f6851"
+    },
+    {
+      "name": "OptionPricingMSARJ.mv_delta_two_scale_convex_combination",
+      "statement": "∀ {F Vrough Vfast : ℝ}, F ≠ 0 → Vrough + Vfast ≠ 0 → ∀ (CF vegaRough vegaFast ρ ν lamV EjC Ej2 : ℝ), 1 + lamV * Ej2 ≠ 0 → OptionPricingMSARJ.mvDeltaRaw F Vrough Vfast CF vegaRough vegaFast ρ ν lamV EjC Ej2 = OptionPricingMSARJ.varShare Vrough Vfast * OptionPricingMSARJ.mvDeltaRough F CF vegaRough ρ ν lamV EjC Ej2 + (1 - OptionPricingMSARJ.varShare Vrough Vfast) * OptionPricingMSARJ.mvDeltaFast F CF vegaFast ρ ν lamV EjC Ej2",
+      "statement_sha256": "19d0a030ed75c7eda7ea201804c8082a6164b3da386f54178a629b359997e46c"
+    },
+    {
+      "name": "OptionPricingMSARJ.mv_delta_two_scale_deriv_Vrough",
+      "statement": "∀ {F Vrough Vfast : ℝ}, F ≠ 0 → Vrough + Vfast ≠ 0 → ∀ (CF vegaRough vegaFast ρ ν lamV EjC Ej2 : ℝ), 1 + lamV * Ej2 ≠ 0 → HasDerivAt (fun (Vr : ℝ) => OptionPricingMSARJ.mvDeltaRaw F Vr Vfast CF vegaRough vegaFast ρ ν lamV EjC Ej2) (ρ * ν / (F * (1 + lamV * Ej2)) * (Vfast / (Vrough + Vfast) ^ 2) * (vegaRough - vegaFast)) Vrough",
+      "statement_sha256": "1ac1f4b45c0af1c246509bdd6e9df692916f312b0077d5734205211dba17d729"
+    },
+    {
+      "name": "OptionPricingMSARJ.mv_delta_two_scale_deriv_Vrough_ne_zero",
+      "statement": "∀ {F Vrough Vfast ρ ν vegaRough vegaFast lamV Ej2 : ℝ}, F ≠ 0 → Vrough + Vfast ≠ 0 → Vfast ≠ 0 → ρ ≠ 0 → ν ≠ 0 → vegaRough ≠ vegaFast → 1 + lamV * Ej2 ≠ 0 → ρ * ν / (F * (1 + lamV * Ej2)) * (Vfast / (Vrough + Vfast) ^ 2) * (vegaRough - vegaFast) ≠ 0",
+      "statement_sha256": "a74f9f0ff96e733eae7f1ceed800926531b898f009598bdcd97372cf0fe05edc"
+    },
+    {
+      "name": "OptionPricingMSARJ.mv_delta_two_scale_homogeneous_deg_zero",
+      "statement": "∀ {F Vrough Vfast α : ℝ}, α ≠ 0 → ∀ (CF vegaRough vegaFast ρ ν lamV EjC Ej2 : ℝ), OptionPricingMSARJ.mvDeltaRaw F (α * Vrough) (α * Vfast) CF vegaRough vegaFast ρ ν lamV EjC Ej2 = OptionPricingMSARJ.mvDeltaRaw F Vrough Vfast CF vegaRough vegaFast ρ ν lamV EjC Ej2",
+      "statement_sha256": "6d5e827007d2ed350f69a9e8629c8762430b69eedb8610e185f2aaa54c0fee6f"
+    },
+    {
+      "name": "OptionPricingMSARJ.mv_delta_two_scale_naive_bias",
+      "statement": "∀ {F Vrough Vfast : ℝ}, F ≠ 0 → Vrough + Vfast ≠ 0 → ∀ (CF vegaRough vegaFast ρ ν lamV EjC Ej2 : ℝ), 1 + lamV * Ej2 ≠ 0 → OptionPricingMSARJ.mvDeltaRaw F Vrough Vfast CF vegaRough vegaFast ρ ν lamV EjC Ej2 - OptionPricingMSARJ.mvDeltaRough F CF vegaRough ρ ν lamV EjC Ej2 = (1 - OptionPricingMSARJ.varShare Vrough Vfast) * (ρ * ν / F * (vegaFast - vegaRough) / (1 + lamV * Ej2))",
+      "statement_sha256": "a479a9ee5a4080a52ac88ef259e2fdf22b45f205598ab18278c97714f0344515"
+    },
+    {
+      "name": "OptionPricingMSARJ.ntbClamp_eq_self_iff",
+      "statement": "∀ (hPrev Δ : ℝ) {δ : ℝ}, 0 ≤ δ → (OptionPricingMSARJ.ntbClamp hPrev Δ δ = hPrev ↔ |hPrev - Δ| ≤ δ)",
+      "statement_sha256": "c1587bd62c366427698fc709324c39612a93afdef1a09abd1669954bd4c6af43"
+    },
+    {
+      "name": "OptionPricingMSARJ.ntbClamp_mem_band",
+      "statement": "∀ (hPrev Δ : ℝ) {δ : ℝ}, 0 ≤ δ → Δ - δ ≤ OptionPricingMSARJ.ntbClamp hPrev Δ δ ∧ OptionPricingMSARJ.ntbClamp hPrev Δ δ ≤ Δ + δ",
+      "statement_sha256": "58a82704ab3b956839fe719d7b49861ba0d3216db383e6c7d7aac3c1ff7112c8"
+    },
+    {
+      "name": "OptionPricingMSARJ.ntbHalfWidth_nonneg",
+      "statement": "∀ {cNtb κTc : ℝ}, 0 ≤ cNtb → 0 ≤ κTc → ∀ (F Γ : ℝ), 0 ≤ OptionPricingMSARJ.ntbHalfWidth cNtb κTc F Γ",
+      "statement_sha256": "7e4b1710943d0898a6e5c576f881fde010abd31aea6e482c14d8aeafeb4e10d2"
+    },
+    {
+      "name": "OptionPricingMSARJ.ntbHalfWidth_scale_invariant",
+      "statement": "∀ (cNtb κTc F Γ : ℝ) {α : ℝ}, α ≠ 0 → OptionPricingMSARJ.ntbHalfWidth cNtb κTc (α * F) (Γ / α) = OptionPricingMSARJ.ntbHalfWidth cNtb κTc F Γ",
+      "statement_sha256": "385be61a5fcec0b81ae147a1503cec71ae6b7ed86322e8b238884b27e5de720b"
+    },
+    {
+      "name": "OptionPricingMSARJ.riccati_martingale_fixed_point",
+      "statement": "∀ {K : ℕ} (c lam : Fin K → ℂ) (vBase lamV ρ ν κ θ γFast : ℂ) {μJ : ℂ}, 1 + μJ ≠ 0 → OptionPricingMSARJ.riccatiF lamV μJ ρ ν κ (-Complex.I) 0 = 0 ∧ (∀ (j : Fin K), OptionPricingMSARJ.riccatiRHS_rough c lam lamV μJ ρ ν κ (-Complex.I) 0 j = 0) ∧ OptionPricingMSARJ.riccatiRHS_fast lamV μJ ρ ν γFast (-Complex.I) 0 = 0 ∧ OptionPricingMSARJ.riccatiRHS_phi c vBase lamV μJ ρ ν κ θ (-Complex.I) 0 = 0",
+      "statement_sha256": "cabea6049e4bf83c0bdd4d6864d2d07906dce3003680d98845c3e4e52d9016f6"
+    },
+    {
+      "name": "OptionPricingMSARJ.riccati_martingale_fixed_point_DE",
+      "statement": "∀ {K : ℕ} (c lam : Fin K → ℂ) (vBase lamV lamVUp ρ ν κ θ γFast : ℂ) {μJ μJUp : ℂ}, 1 + μJ ≠ 0 → 1 - μJUp ≠ 0 → OptionPricingMSARJ.riccatiFDE lamV μJ lamVUp μJUp ρ ν κ (-Complex.I) 0 = 0 ∧ (∀ (j : Fin K), OptionPricingMSARJ.riccatiRHS_rough_DE c lam lamV μJ lamVUp μJUp ρ ν κ (-Complex.I) 0 j = 0) ∧ OptionPricingMSARJ.riccatiRHS_fast_DE lamV μJ lamVUp μJUp ρ ν γFast (-Complex.I) 0 = 0 ∧ OptionPricingMSARJ.riccatiRHS_phi_DE c vBase lamV μJ lamVUp μJUp ρ ν κ θ (-Complex.I) 0 = 0",
+      "statement_sha256": "7b6add1566b37f4c2fbd89a1723d88d2ebe42a006def11dd3cab69746ebb424a"
+    },
+    {
+      "name": "OptionPricingMSARJ.riccati_normalization_zero",
+      "statement": "∀ {K : ℕ} (c lam : Fin K → ℂ) (vBase lamV μJ ρ ν κ θ γFast : ℂ), OptionPricingMSARJ.riccatiF lamV μJ ρ ν κ 0 0 = 0 ∧ (∀ (j : Fin K), OptionPricingMSARJ.riccatiRHS_rough c lam lamV μJ ρ ν κ 0 0 j = 0) ∧ OptionPricingMSARJ.riccatiRHS_fast lamV μJ ρ ν γFast 0 0 = 0 ∧ OptionPricingMSARJ.riccatiRHS_phi c vBase lamV μJ ρ ν κ θ 0 0 = 0",
+      "statement_sha256": "777d1131bebddf1a5de4017b272eb3b3874504d1bdd2aadc3c4e9235513897ce"
+    },
+    {
+      "name": "OptionPricingMSARJ.ssviTotalVarDeriv_hasDerivAt",
+      "statement": "∀ (k θ φ ρ : ℝ), |ρ| < 1 → HasDerivAt (fun (x : ℝ) => OptionPricingMSARJ.ssviTotalVarDeriv x θ φ ρ) (OptionPricingMSARJ.ssviTotalVarSecondDeriv k θ φ ρ) k",
+      "statement_sha256": "f48620cc96a8e1cb3c2b2f69adf23b56f66713503360c61c44d3db5dbfdd9af5"
+    },
+    {
+      "name": "OptionPricingMSARJ.ssviTotalVar_hasDerivAt",
+      "statement": "∀ (k θ φ ρ : ℝ), |ρ| < 1 → HasDerivAt (fun (x : ℝ) => OptionPricingMSARJ.ssviTotalVar x θ φ ρ) (OptionPricingMSARJ.ssviTotalVarDeriv k θ φ ρ) k",
+      "statement_sha256": "e5cceee66add5275137b314560f09679a5ad4b1e808077ecebda3e7d886adf61"
+    },
+    {
+      "name": "OptionPricingMSARJ.ssvi_thm41_calendar_hasDerivAt_nonneg",
+      "statement": "∀ (k θ : ℝ) {φ : ℝ → ℝ} {φ' ρ : ℝ}, HasDerivAt φ φ' θ → 0 < φ θ → |ρ| < 1 → 0 ≤ (φ θ + θ * φ') / φ θ → ρ ^ 2 * ((φ θ + θ * φ') / φ θ) ≤ 1 + √(1 - ρ ^ 2) → HasDerivAt (fun (t : ℝ) => OptionPricingMSARJ.ssviTotalVar k t (φ t) ρ) (OptionPricingMSARJ.ssviTotalVarThetaDeriv k θ (φ θ) φ' ρ) θ ∧ 0 ≤ OptionPricingMSARJ.ssviTotalVarThetaDeriv k θ (φ θ) φ' ρ",
+      "statement_sha256": "39a25245f11a3e961ba560ac5d3a579c86a06219b244e8710281888e8f9bdc20"
+    },
+    {
+      "name": "OptionPricingMSARJ.ssvi_thm42_durrleman_pos",
+      "statement": "∀ (k : ℝ) {θ φ ρ : ℝ}, 0 < θ → 0 < φ → |ρ| < 1 → θ * φ * (1 + |ρ|) ≤ 4 → θ * φ ^ 2 * (1 + |ρ|) ≤ 4 → 0 < OptionPricingMSARJ.ssviDurrlemanG k θ φ ρ",
+      "statement_sha256": "7375c3d39e041d9d0beefdf60832e3308939a9c70f5214e0259ceb572071bbd2"
+    },
+    {
+      "name": "OptionPricingMSARJ.ssvi_wing_slope_bound",
+      "statement": "∀ (k : ℝ) {θ φ ρ : ℝ}, 0 < θ → 0 < φ → |ρ| < 1 → θ * φ * (1 + |ρ|) < 4 → |OptionPricingMSARJ.ssviTotalVarDeriv k θ φ ρ| < 2",
+      "statement_sha256": "7834329e142f6017c8e0d75129ee991f9023a7d1eebc1fab0563e9b2cb774190"
+    },
+    {
+      "name": "OptionPricingMSARJ.varShare_mem_Icc",
+      "statement": "∀ {Vrough Vfast : ℝ}, 0 ≤ Vrough → 0 ≤ Vfast → 0 < Vrough + Vfast → OptionPricingMSARJ.varShare Vrough Vfast ∈ Set.Icc 0 1",
+      "statement_sha256": "676a99fd9e1829cbe352adba91fe9f35e9ee07f6e7d2b7eb53a24c987e597578"
+    },
+    {
+      "name": "OptionPricingMSARJ.y_basis_ito_drift_zero",
+      "statement": "∀ {K : ℕ} (c lam Y ψ dψ : Fin K → ℂ) (vBase Vfast Dfast dDfast dphi lamV μJ ρ ν κ θ γFast u : ℂ), (∀ (j : Fin K), dψ j = OptionPricingMSARJ.riccatiRHS_rough c lam lamV μJ ρ ν κ u ψ j) → dDfast = OptionPricingMSARJ.riccatiRHS_fast lamV μJ ρ ν γFast u Dfast → dphi = OptionPricingMSARJ.riccatiRHS_phi c vBase lamV μJ ρ ν κ θ u ψ → OptionPricingMSARJ.itoDriftResidual c lam Y ψ dψ vBase Vfast Dfast dDfast dphi lamV μJ ρ ν κ θ γFast u = 0",
+      "statement_sha256": "f899cbcf3a4fda020f6d78207d6d9ec784aee2ce14abe9a26bf8371eb51dbe92"
+    },
+    {
+      "name": "OptionPricingMSARJ.y_basis_ito_drift_zero_DE",
+      "statement": "∀ {K : ℕ} (c lam Y ψ dψ : Fin K → ℂ) (vBase Vfast Dfast dDfast dphi lamV μJ lamVUp μJUp ρ ν κ θ γFast u : ℂ), (∀ (j : Fin K), dψ j = OptionPricingMSARJ.riccatiRHS_rough_DE c lam lamV μJ lamVUp μJUp ρ ν κ u ψ j) → dDfast = OptionPricingMSARJ.riccatiRHS_fast_DE lamV μJ lamVUp μJUp ρ ν γFast u Dfast → dphi = OptionPricingMSARJ.riccatiRHS_phi_DE c vBase lamV μJ lamVUp μJUp ρ ν κ θ u ψ → OptionPricingMSARJ.itoDriftResidualDE c lam Y ψ dψ vBase Vfast Dfast dDfast dphi lamV μJ lamVUp μJUp ρ ν κ θ γFast u = 0",
+      "statement_sha256": "c58c6e0423903f5d0443df357d2e115f70c6dffb4b358304d4994309ea0cae95"
+    }
+  ]
+}

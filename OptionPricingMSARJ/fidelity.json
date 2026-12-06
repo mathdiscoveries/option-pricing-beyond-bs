@@ -1,0 +1,1233 @@
+{
+  "schema_version": 2,
+  "target": "OptionPricingMSARJ",
+  "spec_module": "Challenge",
+  "sources_sha256": "bbcb452e40f93dc52f650c67647e0ca6a7dac515eb3d88b0140709da5306facb",
+  "external_hypotheses": [],
+  "claims": [
+    {
+      "claim_id": "C01",
+      "is_main": false,
+      "role": "supporting",
+      "informal_statement": "For all `s0, h, H : ℝ` with `0 < h`, `0 < H`, and `H < 1 / 2`, and every `j : ℕ`, `0 < liftWeight s0 h H j`.",
+      "lean_theorem": "OptionPricingMSARJ.liftWeight_pos",
+      "lean_statement_sha256": "9ca4d23a9e3a73309b86b2814c589b0ccbcfef18ac10e4c81824558b70d7e99f",
+      "nonvacuous_witness": "OptionPricingMSARJ.Sanity.liftWeight_pos_nonvacuous",
+      "fidelity": "exact",
+      "counts_as_lean": true
+    },
+    {
+      "claim_id": "C02",
+      "is_main": false,
+      "role": "supporting",
+      "informal_statement": "For all `s0, h, H : ℝ` with `0 < h` and `H < 1 / 2`, and every `j : ℕ`, `0 < liftRate s0 h H j`.",
+      "lean_theorem": "OptionPricingMSARJ.liftRate_pos",
+      "lean_statement_sha256": "fe288ad8dda4c0f69135e4e65f72053bf1bd21febd524891a58e17887e22d6db",
+      "nonvacuous_witness": "OptionPricingMSARJ.Sanity.liftRate_pos_nonvacuous",
+      "fidelity": "exact",
+      "counts_as_lean": true
+    },
+    {
+      "claim_id": "C03",
+      "is_main": false,
+      "role": "supporting",
+      "informal_statement": "For all `s0, h, H : ℝ` with `0 < h` and `H < 1 / 2`, the sequence `j ↦ liftRate s0 h H j` on `ℕ` is strictly increasing (`StrictMono`).",
+      "lean_theorem": "OptionPricingMSARJ.liftRate_strictMono",
+      "lean_statement_sha256": "3465f8023638232587d30d1ad2a77c76c20f1bf32cf90a238d747c5b45b3353a",
+      "nonvacuous_witness": "OptionPricingMSARJ.Sanity.liftRate_strictMono_nonvacuous",
+      "fidelity": "exact",
+      "counts_as_lean": true
+    },
+    {
+      "claim_id": "C04",
+      "is_main": false,
+      "role": "compound_core",
+      "informal_statement": "For every `K : ℕ` with `1 ≤ K`, all `s0, h, H, t : ℝ` with `0 < h`, `0 < H`, and `H < 1 / 2`, `0 < kernelLift K s0 h H t`.",
+      "lean_theorem": "OptionPricingMSARJ.kernelLift_pos",
+      "lean_statement_sha256": "5a6c7936d0cbc2469f5126830da68c38a03969e6240ba21c53bf3e95b46a680e",
+      "nonvacuous_witness": "OptionPricingMSARJ.Sanity.kernelLift_pos_nonvacuous",
+      "fidelity": "exact",
+      "counts_as_lean": true
+    },
+    {
+      "claim_id": "C05",
+      "is_main": false,
+      "role": "compound_core",
+      "informal_statement": "For all `s0, h, H : ℝ` with `0 < h` and `H < 1 / 2`, the infinite series `∑' n : ℕ, (Real.sin (Real.pi * betaOfH H) / Real.pi) * h * Real.exp (betaOfH H * (s0 - (n : ℝ) * h))` converges (`HasSum`) to `liftWeight s0 h H 0`.",
+      "lean_theorem": "OptionPricingMSARJ.liftWeight_zero_hasSum",
+      "lean_statement_sha256": "c58598c027ad54d8cfb4351350b17a888d41cbf142d2fa9be771321ca71e5c9f",
+      "nonvacuous_witness": "OptionPricingMSARJ.Sanity.liftWeight_zero_hasSum_nonvacuous",
+      "fidelity": "exact",
+      "counts_as_lean": true
+    },
+    {
+      "claim_id": "C06",
+      "is_main": false,
+      "role": "compound_core",
+      "informal_statement": "For all `s0, h, H : ℝ` with `0 < h` and `H < 1 / 2`, the first-moment infinite series `∑' n : ℕ, ((Real.sin (Real.pi * betaOfH H) / Real.pi) * h * Real.exp (betaOfH H * (s0 - (n : ℝ) * h))) * Real.exp (s0 - (n : ℝ) * h)` converges (`HasSum`) to `liftWeight s0 h H 0 * liftRate s0 h H 0`.",
+      "lean_theorem": "OptionPricingMSARJ.liftWeight_mul_rate_zero_hasSum",
+      "lean_statement_sha256": "280ed782d25377fbb62f94bf2565cc110f57f021d2ba92585980873092f0eefc",
+      "nonvacuous_witness": "OptionPricingMSARJ.Sanity.liftWeight_mul_rate_zero_hasSum_nonvacuous",
+      "fidelity": "exact",
+      "counts_as_lean": true
+    },
+    {
+      "claim_id": "C07",
+      "is_main": false,
+      "role": "supporting",
+      "informal_statement": "For all `K, m : ℕ` and all `s0, h, H, t : ℝ`, `(-1 : ℝ) ^ m * iteratedDeriv m (kernelLift K s0 h H) t = ∑ j : Fin K, liftWeight s0 h H j.1 * (liftRate s0 h H j.1) ^ m * Real.exp (-(liftRate s0 h H j.1) * t)`.",
+      "lean_theorem": "OptionPricingMSARJ.kernel_lift_completely_monotone_eq",
+      "lean_statement_sha256": "8f8455e5b6d304c9e36f3cb04479aee303e669bbaa9bdc50b56f5d58b8ed745f",
+      "nonvacuous_witness": "OptionPricingMSARJ.Sanity.kernel_lift_completely_monotone_eq_nonvacuous",
+      "fidelity": "exact",
+      "counts_as_lean": true
+    },
+    {
+      "claim_id": "C08",
+      "is_main": true,
+      "role": "main",
+      "informal_statement": "For every `K : ℕ` with `1 ≤ K`, all `s0, h, H, t : ℝ` with `0 < h`, `0 < H`, and `H < 1 / 2`, and every derivative order `m : ℕ`, `0 < (-1 : ℝ) ^ m * iteratedDeriv m (kernelLift K s0 h H) t`.",
+      "lean_theorem": "OptionPricingMSARJ.kernel_lift_completely_monotone",
+      "lean_statement_sha256": "b1a337700eb14bec78ce072f395b5b92720e19e5fde7e12ff0edf18b295254b0",
+      "nonvacuous_witness": "OptionPricingMSARJ.Sanity.kernel_lift_completely_monotone_nonvacuous",
+      "fidelity": "exact",
+      "counts_as_lean": true
+    },
+    {
+      "claim_id": "C09",
+      "is_main": false,
+      "role": "supporting",
+      "informal_statement": "For all `s0, h : ℝ` with `0 < h`, `liftWeight s0 h H 0` tends to `1` as `H → (1 / 2)⁻` (`𝓝[<] (1 / 2 : ℝ)`).",
+      "lean_theorem": "OptionPricingMSARJ.liftWeight_zero_tendsto_one",
+      "lean_statement_sha256": "2228ca3bbf282d84295192ad5829ca6defae3ab3c0e5d0376d4ac2fdc0395872",
+      "nonvacuous_witness": "OptionPricingMSARJ.Sanity.liftWeight_zero_tendsto_one_nonvacuous",
+      "fidelity": "exact",
+      "counts_as_lean": true
+    },
+    {
+      "claim_id": "C10",
+      "is_main": false,
+      "role": "supporting",
+      "informal_statement": "For all `s0, h : ℝ` with `0 < h`, `liftRate s0 h H 0` tends to `0` as `H → (1 / 2)⁻` (`𝓝[<] (1 / 2 : ℝ)`).",
+      "lean_theorem": "OptionPricingMSARJ.liftRate_zero_tendsto_zero",
+      "lean_statement_sha256": "8055a9516f7b4e31027baaa0417254d8142b51f78645887e65a28944ec7f6219",
+      "nonvacuous_witness": "OptionPricingMSARJ.Sanity.liftRate_zero_tendsto_zero_nonvacuous",
+      "fidelity": "exact",
+      "counts_as_lean": true
+    },
+    {
+      "claim_id": "C11",
+      "is_main": false,
+      "role": "supporting",
+      "informal_statement": "For all `s0, h : ℝ` and every `j : ℕ`, `liftWeight s0 h H (j + 1)` tends to `0` as `H → (1 / 2)⁻` (`𝓝[<] (1 / 2 : ℝ)`).",
+      "lean_theorem": "OptionPricingMSARJ.liftWeight_succ_tendsto_zero",
+      "lean_statement_sha256": "e879c5585cf3d099f6bbb72ea82c85cff3a9d8b380f8901221a1da165aa7c940",
+      "nonvacuous_witness": "OptionPricingMSARJ.Sanity.liftWeight_succ_tendsto_zero_nonvacuous",
+      "fidelity": "exact",
+      "counts_as_lean": true
+    },
+    {
+      "claim_id": "C12",
+      "is_main": false,
+      "role": "compound_core",
+      "informal_statement": "For every `K : ℕ` with `1 ≤ K`, all `s0, h, t : ℝ` with `0 < h`, `kernelLift K s0 h H t` tends to `1` as `H → (1 / 2)⁻` (`𝓝[<] (1 / 2 : ℝ)`).",
+      "lean_theorem": "OptionPricingMSARJ.kernel_lift_limit_half",
+      "lean_statement_sha256": "a9783cf9564aa3823a156b2999530e669d2940f1ac96430b5e8b8cded5ea86cc",
+      "nonvacuous_witness": "OptionPricingMSARJ.Sanity.kernel_lift_limit_half_nonvacuous",
+      "fidelity": "exact",
+      "counts_as_lean": true
+    },
+    {
+      "claim_id": "C13",
+      "is_main": true,
+      "role": "main",
+      "informal_statement": "For every `K : ℕ` with `1 ≤ K` and all `s0, h, T : ℝ` with `0 < h`, the functions `t ↦ kernelLift K s0 h H t` converge uniformly (`TendstoUniformlyOn`) to the constant function `1` on `Set.Icc 0 T` as `H → (1 / 2)⁻` (`𝓝[<] (1 / 2 : ℝ)`).",
+      "lean_theorem": "OptionPricingMSARJ.kernel_lift_uniform_limit_half",
+      "lean_statement_sha256": "d766b502f5e8e2e239907729a1af2ab65c3ed8fd85dfc9f995fc0a5449a994f9",
+      "nonvacuous_witness": "OptionPricingMSARJ.Sanity.kernel_lift_uniform_limit_half_nonvacuous",
+      "fidelity": "exact",
+      "counts_as_lean": true
+    },
+    {
+      "claim_id": "C14",
+      "is_main": false,
+      "role": "compound_core",
+      "informal_statement": "For every `β : ℝ` with `0 < β` and `β < 1`, `Real.Gamma (1 - β) * (Real.sin (Real.pi * β) / Real.pi) = β / Real.Gamma (β + 1)`.",
+      "lean_theorem": "OptionPricingMSARJ.gamma_reflection_pole_cancel",
+      "lean_statement_sha256": "805300a8a0a702107256007f6b22cdf159bdbe34d0a91f76bce81d011e20f791",
+      "nonvacuous_witness": "OptionPricingMSARJ.Sanity.gamma_reflection_pole_cancel_nonvacuous",
+      "fidelity": "exact",
+      "counts_as_lean": true
+    },
+    {
+      "claim_id": "C15",
+      "is_main": true,
+      "role": "main",
+      "informal_statement": "For every `K : ℕ` and all `s0, h, H, ε, t₀ : ℝ` with `0 < h`, `0 < H`, `H < 1 / 2`, `0 ≤ ε`, `ε ≤ t₀`, and `t₀ ≤ 1`, `∫ t in (0 : ℝ)..1, |kernelLift K s0 h H t - exactKernel H t| ≤ ε ^ (1 - betaOfH H) / Real.Gamma (2 - betaOfH H) + ε * (∑ j : Fin K, liftWeight s0 h H j.1) + (∫ t in ε..t₀, |kernelLift K s0 h H t - exactKernel H t|) + (∫ t in t₀..1, |kernelLift K s0 h H t - exactKernel H t|)`.",
+      "lean_theorem": "OptionPricingMSARJ.kernel_lift_l1_three_way_closed_head",
+      "lean_statement_sha256": "4791b49be9fb692702bed4c9e9574d78d076b3c292b037279e4f2f00ae0c2864",
+      "nonvacuous_witness": "OptionPricingMSARJ.Sanity.kernel_lift_l1_three_way_closed_head_nonvacuous",
+      "fidelity": "exact",
+      "counts_as_lean": true
+    },
+    {
+      "claim_id": "C16",
+      "is_main": false,
+      "role": "supporting",
+      "informal_statement": "For all `lamV, μJ, ρ, ν, γFast, u : ℂ`, `cirFastD lamV μJ ρ ν γFast u 0 = 0`.",
+      "lean_theorem": "OptionPricingMSARJ.cirFastD_zero_tau",
+      "lean_statement_sha256": "4d89221a592b64a69a45a3a2f06c3b43d0b11bdfccb59cf0b5374cac1d878848",
+      "nonvacuous_witness": "OptionPricingMSARJ.Sanity.cirFastD_zero_tau_nonvacuous",
+      "fidelity": "exact",
+      "counts_as_lean": true
+    },
+    {
+      "claim_id": "C17",
+      "is_main": false,
+      "role": "compound_core",
+      "informal_statement": "For all `lamV, μJ, ρ, ν, γFast, u, τ : ℂ`, letting `bf := γFast - Complex.I * u * ρ * ν` and `df := principalSqrtPosRe (bf ^ 2 - 2 * ν ^ 2 * alpha0 lamV μJ u)`, whenever `ν ≠ 0`, `bf + df ≠ 0`, and `1 - ((bf - df) / (bf + df)) * Complex.exp (-df * τ) ≠ 0`, the complex function `t ↦ cirFastD lamV μJ ρ ν γFast u t` has derivative `riccatiRHS_fast lamV μJ ρ ν γFast u (cirFastD lamV μJ ρ ν γFast u τ)` at `τ`.",
+      "lean_theorem": "OptionPricingMSARJ.cirFastD_hasDerivAt",
+      "lean_statement_sha256": "17686f1c1f415abbe6388254dcdad459365e696cf5f56c3c7376492c67ef1676",
+      "nonvacuous_witness": "OptionPricingMSARJ.Sanity.cirFastD_hasDerivAt_nonvacuous",
+      "fidelity": "exact",
+      "counts_as_lean": true
+    },
+    {
+      "claim_id": "C18",
+      "is_main": true,
+      "role": "main",
+      "informal_statement": "For every `K : ℕ`, all `c, lam, Y, ψ, dψ : Fin K → ℂ`, and all `vBase, Vfast, Dfast, dDfast, dphi, lamV, μJ, ρ, ν, κ, θ, γFast, u : ℂ`, if `∀ j : Fin K, dψ j = riccatiRHS_rough c lam lamV μJ ρ ν κ u ψ j`, `dDfast = riccatiRHS_fast lamV μJ ρ ν γFast u Dfast`, and `dphi = riccatiRHS_phi c vBase lamV μJ ρ ν κ θ u ψ`, then `itoDriftResidual c lam Y ψ dψ vBase Vfast Dfast dDfast dphi lamV μJ ρ ν κ θ γFast u = 0`.",
+      "lean_theorem": "OptionPricingMSARJ.y_basis_ito_drift_zero",
+      "lean_statement_sha256": "f899cbcf3a4fda020f6d78207d6d9ec784aee2ce14abe9a26bf8371eb51dbe92",
+      "nonvacuous_witness": "OptionPricingMSARJ.Sanity.y_basis_ito_drift_zero_nonvacuous",
+      "fidelity": "exact",
+      "counts_as_lean": true
+    },
+    {
+      "claim_id": "C19",
+      "is_main": false,
+      "role": "compound_core",
+      "informal_statement": "For every `K : ℕ`, all `c, lam, Y, ψ, dψ : Fin K → ℂ`, and all `vBase, Vfast, Dfast, dDfast, dphi, lamV, μJ, lamVUp, μJUp, ρ, ν, κ, θ, γFast, u : ℂ`, if `∀ j : Fin K, dψ j = riccatiRHS_rough_DE c lam lamV μJ lamVUp μJUp ρ ν κ u ψ j`, `dDfast = riccatiRHS_fast_DE lamV μJ lamVUp μJUp ρ ν γFast u Dfast`, and `dphi = riccatiRHS_phi_DE c vBase lamV μJ lamVUp μJUp ρ ν κ θ u ψ`, then `itoDriftResidualDE c lam Y ψ dψ vBase Vfast Dfast dDfast dphi lamV μJ lamVUp μJUp ρ ν κ θ γFast u = 0`.",
+      "lean_theorem": "OptionPricingMSARJ.y_basis_ito_drift_zero_DE",
+      "lean_statement_sha256": "c58c6e0423903f5d0443df357d2e115f70c6dffb4b358304d4994309ea0cae95",
+      "nonvacuous_witness": "OptionPricingMSARJ.Sanity.y_basis_ito_drift_zero_DE_nonvacuous",
+      "fidelity": "exact",
+      "counts_as_lean": true
+    },
+    {
+      "claim_id": "C20",
+      "is_main": true,
+      "role": "main",
+      "informal_statement": "For every `K : ℕ`, all `c, lam : Fin K → ℂ`, and all `vBase, lamV, ρ, ν, κ, θ, γFast, μJ : ℂ` with `1 + μJ ≠ 0`, at `u = -Complex.I` and zero state we have `riccatiF lamV μJ ρ ν κ (-Complex.I) 0 = 0`, `∀ j : Fin K, riccatiRHS_rough c lam lamV μJ ρ ν κ (-Complex.I) 0 j = 0`, `riccatiRHS_fast lamV μJ ρ ν γFast (-Complex.I) 0 = 0`, and `riccatiRHS_phi c vBase lamV μJ ρ ν κ θ (-Complex.I) 0 = 0`.",
+      "lean_theorem": "OptionPricingMSARJ.riccati_martingale_fixed_point",
+      "lean_statement_sha256": "cabea6049e4bf83c0bdd4d6864d2d07906dce3003680d98845c3e4e52d9016f6",
+      "nonvacuous_witness": "OptionPricingMSARJ.Sanity.riccati_martingale_fixed_point_nonvacuous",
+      "fidelity": "exact",
+      "counts_as_lean": true
+    },
+    {
+      "claim_id": "C21",
+      "is_main": false,
+      "role": "compound_core",
+      "informal_statement": "For every `K : ℕ`, all `c, lam : Fin K → ℂ`, and all `vBase, lamV, lamVUp, ρ, ν, κ, θ, γFast, μJ, μJUp : ℂ` with `1 + μJ ≠ 0` and `1 - μJUp ≠ 0`, at `u = -Complex.I` and zero state we have `riccatiFDE lamV μJ lamVUp μJUp ρ ν κ (-Complex.I) 0 = 0`, `∀ j : Fin K, riccatiRHS_rough_DE c lam lamV μJ lamVUp μJUp ρ ν κ (-Complex.I) 0 j = 0`, `riccatiRHS_fast_DE lamV μJ lamVUp μJUp ρ ν γFast (-Complex.I) 0 = 0`, and `riccatiRHS_phi_DE c vBase lamV μJ lamVUp μJUp ρ ν κ θ (-Complex.I) 0 = 0`.",
+      "lean_theorem": "OptionPricingMSARJ.riccati_martingale_fixed_point_DE",
+      "lean_statement_sha256": "7b6add1566b37f4c2fbd89a1723d88d2ebe42a006def11dd3cab69746ebb424a",
+      "nonvacuous_witness": "OptionPricingMSARJ.Sanity.riccati_martingale_fixed_point_DE_nonvacuous",
+      "fidelity": "exact",
+      "counts_as_lean": true
+    },
+    {
+      "claim_id": "C22",
+      "is_main": false,
+      "role": "compound_core",
+      "informal_statement": "For every `K : ℕ`, all `c, lam : Fin K → ℂ`, and all `vBase, lamV, μJ, ρ, ν, κ, θ, γFast : ℂ`, at `u = 0` and zero state we have `riccatiF lamV μJ ρ ν κ 0 0 = 0`, `∀ j : Fin K, riccatiRHS_rough c lam lamV μJ ρ ν κ 0 0 j = 0`, `riccatiRHS_fast lamV μJ ρ ν γFast 0 0 = 0`, and `riccatiRHS_phi c vBase lamV μJ ρ ν κ θ 0 0 = 0`.",
+      "lean_theorem": "OptionPricingMSARJ.riccati_normalization_zero",
+      "lean_statement_sha256": "777d1131bebddf1a5de4017b272eb3b3874504d1bdd2aadc3c4e9235513897ce",
+      "nonvacuous_witness": "OptionPricingMSARJ.Sanity.riccati_normalization_zero_nonvacuous",
+      "fidelity": "exact",
+      "counts_as_lean": true
+    },
+    {
+      "claim_id": "C23",
+      "is_main": false,
+      "role": "compound_core",
+      "informal_statement": "For all `lamV, ρ, ν, γFast, τ, μJ : ℂ` with `1 + μJ ≠ 0` and `0 < (γFast - ρ * ν).re`, `cirFastD lamV μJ ρ ν γFast (-Complex.I) τ = 0` (note that `ν = 0` is benignly covered via `0 / 0 = 0`, while `cirFastD_hasDerivAt` enforces `ν ≠ 0`).",
+      "lean_theorem": "OptionPricingMSARJ.cirFastD_neg_I",
+      "lean_statement_sha256": "bb5793493e5fdd42aaed8cf209ec60d76325681e3b9995a147b390cf5cc82544",
+      "nonvacuous_witness": "OptionPricingMSARJ.Sanity.cirFastD_neg_I_nonvacuous",
+      "fidelity": "exact",
+      "counts_as_lean": true
+    },
+    {
+      "claim_id": "C24",
+      "is_main": false,
+      "role": "supporting",
+      "informal_statement": "For every `K : ℕ` with `1 ≤ K`, all `c, lam : Fin K → ℝ` and `dt : ℝ` with `∀ j, 0 < c j`, `∀ j, 0 ≤ lam j`, and `0 < dt`, `0 < ietGamma c lam dt`.",
+      "lean_theorem": "OptionPricingMSARJ.ietGamma_pos",
+      "lean_statement_sha256": "a73d181d068f17ab10ed8fc49e020c4dc856f7feca482ce4815a6c7a5f1f19cb",
+      "nonvacuous_witness": "OptionPricingMSARJ.Sanity.ietGamma_pos_nonvacuous",
+      "fidelity": "exact",
+      "counts_as_lean": true
+    },
+    {
+      "claim_id": "C25",
+      "is_main": false,
+      "role": "compound_core",
+      "informal_statement": "For every `K : ℕ`, all `c, lam : Fin K → ℝ`, `vBase, lamV, μJ, ρ, ν, κ, θ, u : ℂ`, `dt : ℝ`, and `st : IETState K`, setting `g := (ietGamma c lam dt : ℂ)`, `bRhs := (∑ j : Fin K, (c j : ℂ) * (Real.exp (-(lam j) * dt) : ℂ) * st.ψ j) + (∑ j : Fin K, (c j : ℂ) * (ietW1 dt (lam j) : ℂ)) * st.A`, and `st' := ietStep c lam vBase lamV μJ ρ ν κ θ u dt st`, whenever `(1 - g * alpha1 ρ ν κ u) + principalSqrtPosRe ((1 - g * alpha1 ρ ν κ u) ^ 2 - 4 * (g * alpha2 ν) * (bRhs + g * alpha0 lamV μJ u)) ≠ 0`, we have `(g * alpha2 ν) * st'.W ^ 2 - (1 - g * alpha1 ρ ν κ u) * st'.W + (bRhs + g * alpha0 lamV μJ u) = 0` and `weightedSum (fun j => (c j : ℂ)) st'.ψ = st'.W`.",
+      "lean_theorem": "OptionPricingMSARJ.ietStep_satisfies_quadratic",
+      "lean_statement_sha256": "2f354d1098687c976d1b8c14bf9c4f477657cffe05b6392cc730ddf0cfff8006",
+      "nonvacuous_witness": "OptionPricingMSARJ.Sanity.ietStep_satisfies_quadratic_nonvacuous",
+      "fidelity": "exact",
+      "counts_as_lean": true
+    },
+    {
+      "claim_id": "C26",
+      "is_main": false,
+      "role": "compound_core",
+      "informal_statement": "For every `K : ℕ`, all `c, lam : Fin K → ℝ`, `lamV, ρ, ν, κ, μJ : ℂ`, and `dt : ℝ` with `1 + μJ ≠ 0` and `0 < (1 - (ietGamma c lam dt : ℂ) * (ρ * ν - κ)).re`, setting `g := (ietGamma c lam dt : ℂ)`, `qLin := 1 - g * alpha1 ρ ν κ (-Complex.I)`, and `cRhs := g * alpha0 lamV μJ (-Complex.I)`, the Citardauq denominator satisfies `qLin + principalSqrtPosRe (qLin ^ 2 - 4 * (g * alpha2 ν) * cRhs) ≠ 0`.",
+      "lean_theorem": "OptionPricingMSARJ.iet_step_martingale_denom_ne_zero",
+      "lean_statement_sha256": "6278594bdc1d46b3fe8b7a495928077c477804a84bcf8977ec28e8d87153ce19",
+      "nonvacuous_witness": "OptionPricingMSARJ.Sanity.iet_step_martingale_denom_ne_zero_nonvacuous",
+      "fidelity": "exact",
+      "counts_as_lean": true
+    },
+    {
+      "claim_id": "C27",
+      "is_main": true,
+      "role": "main",
+      "informal_statement": "For every `K : ℕ`, all `c, lam : Fin K → ℝ`, `vBase, lamV, ρ, ν, κ, θ, μJ : ℂ` with `1 + μJ ≠ 0`, every time-step schedule `dt : ℕ → ℝ`, and every step count `n : ℕ`, `ietRun c lam vBase lamV μJ ρ ν κ θ (-Complex.I) dt n = ietZeroState K` and `Complex.exp (ietRun c lam vBase lamV μJ ρ ν κ θ (-Complex.I) dt n).φ = 1` (with `iet_step_martingale_denom_ne_zero` guaranteeing non-degenerate Citardauq division whenever `0 < (1 - ietGamma c lam (dt k) * (ρ * ν - κ)).re`).",
+      "lean_theorem": "OptionPricingMSARJ.iet_run_preserves_martingale",
+      "lean_statement_sha256": "a279c2cb44c9b5e151ac79e8cb8df429d6296862885478faa141891d640709f9",
+      "nonvacuous_witness": "OptionPricingMSARJ.Sanity.iet_run_preserves_martingale_nonvacuous",
+      "fidelity": "exact",
+      "counts_as_lean": true
+    },
+    {
+      "claim_id": "C28",
+      "is_main": true,
+      "role": "main",
+      "informal_statement": "For every `z : ℝ` with `0 < z` and every `ζ : ℂ` with `ζ.re ≤ 0`, `1 - ζ * ((phi2 z : ℝ) : ℂ) ≠ 0` and `‖ietAmplification z ζ‖ < 1`.",
+      "lean_theorem": "OptionPricingMSARJ.iet_unconditional_A_stability",
+      "lean_statement_sha256": "7f9d722a5fd324fb5fc08cee62dd29889928d60774f925d7e7eb322bc98d31b4",
+      "nonvacuous_witness": "OptionPricingMSARJ.Sanity.iet_unconditional_A_stability_nonvacuous",
+      "fidelity": "exact",
+      "counts_as_lean": true
+    },
+    {
+      "claim_id": "C29",
+      "is_main": false,
+      "role": "compound_core",
+      "informal_statement": "For every `ζ : ℂ` with `ζ.re < 0`, `1 - ζ * ((phi2 0 : ℝ) : ℂ) ≠ 0` and `‖ietAmplification 0 ζ‖ < 1`.",
+      "lean_theorem": "OptionPricingMSARJ.iet_trapezoidal_A_stability",
+      "lean_statement_sha256": "f45d7c19a972c5e3c02a063d62424a03a56704e1b2184a792c7febeb7a70a763",
+      "nonvacuous_witness": "OptionPricingMSARJ.Sanity.iet_trapezoidal_A_stability_nonvacuous",
+      "fidelity": "exact",
+      "counts_as_lean": true
+    },
+    {
+      "claim_id": "C30",
+      "is_main": false,
+      "role": "compound_core",
+      "informal_statement": "For all `vBase, μJ, ρ, ν, κ, θ, u, D : ℂ`, setting `c := fun _ : Fin 1 => (1 : ℂ)`, `lam := fun _ : Fin 1 => (0 : ℂ)`, and `ψ := fun _ : Fin 1 => D`, we have `riccatiRHS_rough c lam 0 μJ ρ ν κ u ψ 0 = hestonRiccatiRHS ρ ν κ u D` and `riccatiRHS_phi c vBase 0 μJ ρ ν κ θ u ψ = vBase * hestonRiccatiRHS ρ ν κ u D + κ * θ * D`.",
+      "lean_theorem": "OptionPricingMSARJ.heston_riccati_exact_limit",
+      "lean_statement_sha256": "712249b0953a01e0f538a46a1828a616970c45afe833874a21a325d19480e64c",
+      "nonvacuous_witness": "OptionPricingMSARJ.Sanity.heston_riccati_exact_limit_nonvacuous",
+      "fidelity": "exact",
+      "counts_as_lean": true
+    },
+    {
+      "claim_id": "C31",
+      "is_main": false,
+      "role": "compound_core",
+      "informal_statement": "For all `μJ, ρ, ν, κ, u, D : ℂ`, setting `c := fun _ : Fin 1 => (1 : ℂ)`, `lam := fun _ : Fin 1 => κ`, and `ψ := fun _ : Fin 1 => D`, we have `riccatiRHS_rough c lam 0 μJ ρ ν 0 u ψ 0 = hestonRiccatiRHS ρ ν κ u D`.",
+      "lean_theorem": "OptionPricingMSARJ.heston_riccati_exact_limit_via_rate",
+      "lean_statement_sha256": "f0626e84be88b60e59b1f8ff55158b106e1bc69983229af1e043d7337e81a0ee",
+      "nonvacuous_witness": "OptionPricingMSARJ.Sanity.heston_riccati_exact_limit_via_rate_nonvacuous",
+      "fidelity": "exact",
+      "counts_as_lean": true
+    },
+    {
+      "claim_id": "C32",
+      "is_main": false,
+      "role": "compound_core",
+      "informal_statement": "For every `K : ℕ`, all `c, ψ : Fin K → ℂ`, and all `v0, μJ, ρ, κ, θ, u, τ : ℂ` satisfying `κ = 0 ∨ θ = v0`, the function `t ↦ -(1 / 2 : ℂ) * v0 * (u ^ 2 + Complex.I * u) * t` has derivative `riccatiRHS_phi c v0 0 μJ ρ 0 κ θ u ψ` at `τ`, and `-(1 / 2 : ℂ) * v0 * (u ^ 2 + Complex.I * u) * 0 = 0`.",
+      "lean_theorem": "OptionPricingMSARJ.bsm_exact_char_exponent",
+      "lean_statement_sha256": "616e4c3cc8d61e0b9605b81909551c4531c36db91b9ce1cca26a238b215d3c87",
+      "nonvacuous_witness": "OptionPricingMSARJ.Sanity.bsm_exact_char_exponent_nonvacuous",
+      "fidelity": "exact",
+      "counts_as_lean": true
+    },
+    {
+      "claim_id": "C33",
+      "is_main": false,
+      "role": "compound_core",
+      "informal_statement": "For all `vBase, lamV, μJ, ρ, ν, κ, θ, u, D : ℂ`, setting `c := fun _ : Fin 1 => (1 : ℂ)`, `lam := fun _ : Fin 1 => (0 : ℂ)`, and `ψ := fun _ : Fin 1 => D`, we have `riccatiRHS_rough c lam lamV μJ ρ ν κ u ψ 0 = batesVPRiccatiRHS lamV μJ ρ ν κ u D` and `riccatiRHS_phi c vBase lamV μJ ρ ν κ θ u ψ = vBase * batesVPRiccatiRHS lamV μJ ρ ν κ u D + κ * θ * D`.",
+      "lean_theorem": "OptionPricingMSARJ.bates_vp_riccati_exact_limit",
+      "lean_statement_sha256": "10f9f54e4daccb946691c54980021fbcc927a4560a7b51b241cf039b221a9d63",
+      "nonvacuous_witness": "OptionPricingMSARJ.Sanity.bates_vp_riccati_exact_limit_nonvacuous",
+      "fidelity": "exact",
+      "counts_as_lean": true
+    },
+    {
+      "claim_id": "C34",
+      "is_main": true,
+      "role": "main",
+      "informal_statement": "For all `F, V, CF, vegaRough, vegaFast, ρ, ν, lamV, EjC, Ej2 : ℝ` with `F ≠ 0`, `V ≠ 0`, and `1 + lamV * Ej2 ≠ 0`, `mvDeltaRaw F V 0 CF vegaRough vegaFast ρ ν lamV EjC Ej2 = mvDeltaRough F CF vegaRough ρ ν lamV EjC Ej2`.",
+      "lean_theorem": "OptionPricingMSARJ.mv_delta_single_scale_vt_independent",
+      "lean_statement_sha256": "946c187e6031afcbd78bc6bbb749839ff248b6fc5c799637e1f6cd0d865f6851",
+      "nonvacuous_witness": "OptionPricingMSARJ.Sanity.mv_delta_single_scale_vt_independent_nonvacuous",
+      "fidelity": "exact",
+      "counts_as_lean": true
+    },
+    {
+      "claim_id": "C35",
+      "is_main": false,
+      "role": "compound_core",
+      "informal_statement": "For every `K : ℕ`, all `dCY : Fin K → ℝ`, and all `F, V₁, V₂, CF, vegaFast, ρ, ν, lamV, EjC, Ej2 : ℝ` with `F ≠ 0`, `V₁ ≠ 0`, `V₂ ≠ 0`, and `1 + lamV * Ej2 ≠ 0`, `mvDeltaRawY F V₁ 0 CF dCY vegaFast ρ ν lamV EjC Ej2 = mvDeltaRawY F V₂ 0 CF dCY vegaFast ρ ν lamV EjC Ej2`.",
+      "lean_theorem": "OptionPricingMSARJ.mv_delta_single_scale_Y_vt_independent",
+      "lean_statement_sha256": "4282ff0128e9a2e84d288cb387eb378aee0d060019ebfa718475da7f2ac6aac4",
+      "nonvacuous_witness": "OptionPricingMSARJ.Sanity.mv_delta_single_scale_Y_vt_independent_nonvacuous",
+      "fidelity": "exact",
+      "counts_as_lean": true
+    },
+    {
+      "claim_id": "C36",
+      "is_main": false,
+      "role": "compound_core",
+      "informal_statement": "For all `F, V, CF, vegaRough, vegaFast, ρ, ν, lamV, EjC, Ej2 : ℝ` with `F ≠ 0`, `0 < V`, and `1 + lamV * Ej2 ≠ 0`, the function `v ↦ mvDeltaRaw F v 0 CF vegaRough vegaFast ρ ν lamV EjC Ej2` has derivative `0` at `V`.",
+      "lean_theorem": "OptionPricingMSARJ.mv_delta_single_scale_deriv_V_zero",
+      "lean_statement_sha256": "d530e728315e918ad034fc91c5961e74dbd128c0293944ccdee278a30856c8a9",
+      "nonvacuous_witness": "OptionPricingMSARJ.Sanity.mv_delta_single_scale_deriv_V_zero_nonvacuous",
+      "fidelity": "exact",
+      "counts_as_lean": true
+    },
+    {
+      "claim_id": "C37",
+      "is_main": false,
+      "role": "supporting",
+      "informal_statement": "For all `F, CF, vegaRough, ρ, ν, lamV, EjC, Ej2 : ℝ` with `F ≠ 0` and `1 + lamV * Ej2 ≠ 0`, `mvDeltaRough F CF vegaRough ρ ν lamV EjC Ej2 = CF + ((ρ * ν / F) * vegaRough + (lamV / F) * (EjC - CF * F * Ej2)) / (1 + lamV * Ej2)`.",
+      "lean_theorem": "OptionPricingMSARJ.mv_delta_single_scale_residual_form",
+      "lean_statement_sha256": "1f4c484108b2af59283d082d4c1ba3d87625a65a2d24540031b8c36d759c291d",
+      "nonvacuous_witness": "OptionPricingMSARJ.Sanity.mv_delta_single_scale_residual_form_nonvacuous",
+      "fidelity": "exact",
+      "counts_as_lean": true
+    },
+    {
+      "claim_id": "C38",
+      "is_main": false,
+      "role": "supporting",
+      "informal_statement": "For all `F, CF, vegaRough, ρ, ν, EjC, Ej2 : ℝ`, `mvDeltaRough F CF vegaRough ρ ν 0 EjC Ej2 = CF + (ρ * ν / F) * vegaRough`.",
+      "lean_theorem": "OptionPricingMSARJ.mv_delta_single_scale_heston_limit",
+      "lean_statement_sha256": "db97a525bbec36531090fa5ff871a8b45155147bd7179c892c6b7ce8d702b281",
+      "nonvacuous_witness": "OptionPricingMSARJ.Sanity.mv_delta_single_scale_heston_limit_nonvacuous",
+      "fidelity": "exact",
+      "counts_as_lean": true
+    },
+    {
+      "claim_id": "C39",
+      "is_main": false,
+      "role": "compound_core",
+      "informal_statement": "For all `F, V, CF, vegaRough, ρ, ν, lam0, EjC, Ej2 : ℝ` with `F ≠ 0` and `V + lam0 * Ej2 ≠ 0`, the function `v ↦ mvDeltaConstIntensity F v CF vegaRough ρ ν lam0 EjC Ej2` has derivative `(lam0 * ((CF * F + ρ * ν * vegaRough) * Ej2 - EjC)) / (F * (V + lam0 * Ej2) ^ 2)` at `V`.",
+      "lean_theorem": "OptionPricingMSARJ.mv_delta_constant_intensity_deriv_V",
+      "lean_statement_sha256": "160b3df568b678c0262063313a41b606aa7f22dcb6bd2d02c218680f39cf487e",
+      "nonvacuous_witness": "OptionPricingMSARJ.Sanity.mv_delta_constant_intensity_deriv_V_nonvacuous",
+      "fidelity": "exact",
+      "counts_as_lean": true
+    },
+    {
+      "claim_id": "C40",
+      "is_main": false,
+      "role": "supporting",
+      "informal_statement": "For all `Vrough, Vfast : ℝ` with `0 ≤ Vrough`, `0 ≤ Vfast`, and `0 < Vrough + Vfast`, `varShare Vrough Vfast ∈ Set.Icc (0 : ℝ) 1`.",
+      "lean_theorem": "OptionPricingMSARJ.varShare_mem_Icc",
+      "lean_statement_sha256": "676a99fd9e1829cbe352adba91fe9f35e9ee07f6e7d2b7eb53a24c987e597578",
+      "nonvacuous_witness": "OptionPricingMSARJ.Sanity.varShare_mem_Icc_nonvacuous",
+      "fidelity": "exact",
+      "counts_as_lean": true
+    },
+    {
+      "claim_id": "C41",
+      "is_main": true,
+      "role": "main",
+      "informal_statement": "For all `F, Vrough, Vfast, CF, vegaRough, vegaFast, ρ, ν, lamV, EjC, Ej2 : ℝ` with `F ≠ 0`, `Vrough + Vfast ≠ 0`, and `1 + lamV * Ej2 ≠ 0`, `mvDeltaRaw F Vrough Vfast CF vegaRough vegaFast ρ ν lamV EjC Ej2 = varShare Vrough Vfast * mvDeltaRough F CF vegaRough ρ ν lamV EjC Ej2 + (1 - varShare Vrough Vfast) * mvDeltaFast F CF vegaFast ρ ν lamV EjC Ej2`.",
+      "lean_theorem": "OptionPricingMSARJ.mv_delta_two_scale_convex_combination",
+      "lean_statement_sha256": "19d0a030ed75c7eda7ea201804c8082a6164b3da386f54178a629b359997e46c",
+      "nonvacuous_witness": "OptionPricingMSARJ.Sanity.mv_delta_two_scale_convex_combination_nonvacuous",
+      "fidelity": "exact",
+      "counts_as_lean": true
+    },
+    {
+      "claim_id": "C42",
+      "is_main": false,
+      "role": "compound_core",
+      "informal_statement": "For all `F, Vrough, Vfast, α, CF, vegaRough, vegaFast, ρ, ν, lamV, EjC, Ej2 : ℝ` with `α ≠ 0`, `mvDeltaRaw F (α * Vrough) (α * Vfast) CF vegaRough vegaFast ρ ν lamV EjC Ej2 = mvDeltaRaw F Vrough Vfast CF vegaRough vegaFast ρ ν lamV EjC Ej2`.",
+      "lean_theorem": "OptionPricingMSARJ.mv_delta_two_scale_homogeneous_deg_zero",
+      "lean_statement_sha256": "6d5e827007d2ed350f69a9e8629c8762430b69eedb8610e185f2aaa54c0fee6f",
+      "nonvacuous_witness": "OptionPricingMSARJ.Sanity.mv_delta_two_scale_homogeneous_deg_zero_nonvacuous",
+      "fidelity": "exact",
+      "counts_as_lean": true
+    },
+    {
+      "claim_id": "C43",
+      "is_main": false,
+      "role": "compound_core",
+      "informal_statement": "For all `F, Vrough, Vfast, CF, vegaRough, vegaFast, ρ, ν, lamV, EjC, Ej2 : ℝ` with `F ≠ 0`, `Vrough + Vfast ≠ 0`, and `1 + lamV * Ej2 ≠ 0`, `mvDeltaRaw F Vrough Vfast CF vegaRough vegaFast ρ ν lamV EjC Ej2 - mvDeltaRough F CF vegaRough ρ ν lamV EjC Ej2 = (1 - varShare Vrough Vfast) * (((ρ * ν / F) * (vegaFast - vegaRough)) / (1 + lamV * Ej2))`.",
+      "lean_theorem": "OptionPricingMSARJ.mv_delta_two_scale_naive_bias",
+      "lean_statement_sha256": "a479a9ee5a4080a52ac88ef259e2fdf22b45f205598ab18278c97714f0344515",
+      "nonvacuous_witness": "OptionPricingMSARJ.Sanity.mv_delta_two_scale_naive_bias_nonvacuous",
+      "fidelity": "exact",
+      "counts_as_lean": true
+    },
+    {
+      "claim_id": "C44",
+      "is_main": false,
+      "role": "compound_core",
+      "informal_statement": "For all `F, Vrough, Vfast, CF, vegaRough, vegaFast, ρ, ν, lamV, EjC, Ej2 : ℝ` with `F ≠ 0`, `Vrough + Vfast ≠ 0`, and `1 + lamV * Ej2 ≠ 0`, the function `Vr ↦ mvDeltaRaw F Vr Vfast CF vegaRough vegaFast ρ ν lamV EjC Ej2` has derivative `(ρ * ν / (F * (1 + lamV * Ej2))) * (Vfast / (Vrough + Vfast) ^ 2) * (vegaRough - vegaFast)` at `Vrough`.",
+      "lean_theorem": "OptionPricingMSARJ.mv_delta_two_scale_deriv_Vrough",
+      "lean_statement_sha256": "1ac1f4b45c0af1c246509bdd6e9df692916f312b0077d5734205211dba17d729",
+      "nonvacuous_witness": "OptionPricingMSARJ.Sanity.mv_delta_two_scale_deriv_Vrough_nonvacuous",
+      "fidelity": "exact",
+      "counts_as_lean": true
+    },
+    {
+      "claim_id": "C45",
+      "is_main": false,
+      "role": "compound_core",
+      "informal_statement": "For all `F, Vrough, Vfast, ρ, ν, vegaRough, vegaFast, lamV, Ej2 : ℝ` with `F ≠ 0`, `Vrough + Vfast ≠ 0`, `Vfast ≠ 0`, `ρ ≠ 0`, `ν ≠ 0`, `vegaRough ≠ vegaFast`, and `1 + lamV * Ej2 ≠ 0`, `(ρ * ν / (F * (1 + lamV * Ej2))) * (Vfast / (Vrough + Vfast) ^ 2) * (vegaRough - vegaFast) ≠ 0`.",
+      "lean_theorem": "OptionPricingMSARJ.mv_delta_two_scale_deriv_Vrough_ne_zero",
+      "lean_statement_sha256": "a74f9f0ff96e733eae7f1ceed800926531b898f009598bdcd97372cf0fe05edc",
+      "nonvacuous_witness": "OptionPricingMSARJ.Sanity.mv_delta_two_scale_deriv_Vrough_ne_zero_nonvacuous",
+      "fidelity": "exact",
+      "counts_as_lean": true
+    },
+    {
+      "claim_id": "C46",
+      "is_main": false,
+      "role": "compound_core",
+      "informal_statement": "For every `μ : ℝ` with `0 < μ` and every `u : ℂ` with `u.im < 1 / μ`, `∫ x in Set.Ioi (0 : ℝ), Complex.exp (-Complex.I * u * (x : ℂ)) * ((expJumpDensity μ x : ℝ) : ℂ) = 1 / (1 + Complex.I * u * (μ : ℂ))`.",
+      "lean_theorem": "OptionPricingMSARJ.exp_jump_char_func",
+      "lean_statement_sha256": "acbdcd348657c6a4951620a5aadbec3260234db72f89b0c7689983cf3f3846a6",
+      "nonvacuous_witness": "OptionPricingMSARJ.Sanity.exp_jump_char_func_nonvacuous",
+      "fidelity": "exact",
+      "counts_as_lean": true
+    },
+    {
+      "claim_id": "C47",
+      "is_main": false,
+      "role": "compound_core",
+      "informal_statement": "For every `μ : ℝ` with `0 < μ`, `∫ x in Set.Ioi (0 : ℝ), (Real.exp (-x) - 1) * expJumpDensity μ x = -μ / (1 + μ)`.",
+      "lean_theorem": "OptionPricingMSARJ.exp_jump_first_moment",
+      "lean_statement_sha256": "ccde87b3da36ee59edd943d9713fe33101cea0288161b4851302a06850b4de2d",
+      "nonvacuous_witness": "OptionPricingMSARJ.Sanity.exp_jump_first_moment_nonvacuous",
+      "fidelity": "exact",
+      "counts_as_lean": true
+    },
+    {
+      "claim_id": "C48",
+      "is_main": false,
+      "role": "compound_core",
+      "informal_statement": "For every `μ : ℝ` with `0 < μ`, `∫ x in Set.Ioi (0 : ℝ), (Real.exp (-x) - 1) ^ 2 * expJumpDensity μ x = 2 * μ ^ 2 / ((1 + μ) * (1 + 2 * μ))`.",
+      "lean_theorem": "OptionPricingMSARJ.exp_jump_second_moment",
+      "lean_statement_sha256": "f3dd93a9815b71cec7e2c323ee8579b6ddea337ba670c55e403d5f9f1e095c23",
+      "nonvacuous_witness": "OptionPricingMSARJ.Sanity.exp_jump_second_moment_nonvacuous",
+      "fidelity": "exact",
+      "counts_as_lean": true
+    },
+    {
+      "claim_id": "C49",
+      "is_main": false,
+      "role": "compound_core",
+      "informal_statement": "For every `μ : ℝ` with `0 < μ` and `μ < 1`, `∫ x in Set.Ioi (0 : ℝ), (Real.exp x - 1) * expJumpDensity μ x = μ / (1 - μ)`.",
+      "lean_theorem": "OptionPricingMSARJ.exp_up_jump_first_moment",
+      "lean_statement_sha256": "1669316148958e8a2cb94811c86049e694bd4cca8dd523d5252e75ce70f49fe3",
+      "nonvacuous_witness": "OptionPricingMSARJ.Sanity.exp_up_jump_first_moment_nonvacuous",
+      "fidelity": "exact",
+      "counts_as_lean": true
+    },
+    {
+      "claim_id": "C50",
+      "is_main": false,
+      "role": "compound_core",
+      "informal_statement": "For every `μ : ℝ` with `0 < μ` and `μ < 1 / 2`, `∫ x in Set.Ioi (0 : ℝ), (Real.exp x - 1) ^ 2 * expJumpDensity μ x = 2 * μ ^ 2 / ((1 - μ) * (1 - 2 * μ))`.",
+      "lean_theorem": "OptionPricingMSARJ.exp_up_jump_second_moment",
+      "lean_statement_sha256": "b43860a2e9d5a8186cfcb75708eefe16c2e1e9b6e5dc30b76c2506259e0f2d7e",
+      "nonvacuous_witness": "OptionPricingMSARJ.Sanity.exp_up_jump_second_moment_nonvacuous",
+      "fidelity": "exact",
+      "counts_as_lean": true
+    },
+    {
+      "claim_id": "C51",
+      "is_main": false,
+      "role": "compound_core",
+      "informal_statement": "For every `K : ℕ`, all `φ, Dfast, Vfast : ℂ`, all `c, ψ, Y : Fin K → ℂ`, and every `k : Fin K`, the complex function `y ↦ affineCharFunc φ Dfast c ψ (Function.update Y k y) Vfast` has derivative `c k * ψ k * affineCharFunc φ Dfast c ψ Y Vfast` at `Y k`.",
+      "lean_theorem": "OptionPricingMSARJ.affineCharFunc_hasDerivAt_Y",
+      "lean_statement_sha256": "7b4f2c6f114c4e440070dffbe1ccababa4f24b8d1301466a8275ecc2cc0638ca",
+      "nonvacuous_witness": "OptionPricingMSARJ.Sanity.affineCharFunc_hasDerivAt_Y_nonvacuous",
+      "fidelity": "exact",
+      "counts_as_lean": true
+    },
+    {
+      "claim_id": "C52",
+      "is_main": false,
+      "role": "compound_core",
+      "informal_statement": "For every `K : ℕ`, all `φ, Dfast, Vfast : ℂ`, and all `c, ψ, Y : Fin K → ℂ`, `(∑ k : Fin K, c k * ψ k * affineCharFunc φ Dfast c ψ Y Vfast) = (∑ k : Fin K, c k * ψ k) * affineCharFunc φ Dfast c ψ Y Vfast`.",
+      "lean_theorem": "OptionPricingMSARJ.affineCharFunc_sum_Y_deriv",
+      "lean_statement_sha256": "b923946a4ca05948b8fcb646e70ed9bd8871ddfcdd1ff116b88b7a20fc814268",
+      "nonvacuous_witness": "OptionPricingMSARJ.Sanity.affineCharFunc_sum_Y_deriv_nonvacuous",
+      "fidelity": "exact",
+      "counts_as_lean": true
+    },
+    {
+      "claim_id": "C53",
+      "is_main": false,
+      "role": "compound_core",
+      "informal_statement": "For every `K : ℕ`, all `φ, Dfast, Vfast : ℂ`, and all `c, ψ, Y : Fin K → ℂ`, the complex function `vf ↦ affineCharFunc φ Dfast c ψ Y vf` has derivative `Dfast * affineCharFunc φ Dfast c ψ Y Vfast` at `Vfast`.",
+      "lean_theorem": "OptionPricingMSARJ.affineCharFunc_hasDerivAt_Vfast",
+      "lean_statement_sha256": "dc2899d71405618592060fbe6b4621705d7ce301439a75a616a154aafad89c0a",
+      "nonvacuous_witness": "OptionPricingMSARJ.Sanity.affineCharFunc_hasDerivAt_Vfast_nonvacuous",
+      "fidelity": "exact",
+      "counts_as_lean": true
+    },
+    {
+      "claim_id": "C54",
+      "is_main": false,
+      "role": "supporting",
+      "informal_statement": "For all `cNtb, κTc, F, Γ : ℝ` with `0 ≤ cNtb` and `0 ≤ κTc`, `0 ≤ ntbHalfWidth cNtb κTc F Γ`.",
+      "lean_theorem": "OptionPricingMSARJ.ntbHalfWidth_nonneg",
+      "lean_statement_sha256": "7e4b1710943d0898a6e5c576f881fde010abd31aea6e482c14d8aeafeb4e10d2",
+      "nonvacuous_witness": "OptionPricingMSARJ.Sanity.ntbHalfWidth_nonneg_nonvacuous",
+      "fidelity": "exact",
+      "counts_as_lean": true
+    },
+    {
+      "claim_id": "C55",
+      "is_main": false,
+      "role": "compound_core",
+      "informal_statement": "For all `cNtb, κTc, F, Γ, α : ℝ` with `α ≠ 0`, `ntbHalfWidth cNtb κTc (α * F) (Γ / α) = ntbHalfWidth cNtb κTc F Γ`.",
+      "lean_theorem": "OptionPricingMSARJ.ntbHalfWidth_scale_invariant",
+      "lean_statement_sha256": "385be61a5fcec0b81ae147a1503cec71ae6b7ed86322e8b238884b27e5de720b",
+      "nonvacuous_witness": "OptionPricingMSARJ.Sanity.ntbHalfWidth_scale_invariant_nonvacuous",
+      "fidelity": "exact",
+      "counts_as_lean": true
+    },
+    {
+      "claim_id": "C56",
+      "is_main": false,
+      "role": "compound_core",
+      "informal_statement": "For all `hPrev, Δ, δ : ℝ` with `0 ≤ δ`, `Δ - δ ≤ ntbClamp hPrev Δ δ` and `ntbClamp hPrev Δ δ ≤ Δ + δ`.",
+      "lean_theorem": "OptionPricingMSARJ.ntbClamp_mem_band",
+      "lean_statement_sha256": "58a82704ab3b956839fe719d7b49861ba0d3216db383e6c7d7aac3c1ff7112c8",
+      "nonvacuous_witness": "OptionPricingMSARJ.Sanity.ntbClamp_mem_band_nonvacuous",
+      "fidelity": "exact",
+      "counts_as_lean": true
+    },
+    {
+      "claim_id": "C57",
+      "is_main": false,
+      "role": "compound_core",
+      "informal_statement": "For all `hPrev, Δ, δ : ℝ` with `0 ≤ δ`, `ntbClamp hPrev Δ δ = hPrev` if and only if `|hPrev - Δ| ≤ δ`.",
+      "lean_theorem": "OptionPricingMSARJ.ntbClamp_eq_self_iff",
+      "lean_statement_sha256": "c1587bd62c366427698fc709324c39612a93afdef1a09abd1669954bd4c6af43",
+      "nonvacuous_witness": "OptionPricingMSARJ.Sanity.ntbClamp_eq_self_iff_nonvacuous",
+      "fidelity": "exact",
+      "counts_as_lean": true
+    },
+    {
+      "claim_id": "C58",
+      "is_main": true,
+      "role": "main",
+      "informal_statement": "On any probability space `(Ω, m₀, μ)` (`IsProbabilityMeasure μ`) with sub-$\\sigma$-algebra `m₁ ≤ m₀` satisfying `SigmaFinite (μ.trim hm)`, for any `F₁, F₂ : Ω → ℝ` and `F₀ : ℝ` with `Integrable F₂ μ`, `0 ≤ᵐ[μ] F₂`, `∫ ω, F₂ ω ∂μ = F₀`, and `F₁ =ᵐ[μ] μ[F₂ | m₁]`, all six static no-arbitrage laws hold simultaneously: (1) `∀ K : ℝ, callPrice μ F₂ K - putPrice μ F₂ K = F₀ - K`; (2) `∀ K : ℝ, 0 ≤ K → max (F₀ - K) 0 ≤ callPrice μ F₂ K ∧ callPrice μ F₂ K ≤ F₀`; (3) `∀ K₁ K₂ : ℝ, K₁ ≤ K₂ → callPrice μ F₂ K₂ ≤ callPrice μ F₂ K₁`; (4) `∀ K₁ K₂ : ℝ, K₁ < K₂ → -1 ≤ (callPrice μ F₂ K₂ - callPrice μ F₂ K₁) / (K₂ - K₁) ∧ (callPrice μ F₂ K₂ - callPrice μ F₂ K₁) / (K₂ - K₁) ≤ 0`; (5) `∀ K₁ K₂ K₃ : ℝ, K₁ < K₂ → K₂ < K₃ → (K₃ - K₁) * callPrice μ F₂ K₂ ≤ (K₃ - K₂) * callPrice μ F₂ K₁ + (K₂ - K₁) * callPrice μ F₂ K₃`; and (6) `∀ K : ℝ, callPrice μ F₁ K ≤ callPrice μ F₂ K`.",
+      "lean_theorem": "OptionPricingMSARJ.martingale_all_six_static_no_arbitrage_laws",
+      "lean_statement_sha256": "cb578c02dd6c4502ad3ceb222ae251d3952157a2b6d29f4f2c4572f74631509a",
+      "nonvacuous_witness": "OptionPricingMSARJ.Sanity.martingale_all_six_static_no_arbitrage_laws_nonvacuous",
+      "fidelity": "exact",
+      "counts_as_lean": true
+    },
+    {
+      "claim_id": "C59",
+      "is_main": false,
+      "role": "compound_core",
+      "informal_statement": "On any probability space `(Ω, m₀, μ)` (`IsProbabilityMeasure μ`) with sub-$\\sigma$-algebra `m₁ ≤ m₀` satisfying `SigmaFinite (μ.trim hm)`, for any `M₁, M₂ : Ω → ℝ` with `Integrable M₂ μ` and `M₁ =ᵐ[μ] μ[M₂ | m₁]`, any `F₁, F₂ : ℝ` with `0 < F₁` and `0 < F₂`, and every moneyness `m : ℝ`, `callPrice μ (fun ω => F₁ * M₁ ω) (m * F₁) / F₁ ≤ callPrice μ (fun ω => F₂ * M₂ ω) (m * F₂) / F₂`.",
+      "lean_theorem": "OptionPricingMSARJ.martingale_normalized_calendar_monotonicity",
+      "lean_statement_sha256": "a2472588589ce2ac7d75fd53b22bb7e4e6e2a1e5b8d6e5a283fc71c88df1e3a7",
+      "nonvacuous_witness": "OptionPricingMSARJ.Sanity.martingale_normalized_calendar_monotonicity_nonvacuous",
+      "fidelity": "exact",
+      "counts_as_lean": true
+    },
+    {
+      "claim_id": "C60",
+      "is_main": false,
+      "role": "supporting",
+      "informal_statement": "For all `k, θ, φ, ρ : ℝ` with `|ρ| < 1`, the function `x ↦ ssviTotalVar x θ φ ρ` has derivative `ssviTotalVarDeriv k θ φ ρ` at `k`.",
+      "lean_theorem": "OptionPricingMSARJ.ssviTotalVar_hasDerivAt",
+      "lean_statement_sha256": "e5cceee66add5275137b314560f09679a5ad4b1e808077ecebda3e7d886adf61",
+      "nonvacuous_witness": "OptionPricingMSARJ.Sanity.ssviTotalVar_hasDerivAt_nonvacuous",
+      "fidelity": "exact",
+      "counts_as_lean": true
+    },
+    {
+      "claim_id": "C61",
+      "is_main": false,
+      "role": "supporting",
+      "informal_statement": "For all `k, θ, φ, ρ : ℝ` with `|ρ| < 1`, the function `x ↦ ssviTotalVarDeriv x θ φ ρ` has derivative `ssviTotalVarSecondDeriv k θ φ ρ` at `k`.",
+      "lean_theorem": "OptionPricingMSARJ.ssviTotalVarDeriv_hasDerivAt",
+      "lean_statement_sha256": "f48620cc96a8e1cb3c2b2f69adf23b56f66713503360c61c44d3db5dbfdd9af5",
+      "nonvacuous_witness": "OptionPricingMSARJ.Sanity.ssviTotalVarDeriv_hasDerivAt_nonvacuous",
+      "fidelity": "exact",
+      "counts_as_lean": true
+    },
+    {
+      "claim_id": "C62",
+      "is_main": true,
+      "role": "main",
+      "informal_statement": "For all `k, θ, φ', ρ : ℝ` and any `φ : ℝ → ℝ` with `HasDerivAt φ φ' θ`, `0 < φ θ`, `|ρ| < 1`, `0 ≤ (φ θ + θ * φ') / φ θ`, and `ρ ^ 2 * ((φ θ + θ * φ') / φ θ) ≤ 1 + Real.sqrt (1 - ρ ^ 2)`, the function `t ↦ ssviTotalVar k t (φ t) ρ` has derivative `ssviTotalVarThetaDeriv k θ (φ θ) φ' ρ` at `θ`, and `0 ≤ ssviTotalVarThetaDeriv k θ (φ θ) φ' ρ`.",
+      "lean_theorem": "OptionPricingMSARJ.ssvi_thm41_calendar_hasDerivAt_nonneg",
+      "lean_statement_sha256": "39a25245f11a3e961ba560ac5d3a579c86a06219b244e8710281888e8f9bdc20",
+      "nonvacuous_witness": "OptionPricingMSARJ.Sanity.ssvi_thm41_calendar_hasDerivAt_nonneg_nonvacuous",
+      "fidelity": "exact",
+      "counts_as_lean": true
+    },
+    {
+      "claim_id": "C63",
+      "is_main": false,
+      "role": "compound_core",
+      "informal_statement": "For all `k, θ, φ, ρ : ℝ` with `0 < θ`, `0 < φ`, `|ρ| < 1`, and `θ * φ * (1 + |ρ|) < 4`, `|ssviTotalVarDeriv k θ φ ρ| < 2`.",
+      "lean_theorem": "OptionPricingMSARJ.ssvi_wing_slope_bound",
+      "lean_statement_sha256": "7834329e142f6017c8e0d75129ee991f9023a7d1eebc1fab0563e9b2cb774190",
+      "nonvacuous_witness": "OptionPricingMSARJ.Sanity.ssvi_wing_slope_bound_nonvacuous",
+      "fidelity": "exact",
+      "counts_as_lean": true
+    },
+    {
+      "claim_id": "C64",
+      "is_main": true,
+      "role": "main",
+      "informal_statement": "For all `k, θ, φ, ρ : ℝ` with `0 < θ`, `0 < φ`, `|ρ| < 1`, `θ * φ * (1 + |ρ|) ≤ 4`, and `θ * φ ^ 2 * (1 + |ρ|) ≤ 4`, `0 < ssviDurrlemanG k θ φ ρ`.",
+      "lean_theorem": "OptionPricingMSARJ.ssvi_thm42_durrleman_pos",
+      "lean_statement_sha256": "7375c3d39e041d9d0beefdf60832e3308939a9c70f5214e0259ceb572071bbd2",
+      "nonvacuous_witness": "OptionPricingMSARJ.Sanity.ssvi_thm42_durrleman_pos_nonvacuous",
+      "fidelity": "exact",
+      "counts_as_lean": true
+    },
+    {
+      "claim_id": "C65",
+      "is_main": false,
+      "role": "compound_core",
+      "informal_statement": "For every `N, K : ℕ`, all `v : Fin N → ℝ`, `phase, φ, Dfast : Fin N → ℂ`, `c : Fin K → ℂ`, `ψ : Fin N → Fin K → ℂ`, `Y : Fin K → ℝ`, and `Vfast : ℝ`: (1) for every `k : Fin K`, the real function `y ↦ cosSumPrice v phase φ Dfast c ψ (Function.update Y k y) Vfast` has derivative `∑ m : Fin N, v m * (phase m * (c k * ψ m k * affineCharFunc (φ m) (Dfast m) c (ψ m) (fun j => (Y j : ℂ)) (Vfast : ℂ))).re` at `Y k`; (2) summing those `K` partial derivatives over `k : Fin K` equals `∑ m : Fin N, v m * (phase m * (weightedSum c (ψ m) * affineCharFunc (φ m) (Dfast m) c (ψ m) (fun j => (Y j : ℂ)) (Vfast : ℂ))).re`; and (3) the real function `vf ↦ cosSumPrice v phase φ Dfast c ψ Y vf` has derivative `∑ m : Fin N, v m * (phase m * (Dfast m * affineCharFunc (φ m) (Dfast m) c (ψ m) (fun j => (Y j : ℂ)) (Vfast : ℂ))).re` at `Vfast`.",
+      "lean_theorem": "OptionPricingMSARJ.cosSumPrice_single_solve_accumulators",
+      "lean_statement_sha256": "67154bdbeeed21865b7dce393b19f7044fccb262fb2f526929f15df4d6b7aba6",
+      "nonvacuous_witness": "OptionPricingMSARJ.Sanity.cosSumPrice_single_solve_accumulators_nonvacuous",
+      "fidelity": "exact",
+      "counts_as_lean": true
+    },
+    {
+      "claim_id": "E1",
+      "is_main": true,
+      "role": "outside_lean_barrier",
+      "informal_statement": "Weak/strong existence and non-negativity ($V_t^{\\mathrm{rough}} \\ge 0, V_t^{\\mathrm{fast}} \\ge 0$ a.s.) of the $K$-dimensional lifted Volterra + CIR jump-diffusion SDE system (Abi Jaber & El Euch 2019, Theorem 3.1; Cox–Ingersoll–Ross 1985), semimartingale Itô–Feynman–Kac and global Riccati non-explosion / true-martingale integrability (Duffie–Pan–Singleton 2000), and the risk-neutral $Q$-GKW quadratic-projection minimum-variance hedge derivation (Schweizer 1995; coinciding with the physical $P$-Föllmer–Schweizer locally risk-minimizing hedge when $Q$ is Schweizer's minimal martingale measure (MMM) under Schweizer's structure and square-integrability conditions and either paths are continuous or the jump compensator is preserved across $P \\to Q$; under general pricing measures tilting unspanned Brownian risk or jump intensity, or when a measure change alters the jump law, the two projections can differ) require stochastic integration against Brownian motions and state-dependent Cox Poisson random measures absent from Mathlib `v4.35.0` (documented in the repository barrier notes).",
+      "lean_theorem": "",
+      "fidelity": "unformalized",
+      "counts_as_lean": false,
+      "outside_lean_class": "external_literature_not_in_mathlib",
+      "outside_lean_barrier": "Needs stochastic integration against Brownian motion and state-dependent Cox Poisson random measures, absent from Mathlib v4.35.0: weak/strong existence and non-negativity of the lifted Volterra + CIR jump-diffusion (Abi Jaber & El Euch 2019, Theorem 3.1; Cox-Ingersoll-Ross 1985), Ito-Feynman-Kac true-martingale integrability and Riccati non-explosion (Duffie-Pan-Singleton 2000), and the risk-neutral Q-GKW quadratic-projection minimum-variance hedge derivation (Schweizer 1995). The sufficient condition in Draft 3 Proposition 2.6(3) for coincidence of the risk-neutral Q-GKW minimum-variance hedge with the physical P-Föllmer–Schweizer locally risk-minimizing hedge requires both (i) that Q is Schweizer's minimal martingale measure (MMM) under Schweizer's structure and square-integrability conditions (Schweizer 1995) and (ii) that either paths are continuous or the jump compensator is preserved across P → Q. Under general pricing measures tilting unspanned Brownian risk or jump intensity, or when a measure change alters the jump law, the two projections can differ. Lean covers the algebraic drift cancellation C18–C19, fixed points C20–C23 and IET conservation C25–C27."
+    },
+    {
+      "claim_id": "E2",
+      "is_main": true,
+      "role": "outside_lean_barrier",
+      "informal_statement": "While `C54`–`C57` (Draft 3 Lemmas 3.38–3.41) prove exact non-negativity, unit-rescaling invariance, band containment, and fixed-point no-trade characterization of `MV-NTB`, the asymptotic $\\kappa_{\\mathrm{tc}}^{1/3}$ optimality of the cube-root no-trade-band width as proportional transaction cost $\\kappa_{\\mathrm{tc}} \\to 0^+$ (Whalley & Wilmott 1997; Zakamouline 2006; Kallsen & Muhle-Karbe 2015) relies on singular stochastic control and free-boundary HJB PDE asymptotics absent from Mathlib `v4.35.0` (documented in the repository barrier notes).",
+      "lean_theorem": "",
+      "fidelity": "unformalized",
+      "counts_as_lean": false,
+      "outside_lean_class": "external_literature_not_in_mathlib",
+      "outside_lean_barrier": "Proposition 3.42 invokes singular stochastic control and free-boundary HJB asymptotics for the optimal cube-root band as proportional transaction cost tends to zero. Mathlib v4.35.0 lacks this theory. C54–C57 (Lemmas 3.38–3.41) establish non-negativity, unit-rescaling invariance, band containment and the no-trade fixed-point characterization."
+    },
+    {
+      "claim_id": "E3",
+      "is_main": true,
+      "role": "outside_lean_barrier",
+      "informal_statement": "Certifying the concrete numerical constants on $(H, t) \\in [0.05, 0.45] \\times [1/365, 1]$ via exact dyadic `Fraction` outward rounding of `mpmath.iv` arbitrary-precision interval endpoints (zero ad-hoc padding) requires outward-rounded arbitrary-precision interval evaluation of $\\Gamma$, digamma $\\psi$, and trigamma $\\psi_1$ across bivariate mean-value-theorem boxes: $K = 3$ over `224` (`8 x 28`) boxes at $(s_0, h) = (-1/5, 51/20)$ (relative $L^\\infty \\le 9.429\\%$, $L^1([0, 1]) \\le 0.110554$), $K = 4$ over `224` (`8 x 28`) boxes at $(s_0, h) = (-13/10, 11/5)$ (relative $L^\\infty \\le 6.869\\%$, $L^1([0, 1]) \\le 0.094762$), and $K = 5$ over `832` (`16 x 52`) boxes at $(s_0, h) = (-6/5, 7/4)$ (relative $L^\\infty \\le 1.866\\%$, $L^1([0, 1]) \\le 0.039371$). Separately, the reported ATM skew scaling ($T^{-0.3873}$ on $[1\\text{d}, 1\\text{y}]$) comes from an 8-maturity COS pricing and OLS log-log fit rather than the bivariate interval-arithmetic proof. Both computations remain absent from Mathlib `v4.35.0` and are audited via deterministic Python certificates (documented in the repository barrier notes).",
+      "lean_theorem": "",
+      "fidelity": "unformalized",
+      "counts_as_lean": false,
+      "outside_lean_class": "external_compute_scale",
+      "outside_lean_barrier": "Proposition 3.16 needs certified interval evaluations of Gamma, digamma and trigamma beyond Mathlib v4.35.0. On (H, t) ∈ [0.05, 0.45] × [1/365, 1], the kernel certificate uses exact dyadic Fraction outward rounding of mpmath.iv arbitrary-precision interval endpoints with zero ad-hoc padding. For K = 3, 224 bivariate mean-value-theorem boxes (8 x 28) at (s_0, h) = (-1/5, 51/20) give relative L∞ ≤ 9.429% and L¹([0, 1]) ≤ 0.110554. For K = 4, 224 boxes (8 x 28) at (s_0, h) = (-13/10, 11/5) give relative L∞ ≤ 6.869% and L¹([0, 1]) ≤ 0.094762. For K = 5, 832 boxes (16 x 52) at (s_0, h) = (-6/5, 7/4) give relative L∞ ≤ 1.866% and L¹([0, 1]) ≤ 0.039371. A separate computation uses COS pricing at eight maturities on [1d, 1y] and an OLS log-log fit to obtain the reported ATM skew scaling T^{-0.3873}."
+    },
+    {
+      "claim_id": "E4",
+      "is_main": true,
+      "role": "outside_lean_barrier",
+      "informal_statement": "Deterministic floating-point COS Fourier series surface evaluations verifying `0` static-arbitrage violations across `132` synthetic and `492`/`369` Deribit cross-strike/cross-maturity evaluation grid points are numerical grid audits recorded in deterministic Python verification receipts rather than Lean kernel propositions (documented in the repository barrier notes).",
+      "lean_theorem": "",
+      "fidelity": "unformalized",
+      "counts_as_lean": false,
+      "outside_lean_class": "external_compute_scale",
+      "outside_lean_barrier": "Checking zero violations at 132 synthetic and 492/369 market grid points requires the evaluated raw COS surfaces and the floating-point grid audit. C58–C59 establish the abstract static laws."
+    },
+    {
+      "claim_id": "E5",
+      "is_main": true,
+      "role": "outside_lean_barrier",
+      "informal_statement": "Numerical four-level Romberg Riccati characteristic-function convergence sweeps against Heston (`3.75e-15`), Bates-VP (`3.85e-15`), and the smooth $K = 5, H \\to (1/2)^-$ boundary (`1.09e-12`, all `< 1.1e-12`), together with the Black–Scholes–Merton 5-strike (`75, 90, 100, 110, 130`), $T = 0.5$, 192-term COS, single 16-step absolute call-price residual check (`2.67e-14`, outward-rounded display of floating-point residual), are floating-point ODE/quadrature verification runs recorded in deterministic Python verification receipts (documented in the repository barrier notes).",
+      "lean_theorem": "",
+      "fidelity": "unformalized",
+      "counts_as_lean": false,
+      "outside_lean_class": "external_compute_scale",
+      "outside_lean_barrier": "Four-level Romberg Riccati characteristic-function sweeps give Heston 3.75e-15, Bates-VP 3.85e-15, and 1.09e-12 at the smooth K = 5, H -> (1/2)^- boundary, all < 1.1e-12. The separate Black–Scholes–Merton check measures the absolute call-price residual at strikes 75, 90, 100, 110, and 130 with T = 0.5, 192 COS terms, and a single 16-step solve. Its outward-rounded display is 2.67e-14. Both checks use floating-point computation. C30–C33 supply exact model identities."
+    },
+    {
+      "claim_id": "E6",
+      "is_main": true,
+      "role": "outside_lean_barrier",
+      "informal_statement": "While `C65` (`cosSumPrice_single_solve_accumulators`, Draft 3 Lemma 3.37) proves the exact finite COS-sum differentiation identity for the single-solve rough and fast factor-vega accumulators in pure-kernel Lean 4, the numerical `8`-pt vs. `32`-pt Gauss–Laguerre finite-difference cross-checks of MV deltas and factor vegas (`<= 4.73e-6` delta discrepancy across $K = 1$ and $K = 5$ single-scale and two-scale configurations) are deterministic floating-point quadrature verifications recorded in Python verification receipts (documented in the repository barrier notes).",
+      "lean_theorem": "",
+      "fidelity": "unformalized",
+      "counts_as_lean": false,
+      "outside_lean_class": "external_compute_scale",
+      "outside_lean_barrier": "Proposition 3.43 uses 8-point and 32-point Gauss–Laguerre finite-difference checks of MV deltas and factor vegas. The measured delta discrepancy is at most 4.73e-6 across the K = 1 and K = 5 configurations. C65 (Lemma 3.37) establishes the exact finite COS-sum derivatives and rough-factor sum identity."
+    },
+    {
+      "claim_id": "E7",
+      "is_main": true,
+      "role": "outside_lean_barrier",
+      "informal_statement": "Empirical Experiments A–D on the locked `386`-quote, `12`-expiry Deribit BTC option surface (top cross-maturity BIC-form penalized test residual score $n \\log(\\mathrm{MSE}_{\\mathrm{IV}}) + p \\log n = -668.17$, not a formal Gaussian MLE BIC, across `11` models; `1.7503` vol pts CM OOS RMSE), Worlds 1–2 (500-path Monte Carlo hedging stress tests), World 3 (observed 30-day BTC crash replay and constructed mirror path, Oct–Nov 2026), causality perturbation tests, and 20-trial single-core median CPU runtime comparison (`0.7221 ms` vs. `114.01 ms`, `157.9x` median CPU runtime ratio in a distinct-model per-slice cost comparison and `1,197.2x` deterministic op-count ratio vs. `50,000`-path Rough Bergomi MC on a `50`-strike slice) are empirical/numerical computations audited via locked snapshots and deterministic Python scripts (documented in the repository barrier notes).",
+      "lean_theorem": "",
+      "fidelity": "unformalized",
+      "counts_as_lean": false,
+      "outside_lean_class": "external_compute_scale",
+      "outside_lean_barrier": "Proposition 4.1 depends on the locked 386-quote, 12-expiry Deribit BTC option surface, causality perturbation tests and benchmark implementations. Worlds 1–2 use 500-path Monte Carlo hedging stress tests. World 3 uses the observed 30-day BTC crash replay and constructed mirror path, Oct–Nov 2026. The cross-maturity BIC-form penalized test residual score n log(MSE_IV) + p log n = −668.17 ranks first among 11 models and uses held-out residuals without a Gaussian maximum-likelihood fit for that score. The cross-maturity out-of-sample RMSE is 1.7503 volatility points. On a 50-strike slice, 20-trial single-core median CPU times of 0.7221 ms and 114.01 ms give a 157.9x distinct-model per-slice cost ratio against 50,000-path Rough Bergomi MC. The deterministic operation-count ratio is 1,197.2x."
+    }
+  ],
+  "footgun_signoffs": [
+    {
+      "kind": "division_operator",
+      "declaration": "OptionPricingMSARJ.alpha0",
+      "justification": "The coefficient −1/2 has constant denominator 2. The term lamV · psiJumpDown μJ u inherits the complex denominators 1 + i u μJ and 1 + μJ. At u = 0 the reciprocal is 1 and the compensator is multiplied by zero. At u = −i, alpha0_neg_I requires 1 + μJ ≠ 0. y_basis_ito_drift_zero and y_basis_ito_drift_zero_DE use the same totalized coefficient at arbitrary complex jump parameters."
+    },
+    {
+      "kind": "division_operator",
+      "declaration": "OptionPricingMSARJ.alpha2",
+      "justification": "The coefficient of ν² is (1 / 2 : ℂ), whose denominator is 2."
+    },
+    {
+      "kind": "division_operator",
+      "declaration": "OptionPricingMSARJ.batesVPRiccatiRHS",
+      "justification": "The half factors divide by 2. In bates_vp_riccati_exact_limit both formulations contain the same lamV · psiJumpDown μJ u for arbitrary complex parameters, including totalized values at jump poles. The concrete Sanity.lean witnesses specialize lamV to zero."
+    },
+    {
+      "kind": "division_operator",
+      "declaration": "OptionPricingMSARJ.betaOfH",
+      "justification": "Literal 1/2 in 1/2 - H; constant non-zero denominator."
+    },
+    {
+      "kind": "division_operator",
+      "declaration": "OptionPricingMSARJ.bsm_exact_char_exponent",
+      "justification": "Only the literal -(1/2 : C) in the BSM exponent and the 1/2 inside riccatiRHS_phi (via alpha0/alpha2); with lamV = 0 and nu = 0 no variable denominator survives."
+    },
+    {
+      "kind": "division_operator",
+      "declaration": "OptionPricingMSARJ.cirFastD",
+      "justification": "The closed form divides by ν², bf + df and 1 − gf · exp(−df τ). cirFastD_hasDerivAt requires ν ≠ 0 and nonzero values of both latter denominators. cirFastD_zero_tau allows arbitrary parameters at τ = 0, where 1 − exp(0) = 0. At u = −i, cirFastD_neg_I assumes 1 + μJ ≠ 0 and 0 < (γFast − ρν).re, giving bf = df. It allows arbitrary ν : ℂ subject to those guards, including ν = 0. The two zero identities use total complex division z / 0 = 0 at singular parameters."
+    },
+    {
+      "kind": "division_operator",
+      "declaration": "OptionPricingMSARJ.cirFastD_hasDerivAt",
+      "justification": "In cirFastD_hasDerivAt, hν gives ν² ≠ 0, hsum gives bf + df ≠ 0, and hden gives 1 − gf · exp(−df τ) ≠ 0. The coefficient alpha0 is constant in τ. When lamV ≠ 0, psiJumpDown can contribute total complex division at a jump pole. The closed form and riccatiRHS_fast use the identical value of alpha0 on both sides of the ODE identity. The three hypotheses guard the CIR quotients only."
+    },
+    {
+      "kind": "division_operator",
+      "declaration": "OptionPricingMSARJ.exactKernel",
+      "justification": "exactKernel_eq_beta rewrites t^(H − 1/2) / Γ(H + 1/2) for arbitrary H, t : ℝ using total Real.rpow and division. For 0 < H the Gamma denominator is positive. exactKernel_pos requires 0 < t and exactKernel_nonneg requires 0 ≤ t, both under 0 < H. Sanity.lean:80 proves exactKernel (1/2) 1 = 1. At H = 1/2 and t = 0 the definition also gives 1, since 0^0 = 1 and Γ(1) = 1. For 0 < H < 1/2 its value at zero is 0. exactKernel_intervalIntegrable and kernel_diff_abs_intervalIntegrable allow arbitrary real endpoints a, b under 0 < H. exactKernel_head_integral assumes 0 < H < 1/2 and allows any ε : ℝ via the oriented integral and total Real.rpow. The [0, 1] bounds kernel_lift_l1_three_way_split and kernel_lift_l1_three_way_closed_head require 0 < h, 0 < H < 1/2 and 0 ≤ ε ≤ t₀ ≤ 1."
+    },
+    {
+      "kind": "division_operator",
+      "declaration": "OptionPricingMSARJ.expJumpDensity",
+      "justification": "Seven integral theorems in MinVarianceDelta.lean use expJumpDensity and require 0 < μ, so the real factor 1/μ is defined classically. They are exp_density_integral_one, exp_jump_laplace_real, exp_jump_char_func, exp_jump_first_moment, exp_jump_second_moment, exp_up_jump_first_moment and exp_up_jump_second_moment. The Laplace theorem also requires 0 < 1 + cμ, the Fourier theorem requires u.im < 1/μ, and the upward moments require μ < 1 and μ < 1/2 respectively."
+    },
+    {
+      "kind": "division_operator",
+      "declaration": "OptionPricingMSARJ.exp_jump_char_func",
+      "justification": "The real hypothesis hμ gives 0 < μ, so 1/μ in expJumpDensity and the upper strip boundary is well defined. The strip hypothesis hu requires u.im < 1/μ. Hence Re(1 + i u μ) = 1 − μ · u.im > 0, proving the complex denominator nonzero."
+    },
+    {
+      "kind": "division_operator",
+      "declaration": "OptionPricingMSARJ.exp_jump_first_moment",
+      "justification": "RHS denominator 1 + mu > 0 for mu > 0; density uses 1/mu with mu > 0."
+    },
+    {
+      "kind": "division_operator",
+      "declaration": "OptionPricingMSARJ.exp_jump_second_moment",
+      "justification": "RHS denominator (1 + mu)(1 + 2 mu) > 0 for mu > 0."
+    },
+    {
+      "kind": "division_operator",
+      "declaration": "OptionPricingMSARJ.exp_up_jump_first_moment",
+      "justification": "RHS denominator 1 - mu > 0 because mu < 1."
+    },
+    {
+      "kind": "division_operator",
+      "declaration": "OptionPricingMSARJ.exp_up_jump_second_moment",
+      "justification": "RHS denominator (1 - mu)(1 - 2 mu) > 0 because mu < 1/2; the hypothesis literal 1/2 is constant."
+    },
+    {
+      "kind": "division_operator",
+      "declaration": "OptionPricingMSARJ.gamma_reflection_pole_cancel",
+      "justification": "Divides by pi and by Real.Gamma(beta + 1) with beta + 1 in (1, 2), where Gamma > 0."
+    },
+    {
+      "kind": "division_operator",
+      "declaration": "OptionPricingMSARJ.hestonRiccatiRHS",
+      "justification": "Only the constant denominators in -(1/2)(u^2 + i u) and (1/2) nu^2 D^2; no variable denominator, so the Heston-limit identities C30-C31 are polynomial identities."
+    },
+    {
+      "kind": "division_operator",
+      "declaration": "OptionPricingMSARJ.ietAmplification",
+      "justification": "iet_unconditional_A_stability (z > 0, ζ.re ≤ 0) and iet_trapezoidal_A_stability (z = 0, ζ.re < 0) each prove 1 − ζ · phi2 z ≠ 0 before bounding the norm. In iet_pure_decay_in_unit_interval, ζ = 0 and the denominator equals 1 for the positive decay step z = lam · dt. phi1 and phi2 specify their values at zero."
+    },
+    {
+      "kind": "division_operator",
+      "declaration": "OptionPricingMSARJ.ietStep",
+      "justification": "ietStep divides 2 · cRhs by qLin + disc, and dt by the constant 2. ietStep_satisfies_quadratic assumes qLin + disc ≠ 0. At u = −i, iet_step_martingale_denom_ne_zero requires hμ : 1 + μJ ≠ 0 and 0 < (1 − g · (ρν − κ)).re to prove this denominator nonzero. iet_step_preserves_martingale and iet_run_preserves_martingale both retain hμ. From the zero state cRhs = 0, so any real step or schedule is allowed by total complex division, including 0 / 0 = 0."
+    },
+    {
+      "kind": "division_operator",
+      "declaration": "OptionPricingMSARJ.itoDriftResidual",
+      "justification": "The explicit diffusion factors divide by 2. Inside alpha0, psiJumpDown contains 1/(1 + i u μJ) and the compensator −μJ/(1 + μJ). In y_basis_ito_drift_zero the three Riccati substitution hypotheses supply the same alpha0 as the residual. Its terms cancel even at a jump pole under total complex division."
+    },
+    {
+      "kind": "division_operator",
+      "declaration": "OptionPricingMSARJ.itoDriftResidualDE",
+      "justification": "Besides the constant half factors, alpha0DE contains psiJumpDown and psiJumpUp with their Fourier and compensator denominators. In y_basis_ito_drift_zero_DE the three Riccati substitutions use the same totalized jump coefficients as the residual, so cancellation allows arbitrary complex jump parameters."
+    },
+    {
+      "kind": "division_operator",
+      "declaration": "OptionPricingMSARJ.kappaDown",
+      "justification": "kappaDown is −μJ/(1 + μJ) with total complex division. At u = 0 the compensator is multiplied by zero. At u = −i the fixed-point results, cirFastD_neg_I and the one-step and iterated IET martingale results assume 1 + μJ ≠ 0. In y_basis_ito_drift_zero and y_basis_ito_drift_zero_DE the identical coefficient cancels after Riccati substitution, including at μJ = −1."
+    },
+    {
+      "kind": "division_operator",
+      "declaration": "OptionPricingMSARJ.kappaUp",
+      "justification": "kappaUp is μJUp/(1 − μJUp) with total complex division. psiJumpUp_zero allows arbitrary μJUp because u = 0 kills the compensator. psiJumpUp_neg_I and riccati_martingale_fixed_point_DE require 1 − μJUp ≠ 0. In y_basis_ito_drift_zero_DE identical coefficients cancel after substitution even at μJUp = 1."
+    },
+    {
+      "kind": "division_operator",
+      "declaration": "OptionPricingMSARJ.kernelLift_pos",
+      "justification": "liftWeight/liftRate index-0 denominators 1 - exp(-beta h) and 1 - exp(-(beta+1) h) are positive because h > 0 and H < 1/2 give beta = 1/2 - H > 0; the remaining divisions are by the constant pi and the literal 1/2."
+    },
+    {
+      "kind": "division_operator",
+      "declaration": "OptionPricingMSARJ.kernel_lift_completely_monotone",
+      "justification": "liftWeight/liftRate index-0 denominators 1 - exp(-beta h) and 1 - exp(-(beta+1) h) are positive because h > 0 and H < 1/2 give beta = 1/2 - H > 0; the remaining divisions are by the constant pi and the literal 1/2."
+    },
+    {
+      "kind": "division_operator",
+      "declaration": "OptionPricingMSARJ.kernel_lift_l1_three_way_closed_head",
+      "justification": "Both Gamma denominators are positive under 0 < H, since exactKernel uses Γ(H + 1/2) and the closed head uses Γ(2 − β) = Γ(H + 3/2). Here β = 1/2 − H. The hypotheses h > 0 and H < 1/2 make 1 − exp(−βh) and 1 − exp(−(β+1)h) positive in the index-zero lift coefficients. The remaining divisors are the constants π and 2."
+    },
+    {
+      "kind": "division_operator",
+      "declaration": "OptionPricingMSARJ.kernel_lift_limit_half",
+      "justification": "Limit taken along nhdsWithin (1/2) (Iio (1/2)), so eventually beta > 0 and with h > 0 both index-0 denominators are positive; the value at H = 1/2 itself is never used."
+    },
+    {
+      "kind": "division_operator",
+      "declaration": "OptionPricingMSARJ.kernel_lift_uniform_limit_half",
+      "justification": "As kernel_lift_limit_half: one-sided filter H -> (1/2)^- with h > 0 keeps 1 - exp(-beta h) > 0 eventually."
+    },
+    {
+      "kind": "division_operator",
+      "declaration": "OptionPricingMSARJ.liftRate",
+      "justification": "For β = 1/2 − H the index-zero rate divides by 1 − exp(−(β+1)h). liftRate_pos, liftRate_zero_lt_exp_s0, liftRate_strictMono and liftWeight_mul_rate_zero_hasSum require h > 0 and H < 1/2, as do kernelLift_head_integral_exact, kernelLift_head_integral_le, kernelLift_le_sum_weights, kernel_lift_uniform_bound, kernel_lift_completely_monotone and the three-way L¹ bounds. Then β + 1 > 1 and the denominator is positive. liftRate_zero_tendsto_zero, kernel_lift_limit_half and kernel_lift_uniform_limit_half use h > 0 and the one-sided filter 𝓝[<] (1/2), with 1 ≤ K for the two kernel limits. iteratedDeriv_kernelLift, kernel_lift_completely_monotone_eq, kernelLift_continuous and kernelLift_intervalIntegrable allow arbitrary real s0, h, H using total division x / 0 = 0. kernel_diff_abs_intervalIntegrable allows arbitrary s0, h and endpoints with 0 < H."
+    },
+    {
+      "kind": "division_operator",
+      "declaration": "OptionPricingMSARJ.liftRate_pos",
+      "justification": "h > 0 and H < 1/2 give (beta + 1) h > 0, so 1 - exp(-(beta+1) h) > 0; literal 1/2 in the hypothesis."
+    },
+    {
+      "kind": "division_operator",
+      "declaration": "OptionPricingMSARJ.liftRate_strictMono",
+      "justification": "Same guards as liftRate_pos (h > 0, H < 1/2) make the index-0 denominator positive."
+    },
+    {
+      "kind": "division_operator",
+      "declaration": "OptionPricingMSARJ.liftRate_zero_tendsto_zero",
+      "justification": "h > 0 and the left filter keep both 1 - exp(-beta h) and 1 - exp(-(beta+1) h) non-zero near H = 1/2^-."
+    },
+    {
+      "kind": "division_operator",
+      "declaration": "OptionPricingMSARJ.liftWeight",
+      "justification": "For β = 1/2 − H the index-zero weight divides by π and by 1 − exp(−βh). Under h > 0 and H < 1/2, 1 − exp(−βh) > 0. These guards occur in liftWeight_pos, liftWeight_zero_hasSum, liftWeight_mul_rate_zero_hasSum, kernelLift_head_integral_exact, kernelLift_head_integral_le, kernelLift_le_sum_weights, kernel_lift_uniform_bound, kernel_lift_completely_monotone and the three-way L¹ bounds. liftWeight_zero_tendsto_one, kernel_lift_limit_half and kernel_lift_uniform_limit_half take H along 𝓝[<] (1/2) with h > 0, and the two kernel limits assume 1 ≤ K. liftWeight_succ_tendsto_zero allows arbitrary real h because the successor branch divides only by π. iteratedDeriv_kernelLift, kernel_lift_completely_monotone_eq, kernelLift_continuous and kernelLift_intervalIntegrable allow arbitrary real s0, h, H using total division x / 0 = 0. kernel_diff_abs_intervalIntegrable allows arbitrary s0, h and endpoints with 0 < H."
+    },
+    {
+      "kind": "division_operator",
+      "declaration": "OptionPricingMSARJ.liftWeight_mul_rate_zero_hasSum",
+      "justification": "liftWeight/liftRate index-0 denominators 1 - exp(-beta h) and 1 - exp(-(beta+1) h) are positive because h > 0 and H < 1/2 give beta = 1/2 - H > 0; the remaining divisions are by the constant pi and the literal 1/2."
+    },
+    {
+      "kind": "division_operator",
+      "declaration": "OptionPricingMSARJ.liftWeight_pos",
+      "justification": "liftWeight_pos assumes h > 0 and 0 < H < 1/2. Thus 0 < β = 1/2 − H < 1/2, sin(πβ) > 0, π > 0, and the index-zero denominator 1 − exp(−βh) is positive. The successor branch has only the constant divisor π."
+    },
+    {
+      "kind": "division_operator",
+      "declaration": "OptionPricingMSARJ.liftWeight_succ_tendsto_zero",
+      "justification": "Uses only the j+1 branch of liftWeight, whose sole denominator is pi, plus the literal 1/2; no variable denominator, so no h hypothesis is needed."
+    },
+    {
+      "kind": "division_operator",
+      "declaration": "OptionPricingMSARJ.liftWeight_zero_hasSum",
+      "justification": "In liftWeight_zero_hasSum the geometric summands divide by π. The index-zero weight also divides by 1 − exp(−βh), positive because h > 0 and β = 1/2 − H > 0. This sum has no liftRate factor and needs no lower bound on H."
+    },
+    {
+      "kind": "division_operator",
+      "declaration": "OptionPricingMSARJ.liftWeight_zero_tendsto_one",
+      "justification": "With h > 0 and H -> (1/2)^-, beta h > 0 eventually, so 1 - exp(-beta h) != 0 along the filter; division by pi constant."
+    },
+    {
+      "kind": "division_operator",
+      "declaration": "OptionPricingMSARJ.martingale_all_six_static_no_arbitrage_laws",
+      "justification": "Call-spread slope divides by K2 - K1 with hypothesis K1 < K2, so the denominator is positive."
+    },
+    {
+      "kind": "division_operator",
+      "declaration": "OptionPricingMSARJ.martingale_normalized_calendar_monotonicity",
+      "justification": "Divides by F1 and F2 with hypotheses 0 < F1 and 0 < F2."
+    },
+    {
+      "kind": "division_operator",
+      "declaration": "OptionPricingMSARJ.mvDeltaConstIntensity",
+      "justification": "Denominator F^2 V + F^2 lam0 Ej2 = F^2 (V + lam0 Ej2); mv_delta_constant_intensity_deriv_V assumes F != 0 and V + lam0 Ej2 != 0."
+    },
+    {
+      "kind": "division_operator",
+      "declaration": "OptionPricingMSARJ.mvDeltaFast",
+      "justification": "mvDeltaFast divides by F and 1 + lamV · Ej2. mv_delta_two_scale_convex_combination names it in the conclusion and assumes both denominators nonzero, together with Vrough + Vfast ≠ 0. mv_delta_two_scale_naive_bias and mv_delta_two_scale_deriv_Vrough use the fast coefficient in their proofs under the same guards. mv_delta_two_scale_naive_bias_unit_spot specializes the bias to F = 1. The concrete witnesses evaluate at F = 1 and lamV = 0."
+    },
+    {
+      "kind": "division_operator",
+      "declaration": "OptionPricingMSARJ.mvDeltaRaw",
+      "justification": "quadCovFF = F² · (Vrough + Vfast) · (1 + lamV · Ej2). mv_delta_single_scale_vt_independent requires F ≠ 0, V ≠ 0 and a nonzero jump factor. mv_delta_single_scale_deriv_V_zero strengthens the variance hypothesis to 0 < V. Reduction to one scale uses Vfast = 0 and Vrough ≠ 0. The two-scale convex combination, naive bias and Vrough derivative require F, total variance and the jump factor nonzero. mv_delta_two_scale_naive_bias_unit_spot fixes F = 1 and retains the other two guards. mv_delta_two_scale_homogeneous_deg_zero assumes α ≠ 0 and mv_delta_two_scale_deriv_scale_zero assumes 0 < α. Both allow quadCovFF = 0 by total real division x / 0 = 0. Scaling both variances scales both covariances by α, so the quotient is locally constant at positive α even in the singular case."
+    },
+    {
+      "kind": "division_operator",
+      "declaration": "OptionPricingMSARJ.mvDeltaRough",
+      "justification": "mvDeltaRough divides by F and 1 + lamV · Ej2. The single-scale variance identity, its variance derivative and the residual form require both nonzero, as do the two-scale reduction, convex combination, bias and Vrough derivative where this coefficient occurs in the statement or proof. mv_delta_two_scale_naive_bias_unit_spot fixes F = 1 and assumes 1 + lamV · Ej2 ≠ 0. mv_delta_single_scale_heston_limit sets lamV = 0 and allows arbitrary F. Its outer denominator equals 1 and the same ρν/F occurs on both sides, giving CF at F = 0 by total real division."
+    },
+    {
+      "kind": "division_operator",
+      "declaration": "OptionPricingMSARJ.mv_delta_constant_intensity_deriv_V",
+      "justification": "Derivative value divides by F (V + lam0 Ej2)^2; hypotheses hF : F != 0 and hden : V + lam0 Ej2 != 0."
+    },
+    {
+      "kind": "division_operator",
+      "declaration": "OptionPricingMSARJ.mv_delta_single_scale_heston_limit",
+      "justification": "No F != 0 guard, but the identical term rho nu / F occurs on both sides and 1 + 0 * Ej2 = 1, so the identity is true for the definition at F = 0 as well (both sides CF)."
+    },
+    {
+      "kind": "division_operator",
+      "declaration": "OptionPricingMSARJ.mv_delta_single_scale_residual_form",
+      "justification": "Guarded by hF : F != 0 and hden : 1 + lamV Ej2 != 0."
+    },
+    {
+      "kind": "division_operator",
+      "declaration": "OptionPricingMSARJ.mv_delta_two_scale_deriv_Vrough",
+      "justification": "Guarded by F != 0, Vrough + Vfast != 0 and 1 + lamV Ej2 != 0, covering every denominator of mvDeltaRaw near Vrough and of the stated derivative."
+    },
+    {
+      "kind": "division_operator",
+      "declaration": "OptionPricingMSARJ.mv_delta_two_scale_deriv_Vrough_ne_zero",
+      "justification": "Hypotheses F != 0, 1 + lamV Ej2 != 0 and Vrough + Vfast != 0 make each denominator non-zero, so the non-vanishing claim is about genuine quotients."
+    },
+    {
+      "kind": "division_operator",
+      "declaration": "OptionPricingMSARJ.mv_delta_two_scale_naive_bias",
+      "justification": "Guarded by F != 0, Vrough + Vfast != 0 (varShare) and 1 + lamV Ej2 != 0."
+    },
+    {
+      "kind": "division_operator",
+      "declaration": "OptionPricingMSARJ.ntbHalfWidth",
+      "justification": "The exponent of Real.rpow is the constant real quotient (1 : ℝ) / 3. ntbHalfWidth_nonneg requires 0 ≤ cNtb and 0 ≤ κTc, so the prefactor and the base κTc · (F · Γ)² are nonnegative. ntbHalfWidth_scale_invariant allows arbitrary real cNtb, κTc, F, Γ with α ≠ 0. The equality (α · F) · (Γ / α) = F · Γ preserves the base for either sign of κTc."
+    },
+    {
+      "kind": "division_operator",
+      "declaration": "OptionPricingMSARJ.ntbHalfWidth_scale_invariant",
+      "justification": "Gamma / alpha with hypothesis alpha != 0, so (alpha F)(Gamma/alpha) = F Gamma exactly; exponent 1/3 is constant."
+    },
+    {
+      "kind": "division_operator",
+      "declaration": "OptionPricingMSARJ.phi1",
+      "justification": "Explicit branch: phi1 0 = 1, and (1 - exp(-z))/z is evaluated only for z != 0."
+    },
+    {
+      "kind": "division_operator",
+      "declaration": "OptionPricingMSARJ.phi2",
+      "justification": "Explicit branch: phi2 0 = 1/2, and (z - 1 + exp(-z))/z^2 is evaluated only for z != 0."
+    },
+    {
+      "kind": "division_operator",
+      "declaration": "OptionPricingMSARJ.principalSqrtPosRe",
+      "justification": "Divisions by the constant 2 in (r +- Re z)/2 only."
+    },
+    {
+      "kind": "division_operator",
+      "declaration": "OptionPricingMSARJ.psiJumpDown",
+      "justification": "psiJumpDown divides by 1 + i u μJ and uses kappaDown with denominator 1 + μJ. At u = 0 the former is 1 and the compensator term vanishes. At u = −i both denominators equal 1 + μJ, required nonzero in psiJumpDown_neg_I and the martingale identities. For real μJ > 0 and u.im < 1/μJ, exp_jump_char_func gives the Fourier reciprocal with positive denominator real part. At other complex parameters, y_basis_ito_drift_zero, y_basis_ito_drift_zero_DE and bates_vp_riccati_exact_limit use identical totalized jump values, even at μJ = 1, u = i."
+    },
+    {
+      "kind": "division_operator",
+      "declaration": "OptionPricingMSARJ.psiJumpUp",
+      "justification": "psiJumpUp divides by 1 − i u μJUp and uses kappaUp with denominator 1 − μJUp. At u = 0 the former is 1 and the compensator term vanishes. At u = −i both denominators equal 1 − μJUp, required nonzero in psiJumpUp_neg_I and riccati_martingale_fixed_point_DE. y_basis_ito_drift_zero_DE cancels the same totalized value after substitution, including at μJUp = 1, u = −i."
+    },
+    {
+      "kind": "division_operator",
+      "declaration": "OptionPricingMSARJ.ssviDurrlemanG",
+      "justification": "ssviDurrlemanG divides by w = ssviTotalVar and by the constants 2 and 4. ssvi_thm42_durrleman_pos assumes θ > 0, φ > 0 and |ρ| < 1 as well as the two wing bounds. Under θ > 0 and |ρ| < 1, ssviTotalVar_pos gives w > 0 for every k. ssviRad_pos gives a positive divisor in the first and second derivatives."
+    },
+    {
+      "kind": "division_operator",
+      "declaration": "OptionPricingMSARJ.ssviTotalVar",
+      "justification": "The prefactor (1/2) · θ divides by 2. The nested square root is ssviRad. At k = 0 its radicand equals 1 for every ρ. Under |ρ| < 1 its radicand is positive for every k."
+    },
+    {
+      "kind": "division_operator",
+      "declaration": "OptionPricingMSARJ.ssviTotalVarDeriv",
+      "justification": "The variable divisor ssviRad is at least √(1 − ρ²) > 0 under |ρ| < 1. ssviTotalVar_hasDerivAt, ssviTotalVarDeriv_hasDerivAt, ssvi_wing_slope_bound and ssvi_thm42_durrleman_pos have this guard. The concrete derivative witnesses in Sanity.lean use ρ = 0 or ρ = 1/2. The prefactor divides by 2."
+    },
+    {
+      "kind": "division_operator",
+      "declaration": "OptionPricingMSARJ.ssviTotalVarSecondDeriv",
+      "justification": "Divides by ssviRad^3 > 0 under |rho| < 1; constant 1/2."
+    },
+    {
+      "kind": "division_operator",
+      "declaration": "OptionPricingMSARJ.ssviTotalVarThetaDeriv",
+      "justification": "Divides by ssviRad > 0 under |rho| < 1 (hypothesis of ssvi_thm41_calendar_hasDerivAt_nonneg); constant 1/2."
+    },
+    {
+      "kind": "division_operator",
+      "declaration": "OptionPricingMSARJ.ssvi_thm41_calendar_hasDerivAt_nonneg",
+      "justification": "Divides by phi theta with hypothesis 0 < phi theta, and by ssviRad > 0 under |rho| < 1."
+    },
+    {
+      "kind": "division_operator",
+      "declaration": "OptionPricingMSARJ.varShare",
+      "justification": "varShare is the total real quotient Vrough/(Vrough + Vfast). varShare_mem_Icc requires 0 ≤ Vrough, 0 ≤ Vfast and 0 < Vrough + Vfast. mv_delta_two_scale_reduces_to_single_scale fixes Vfast = 0 and assumes Vrough ≠ 0. mv_delta_two_scale_convex_combination, mv_delta_two_scale_naive_bias and mv_delta_two_scale_naive_bias_unit_spot assume nonzero total variance, as does mv_delta_two_scale_deriv_Vrough, whose proof differentiates the share locally. The concrete share witnesses use Vrough = 1 and Vfast = 3."
+    },
+    {
+      "kind": "junk_value_api",
+      "declaration": "OptionPricingMSARJ.callPrice",
+      "justification": "callPrice is the Bochner integral of max(F(ω) − K, 0). Nine theorem statements in StaticNoArbitrage.lean name it directly. martingale_strike_monotonicity, martingale_butterfly_convexity and martingale_butterfly_slope_mono use IsFiniteMeasure. martingale_put_call_parity, martingale_call_bounds, martingale_call_spread_slope, martingale_calendar_monotonicity, martingale_normalized_calendar_monotonicity and martingale_all_six_static_no_arbitrage_laws use IsProbabilityMeasure. integrable_callPayoff gives payoff integrability under a finite measure for integrable F. In the calendar results the earlier underlying equals an integrable conditional expectation almost everywhere, and the normalized result scales each underlying by its positive forward. discCallPrice also uses callPrice in martingale_disc_put_call_parity under IsProbabilityMeasure."
+    },
+    {
+      "kind": "junk_value_api",
+      "declaration": "OptionPricingMSARJ.exp_jump_char_func",
+      "justification": "For 0 < μ and u.im < 1/μ the integrand on x > 0 has norm (1/μ) exp(−(1/μ − u.im)x). Its strictly positive decay rate ensures integrability. The complex reciprocal on the right is nonzero because Re(1 + i u μ) = 1 − μ · u.im > 0."
+    },
+    {
+      "kind": "junk_value_api",
+      "declaration": "OptionPricingMSARJ.exp_jump_first_moment",
+      "justification": "Integrand (e^{-x} - 1)(1/mu) e^{-x/mu} is bounded by the integrable density for mu > 0; RHS -mu/(1+mu) < 0 is non-zero, ruling out junk 0."
+    },
+    {
+      "kind": "junk_value_api",
+      "declaration": "OptionPricingMSARJ.exp_jump_second_moment",
+      "justification": "Integrand (e^{-x} - 1)^2 (1/mu) e^{-x/mu} is bounded by the density for mu > 0; RHS 2mu^2/((1+mu)(1+2mu)) > 0."
+    },
+    {
+      "kind": "junk_value_api",
+      "declaration": "OptionPricingMSARJ.exp_up_jump_first_moment",
+      "justification": "For 0 < μ < 1 the upward first-moment integrand on x > 0 lies between zero and (1/μ) exp(−(1/μ − 1)x). The decay rate is positive, and the integral equals μ/(1 − μ) > 0."
+    },
+    {
+      "kind": "junk_value_api",
+      "declaration": "OptionPricingMSARJ.exp_up_jump_second_moment",
+      "justification": "For 0 < μ < 1/2 the upward second-moment integrand on x > 0 lies between zero and (1/μ) exp(−(1/μ − 2)x). This exponential is integrable, and the integral equals 2μ²/((1 − μ)(1 − 2μ)) > 0."
+    },
+    {
+      "kind": "junk_value_api",
+      "declaration": "OptionPricingMSARJ.kernel_lift_l1_three_way_closed_head",
+      "justification": "kernel_diff_abs_intervalIntegrable gives interval integrability of |kernelLift − exactKernel| at arbitrary real endpoints under 0 < H. It applies on [0, 1], [ε, t₀] and [t₀, 1] in this bound. kernelLift_continuous and exactKernel_intervalIntegrable also justify the head integrals used to derive the closed expression. Even a zero-length subinterval has its ordinary integral value."
+    },
+    {
+      "kind": "junk_value_api",
+      "declaration": "OptionPricingMSARJ.martingale_all_six_static_no_arbitrage_laws",
+      "justification": "The theorem uses callPrice and putPrice for F₂, callPrice for F₁, and the mean of F₂. The probability measure is finite. F₂ is integrable by hypothesis and F₁ equals its integrable conditional expectation almost everywhere. integrable_callPayoff and integrable_putPayoff therefore cover the payoffs that occur."
+    },
+    {
+      "kind": "junk_value_api",
+      "declaration": "OptionPricingMSARJ.principalSqrtPosRe",
+      "justification": "Real.sqrt radicands (||z|| + Re z)/2 and (||z|| - Re z)/2 are >= 0 for every z because ||z|| >= |Re z|, so the negative-argument clamp of Real.sqrt never fires."
+    },
+    {
+      "kind": "junk_value_api",
+      "declaration": "OptionPricingMSARJ.putPrice",
+      "justification": "putPrice integrates max(K − F(ω), 0). martingale_put_call_parity and martingale_all_six_static_no_arbitrage_laws use it directly under IsProbabilityMeasure, with the put underlying integrable by hypothesis. integrable_putPayoff applies already under IsFiniteMeasure since |max(K − F(ω), 0)| ≤ |K| + |F(ω)|. The helper discPutPrice multiplies the price by disc in martingale_disc_put_call_parity, also under IsProbabilityMeasure."
+    },
+    {
+      "kind": "junk_value_api",
+      "declaration": "OptionPricingMSARJ.ssviRad",
+      "justification": "In ssviTotalVar_at_zero (StaticNoArbitrage.lean:392), θ, φ, ρ are arbitrary reals. At k = 0 the radicand is ρ² + (1 − ρ²) = 1, so the square root equals 1 for every ρ. At arbitrary k the hypothesis |ρ| < 1 gives (φk + ρ)² + (1 − ρ²) ≥ 1 − ρ² > 0. This guard occurs in ssviRad_sq, ssviRad_pos, ssviTotalVar_pos, ssviTotalVar_hasDerivAt, ssviTotalVarDeriv_hasDerivAt, ssviTotalVarSecondDeriv_pos, ssvi_thm41_calendar_hasDerivAt_nonneg, ssvi_wing_slope_bound and ssvi_thm42_durrleman_pos. The algebraic helper ssvi_thm41_calendar_deriv_nonneg also has this guard on its explicit square root."
+    },
+    {
+      "kind": "junk_value_api",
+      "declaration": "OptionPricingMSARJ.ssvi_thm41_calendar_hasDerivAt_nonneg",
+      "justification": "sqrt(1 - rho^2) in hypothesis hr_ub has radicand > 0 because |rho| < 1 (hypothesis hrho); also ssviRad > 0 under the same hypothesis."
+    },
+    {
+      "kind": "nat_truncating_sub",
+      "declaration": "OptionPricingMSARJ.ietStep",
+      "justification": "K : ℕ supplies the dimension of Fin K. In ietStep, 1 − g · α1 and the discriminant qLin² − 4 · aQ · cRhs are complex differences. The decay exponent uses real negation."
+    },
+    {
+      "kind": "nat_truncating_sub",
+      "declaration": "OptionPricingMSARJ.ietStep_satisfies_quadratic",
+      "justification": "K indexes Fin K. In ietStep_satisfies_quadratic the discriminant, 1 − g · alpha1 and the subtraction of the linear term in the quadratic residual are complex expressions."
+    },
+    {
+      "kind": "nat_truncating_sub",
+      "declaration": "OptionPricingMSARJ.iet_step_martingale_denom_ne_zero",
+      "justification": "K indexes the finite sum. The real-part hypothesis takes the real part of the complex difference 1 − g · (ρν − κ), and the denominator in the conclusion uses a complex discriminant."
+    },
+    {
+      "kind": "nat_truncating_sub",
+      "declaration": "OptionPricingMSARJ.itoDriftResidual",
+      "justification": "Fin K indexes complex sums. The signed terms −dphi, the subtracted drift terms, and Vrough − θ are complex in itoDriftResidual."
+    },
+    {
+      "kind": "nat_truncating_sub",
+      "declaration": "OptionPricingMSARJ.itoDriftResidualDE",
+      "justification": "Fin K indexes complex sums in itoDriftResidualDE. Its drift differences, including Vrough − θ, have type ℂ. The double-exponential jump coefficient also has type ℂ."
+    },
+    {
+      "kind": "nat_truncating_sub",
+      "declaration": "OptionPricingMSARJ.kernel_lift_l1_three_way_closed_head",
+      "justification": "K : ℕ indexes the finite weight sum. The kernel difference, 1 − betaOfH H in the real exponent, and 2 − betaOfH H in the Gamma argument are real subtractions."
+    },
+    {
+      "kind": "nat_truncating_sub",
+      "declaration": "OptionPricingMSARJ.liftRate",
+      "justification": "In the index-zero liftRate branch the differences 1 − exp(−βh) and 1 − exp(−(β+1)h) are real. The successor branch forms j + 1 in ℕ and casts it to ℝ before multiplication by h."
+    },
+    {
+      "kind": "nat_truncating_sub",
+      "declaration": "OptionPricingMSARJ.liftWeight",
+      "justification": "The index-zero liftWeight denominator 1 − exp(−βh) is real. The other branch uses the natural successor j + 1, cast to ℝ in s0 + ((j + 1 : ℕ) : ℝ) · h."
+    },
+    {
+      "kind": "nat_truncating_sub",
+      "declaration": "OptionPricingMSARJ.liftWeight_mul_rate_zero_hasSum",
+      "justification": "The weight-rate series has index n : ℕ. Both exponentials use s0 − (n : ℝ) · h, a subtraction in ℝ after coercion of n."
+    },
+    {
+      "kind": "nat_truncating_sub",
+      "declaration": "OptionPricingMSARJ.liftWeight_zero_hasSum",
+      "justification": "The weight series has index n : ℕ. Its exponential uses s0 − (n : ℝ) · h, where subtraction takes place in ℝ."
+    },
+    {
+      "kind": "nat_truncating_sub",
+      "declaration": "OptionPricingMSARJ.riccati_martingale_fixed_point_DE",
+      "justification": "K : ℕ indexes Fin K. The guard 1 − μJUp ≠ 0 and the frequency −Complex.I are complex expressions, with no subtraction on the mode count."
+    }
+  ]
+}

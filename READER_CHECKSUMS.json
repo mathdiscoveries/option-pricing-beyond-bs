@@ -1,0 +1,46 @@
+{
+  "schema": "reader-checksums-v1",
+  "note": "Digests printed in the paper or companion dossier identify the audited source files prior to reader export. Each entry maps a modified reader file to its source digest and exact shipped bytes.",
+  "files": [
+    {
+      "path": "CITATION.cff",
+      "source_sha256": "62ec33503f1247b0138f938d823a7591d16b8482dedd897bb3112e86db1c5421",
+      "source_lines": 10,
+      "reader_sha256": "151fb8747af33739ed66cbdb7286529287cd8d27b3fa8b87d74b532d4d64e075",
+      "reader_lines": 11,
+      "summary": "standalone reader metadata export"
+    },
+    {
+      "path": "OptionPricingMSARJ/fidelity-packet.json",
+      "source_sha256": "16163996e85d795191113682e441d1aad4b39a93c94e4ef05585f90e5f9381c0",
+      "source_lines": 1413,
+      "reader_sha256": "97a660a80d98cb584237e714ab0b2aee9477ec9f3caa70c83cd16bfc679eaa8f",
+      "reader_lines": 1413,
+      "summary": "standalone reader metadata export"
+    },
+    {
+      "path": "OptionPricingMSARJ/fidelity.json",
+      "source_sha256": "ff895e9ddcd746039d0bfca86a7138357de1ce442493849666532638ea8ecf9d",
+      "source_lines": 1425,
+      "reader_sha256": "7bbc25df5b866425c6a8f43d0de3e1756f27322f7bbf42be84049aff75997fad",
+      "reader_lines": 1233,
+      "summary": "standalone reader metadata export"
+    },
+    {
+      "path": "OptionPricingMSARJ/receipt.json",
+      "source_sha256": "c0e69eabe86997bb735f7ff429feb490e320d88476416fc1d1c9612500d5750a",
+      "source_lines": 6877,
+      "reader_sha256": "a6633e46db33748c8a50295921f88d4d055f05415498e0b07859cdffa37e5601",
+      "reader_lines": 6859,
+      "summary": "standalone reader metadata export"
+    },
+    {
+      "path": "README.md",
+      "source_sha256": "3a17ddf91ba4654251e2c7d272b459eaa993dbb8773c570c8f4d8e9c7f9e81d4",
+      "source_lines": 50,
+      "reader_sha256": "f5613024b03a36f748f292639cdac99556ad51eb886fe2c36338b99e176814e1",
+      "reader_lines": 52,
+      "summary": "reader checksum note added"
+    }
+  ]
+}

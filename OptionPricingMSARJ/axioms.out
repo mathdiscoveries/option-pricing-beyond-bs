@@ -1,0 +1,958 @@
+@OptionPricingMSARJ.exp_neg_lt_one : ∀ {x : ℝ}, 0 < x → Real.exp (-x) < 1
+@OptionPricingMSARJ.exp_neg_le_one : ∀ {x : ℝ}, 0 ≤ x → Real.exp (-x) ≤ 1
+@OptionPricingMSARJ.one_sub_exp_neg_pos : ∀ {x : ℝ}, 0 < x → 0 < 1 - Real.exp (-x)
+@OptionPricingMSARJ.one_sub_exp_neg_lt_self : ∀ {x : ℝ}, 0 < x → 1 - Real.exp (-x) < x
+@OptionPricingMSARJ.one_add_mul_exp_neg_lt_one : ∀ {x : ℝ}, 0 < x → (1 + x) * Real.exp (-x) < 1
+@OptionPricingMSARJ.exp_neg_quad_aux_pos : ∀ {x : ℝ}, 0 < x → 0 < (x - 2) * Real.exp x + (x + 2)
+@OptionPricingMSARJ.two_mul_exp_neg_aux_pos : ∀ {x : ℝ}, 0 < x → 0 < x - 2 + (x + 2) * Real.exp (-x)
+OptionPricingMSARJ.phi1 : ℝ → ℝ
+OptionPricingMSARJ.phi2 : ℝ → ℝ
+OptionPricingMSARJ.phi1_zero : OptionPricingMSARJ.phi1 0 = 1
+OptionPricingMSARJ.phi2_zero : OptionPricingMSARJ.phi2 0 = 1 / 2
+OptionPricingMSARJ.exp_neg_add_mul_phi1 : ∀ (z : ℝ), Real.exp (-z) + z * OptionPricingMSARJ.phi1 z = 1
+@OptionPricingMSARJ.phi1_pos : ∀ {z : ℝ}, 0 ≤ z → 0 < OptionPricingMSARJ.phi1 z
+@OptionPricingMSARJ.phi2_pos : ∀ {z : ℝ}, 0 ≤ z → 0 < OptionPricingMSARJ.phi2 z
+@OptionPricingMSARJ.phi1_sub_phi2_pos : ∀ {z : ℝ}, 0 ≤ z → 0 < OptionPricingMSARJ.phi1 z - OptionPricingMSARJ.phi2 z
+@OptionPricingMSARJ.phi2_lt_phi1 : ∀ {z : ℝ}, 0 ≤ z → OptionPricingMSARJ.phi2 z < OptionPricingMSARJ.phi1 z
+@OptionPricingMSARJ.phi1_sub_phi2_lt_phi2 : ∀ {z : ℝ},
+  0 < z → OptionPricingMSARJ.phi1 z - OptionPricingMSARJ.phi2 z < OptionPricingMSARJ.phi2 z
+@OptionPricingMSARJ.phi1_sub_phi2_le_phi2 : ∀ {z : ℝ},
+  0 ≤ z → OptionPricingMSARJ.phi1 z - OptionPricingMSARJ.phi2 z ≤ OptionPricingMSARJ.phi2 z
+OptionPricingMSARJ.principalSqrtPosRe : ℂ → ℂ
+OptionPricingMSARJ.principalSqrtPosRe_re_nonneg : ∀ (z : ℂ), 0 ≤ (OptionPricingMSARJ.principalSqrtPosRe z).re
+OptionPricingMSARJ.principalSqrtPosRe_sq : ∀ (z : ℂ), OptionPricingMSARJ.principalSqrtPosRe z ^ 2 = z
+OptionPricingMSARJ.principalSqrtPosRe_zero : OptionPricingMSARJ.principalSqrtPosRe 0 = 0
+@OptionPricingMSARJ.principalSqrtPosRe_sq_of_re_pos : ∀ {w : ℂ},
+  0 < w.re → OptionPricingMSARJ.principalSqrtPosRe (w ^ 2) = w
+OptionPricingMSARJ.LiftGridSpec : Type
+OptionPricingMSARJ.LiftGridSpec.ofBounds : (K : ℕ) →
+  (u_min u_max : ℝ) → 2 ≤ K → u_min < u_max → OptionPricingMSARJ.LiftGridSpec
+OptionPricingMSARJ.specK3 : OptionPricingMSARJ.LiftGridSpec
+OptionPricingMSARJ.specK4 : OptionPricingMSARJ.LiftGridSpec
+OptionPricingMSARJ.specK5 : OptionPricingMSARJ.LiftGridSpec
+'OptionPricingMSARJ.exp_neg_lt_one' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OptionPricingMSARJ.exp_neg_le_one' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OptionPricingMSARJ.one_sub_exp_neg_pos' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OptionPricingMSARJ.one_sub_exp_neg_lt_self' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OptionPricingMSARJ.one_add_mul_exp_neg_lt_one' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OptionPricingMSARJ.exp_neg_quad_aux_pos' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OptionPricingMSARJ.two_mul_exp_neg_aux_pos' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OptionPricingMSARJ.phi1' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OptionPricingMSARJ.phi2' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OptionPricingMSARJ.phi1_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OptionPricingMSARJ.phi2_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OptionPricingMSARJ.exp_neg_add_mul_phi1' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OptionPricingMSARJ.phi1_pos' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OptionPricingMSARJ.phi2_pos' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OptionPricingMSARJ.phi1_sub_phi2_pos' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OptionPricingMSARJ.phi2_lt_phi1' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OptionPricingMSARJ.phi1_sub_phi2_lt_phi2' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OptionPricingMSARJ.phi1_sub_phi2_le_phi2' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OptionPricingMSARJ.principalSqrtPosRe' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OptionPricingMSARJ.principalSqrtPosRe_re_nonneg' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OptionPricingMSARJ.principalSqrtPosRe_sq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OptionPricingMSARJ.principalSqrtPosRe_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OptionPricingMSARJ.principalSqrtPosRe_sq_of_re_pos' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OptionPricingMSARJ.LiftGridSpec' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OptionPricingMSARJ.LiftGridSpec.ofBounds' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OptionPricingMSARJ.specK3' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OptionPricingMSARJ.specK4' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OptionPricingMSARJ.specK5' depends on axioms: [propext, Classical.choice, Quot.sound]
+OptionPricingMSARJ.betaOfH : ℝ → ℝ
+OptionPricingMSARJ.liftWeight : ℝ → ℝ → ℝ → ℕ → ℝ
+OptionPricingMSARJ.liftRate : ℝ → ℝ → ℝ → ℕ → ℝ
+OptionPricingMSARJ.kernelLift : ℕ → ℝ → ℝ → ℝ → ℝ → ℝ
+OptionPricingMSARJ.kernelLiftSpec : OptionPricingMSARJ.LiftGridSpec → ℝ → ℝ → ℝ
+OptionPricingMSARJ.exactKernel : ℝ → ℝ → ℝ
+@OptionPricingMSARJ.betaOfH_pos : ∀ {H : ℝ}, H < 1 / 2 → 0 < OptionPricingMSARJ.betaOfH H
+@OptionPricingMSARJ.betaOfH_lt_half : ∀ {H : ℝ}, 0 < H → OptionPricingMSARJ.betaOfH H < 1 / 2
+@OptionPricingMSARJ.sin_pi_beta_pos : ∀ {H : ℝ},
+  0 < H → H < 1 / 2 → 0 < Real.sin (Real.pi * OptionPricingMSARJ.betaOfH H)
+OptionPricingMSARJ.liftWeight_pos : ∀ (s0 : ℝ) {h H : ℝ},
+  0 < h → 0 < H → H < 1 / 2 → ∀ (j : ℕ), 0 < OptionPricingMSARJ.liftWeight s0 h H j
+OptionPricingMSARJ.liftRate_pos : ∀ (s0 : ℝ) {h H : ℝ},
+  0 < h → H < 1 / 2 → ∀ (j : ℕ), 0 < OptionPricingMSARJ.liftRate s0 h H j
+OptionPricingMSARJ.liftRate_zero_lt_exp_s0 : ∀ (s0 : ℝ) {h H : ℝ},
+  0 < h → H < 1 / 2 → OptionPricingMSARJ.liftRate s0 h H 0 < Real.exp s0
+OptionPricingMSARJ.liftRate_strictMono : ∀ (s0 : ℝ) {h H : ℝ},
+  0 < h → H < 1 / 2 → StrictMono (OptionPricingMSARJ.liftRate s0 h H)
+@OptionPricingMSARJ.kernelLift_pos : ∀ {K : ℕ},
+  1 ≤ K → ∀ (s0 : ℝ) {h H : ℝ}, 0 < h → 0 < H → H < 1 / 2 → ∀ (t : ℝ), 0 < OptionPricingMSARJ.kernelLift K s0 h H t
+OptionPricingMSARJ.kernelLiftSpec_pos : ∀ (spec : OptionPricingMSARJ.LiftGridSpec) {H : ℝ},
+  0 < H → H < 1 / 2 → ∀ (t : ℝ), 0 < OptionPricingMSARJ.kernelLiftSpec spec H t
+OptionPricingMSARJ.kernelLift_le_sum_weights : ∀ (K : ℕ) (s0 : ℝ) {h H t : ℝ},
+  0 < h →
+    0 < H → H < 1 / 2 → 0 ≤ t → OptionPricingMSARJ.kernelLift K s0 h H t ≤ ∑ j, OptionPricingMSARJ.liftWeight s0 h H ↑j
+OptionPricingMSARJ.liftWeight_zero_hasSum : ∀ (s0 : ℝ) {h H : ℝ},
+  0 < h →
+    H < 1 / 2 →
+      HasSum
+        (fun n =>
+          Real.sin (Real.pi * OptionPricingMSARJ.betaOfH H) / Real.pi * h *
+            Real.exp (OptionPricingMSARJ.betaOfH H * (s0 - ↑n * h)))
+        (OptionPricingMSARJ.liftWeight s0 h H 0)
+OptionPricingMSARJ.liftWeight_mul_rate_zero_hasSum : ∀ (s0 : ℝ) {h H : ℝ},
+  0 < h →
+    H < 1 / 2 →
+      HasSum
+        (fun n =>
+          Real.sin (Real.pi * OptionPricingMSARJ.betaOfH H) / Real.pi * h *
+              Real.exp (OptionPricingMSARJ.betaOfH H * (s0 - ↑n * h)) *
+            Real.exp (s0 - ↑n * h))
+        (OptionPricingMSARJ.liftWeight s0 h H 0 * OptionPricingMSARJ.liftRate s0 h H 0)
+@OptionPricingMSARJ.iteratedDeriv_exp_sum : ∀ {ι : Type u_1} (s : Finset ι) (c lam : ι → ℝ) (m : ℕ),
+  (iteratedDeriv m fun t => ∑ j ∈ s, c j * Real.exp (-lam j * t)) = fun t =>
+    ∑ j ∈ s, (-1) ^ m * (c j * lam j ^ m * Real.exp (-lam j * t))
+OptionPricingMSARJ.iteratedDeriv_kernelLift : ∀ (K : ℕ) (s0 h H : ℝ) (m : ℕ) (t : ℝ),
+  iteratedDeriv m (OptionPricingMSARJ.kernelLift K s0 h H) t =
+    ∑ j,
+      (-1) ^ m *
+        (OptionPricingMSARJ.liftWeight s0 h H ↑j * OptionPricingMSARJ.liftRate s0 h H ↑j ^ m *
+          Real.exp (-OptionPricingMSARJ.liftRate s0 h H ↑j * t))
+OptionPricingMSARJ.kernel_lift_completely_monotone_eq : ∀ (K : ℕ) (s0 h H : ℝ) (m : ℕ) (t : ℝ),
+  (-1) ^ m * iteratedDeriv m (OptionPricingMSARJ.kernelLift K s0 h H) t =
+    ∑ j,
+      OptionPricingMSARJ.liftWeight s0 h H ↑j * OptionPricingMSARJ.liftRate s0 h H ↑j ^ m *
+        Real.exp (-OptionPricingMSARJ.liftRate s0 h H ↑j * t)
+@OptionPricingMSARJ.kernel_lift_completely_monotone : ∀ {K : ℕ},
+  1 ≤ K →
+    ∀ (s0 : ℝ) {h H : ℝ},
+      0 < h →
+        0 < H → H < 1 / 2 → ∀ (m : ℕ) (t : ℝ), 0 < (-1) ^ m * iteratedDeriv m (OptionPricingMSARJ.kernelLift K s0 h H) t
+OptionPricingMSARJ.kernel_lift_completely_monotone_spec : ∀ (spec : OptionPricingMSARJ.LiftGridSpec) {H : ℝ},
+  0 < H → H < 1 / 2 → ∀ (m : ℕ) (t : ℝ), 0 < (-1) ^ m * iteratedDeriv m (OptionPricingMSARJ.kernelLiftSpec spec H) t
+OptionPricingMSARJ.tendsto_betaOfH_zero_right : Filter.Tendsto OptionPricingMSARJ.betaOfH
+  (nhdsWithin (1 / 2) (Set.Iio (1 / 2))) (nhdsWithin 0 (Set.Ioi 0))
+OptionPricingMSARJ.tendsto_sin_pi_div_pi_mul : Filter.Tendsto (fun β => Real.sin (Real.pi * β) / (Real.pi * β))
+  (nhdsWithin 0 (Set.Ioi 0)) (nhds 1)
+@OptionPricingMSARJ.tendsto_one_sub_exp_neg_div : ∀ {h : ℝ},
+  0 < h → Filter.Tendsto (fun β => (1 - Real.exp (-β * h)) / (β * h)) (nhdsWithin 0 (Set.Ioi 0)) (nhds 1)
+OptionPricingMSARJ.liftWeight_zero_tendsto_one : ∀ (s0 : ℝ) {h : ℝ},
+  0 < h →
+    Filter.Tendsto (fun H => OptionPricingMSARJ.liftWeight s0 h H 0) (nhdsWithin (1 / 2) (Set.Iio (1 / 2))) (nhds 1)
+OptionPricingMSARJ.liftRate_zero_tendsto_zero : ∀ (s0 : ℝ) {h : ℝ},
+  0 < h → Filter.Tendsto (fun H => OptionPricingMSARJ.liftRate s0 h H 0) (nhdsWithin (1 / 2) (Set.Iio (1 / 2))) (nhds 0)
+OptionPricingMSARJ.liftWeight_succ_tendsto_zero : ∀ (s0 h : ℝ) (j : ℕ),
+  Filter.Tendsto (fun H => OptionPricingMSARJ.liftWeight s0 h H (j + 1)) (nhdsWithin (1 / 2) (Set.Iio (1 / 2))) (nhds 0)
+@OptionPricingMSARJ.kernel_lift_limit_half : ∀ {K : ℕ},
+  1 ≤ K →
+    ∀ (s0 : ℝ) {h : ℝ},
+      0 < h →
+        ∀ (t : ℝ),
+          Filter.Tendsto (fun H => OptionPricingMSARJ.kernelLift K s0 h H t) (nhdsWithin (1 / 2) (Set.Iio (1 / 2)))
+            (nhds 1)
+@OptionPricingMSARJ.kernel_lift_uniform_bound : ∀ {K : ℕ},
+  1 ≤ K →
+    ∀ (s0 : ℝ) {h H T t : ℝ},
+      0 < h →
+        0 < H →
+          H < 1 / 2 →
+            0 ≤ t →
+              t ≤ T →
+                |OptionPricingMSARJ.kernelLift K s0 h H t - 1| ≤
+                  |OptionPricingMSARJ.liftWeight s0 h H 0 - 1| +
+                      OptionPricingMSARJ.liftWeight s0 h H 0 *
+                        (1 - Real.exp (-OptionPricingMSARJ.liftRate s0 h H 0 * T)) +
+                    ∑ j, OptionPricingMSARJ.liftWeight s0 h H (↑j + 1)
+@OptionPricingMSARJ.kernel_lift_uniform_limit_half : ∀ {K : ℕ},
+  1 ≤ K →
+    ∀ (s0 : ℝ) {h T : ℝ},
+      0 < h →
+        TendstoUniformlyOn (fun H t => OptionPricingMSARJ.kernelLift K s0 h H t) (fun x => 1)
+          (nhdsWithin (1 / 2) (Set.Iio (1 / 2))) (Set.Icc 0 T)
+OptionPricingMSARJ.exactKernel_eq_beta : ∀ (H t : ℝ),
+  OptionPricingMSARJ.exactKernel H t =
+    t ^ (-OptionPricingMSARJ.betaOfH H) / Real.Gamma (1 - OptionPricingMSARJ.betaOfH H)
+@OptionPricingMSARJ.exactKernel_pos : ∀ {H t : ℝ}, 0 < H → 0 < t → 0 < OptionPricingMSARJ.exactKernel H t
+@OptionPricingMSARJ.exactKernel_nonneg : ∀ {H t : ℝ}, 0 < H → 0 ≤ t → 0 ≤ OptionPricingMSARJ.exactKernel H t
+@OptionPricingMSARJ.gamma_reflection_pole_cancel : ∀ {β : ℝ},
+  0 < β → β < 1 → Real.Gamma (1 - β) * (Real.sin (Real.pi * β) / Real.pi) = β / Real.Gamma (β + 1)
+@OptionPricingMSARJ.exactKernel_intervalIntegrable : ∀ {H a b : ℝ},
+  0 < H → IntervalIntegrable (OptionPricingMSARJ.exactKernel H) MeasureTheory.volume a b
+OptionPricingMSARJ.kernelLift_continuous : ∀ (K : ℕ) (s0 h H : ℝ), Continuous (OptionPricingMSARJ.kernelLift K s0 h H)
+OptionPricingMSARJ.kernelLift_intervalIntegrable : ∀ (K : ℕ) (s0 h H a b : ℝ),
+  IntervalIntegrable (OptionPricingMSARJ.kernelLift K s0 h H) MeasureTheory.volume a b
+OptionPricingMSARJ.kernel_diff_abs_intervalIntegrable : ∀ (K : ℕ) (s0 h : ℝ) {H : ℝ},
+  0 < H →
+    ∀ (a b : ℝ),
+      IntervalIntegrable (fun t => |OptionPricingMSARJ.kernelLift K s0 h H t - OptionPricingMSARJ.exactKernel H t|)
+        MeasureTheory.volume a b
+@OptionPricingMSARJ.exactKernel_head_integral : ∀ {H ε : ℝ},
+  0 < H →
+    H < 1 / 2 →
+      ∫ (t : ℝ) in 0..ε, OptionPricingMSARJ.exactKernel H t =
+        ε ^ (1 - OptionPricingMSARJ.betaOfH H) / Real.Gamma (2 - OptionPricingMSARJ.betaOfH H)
+OptionPricingMSARJ.kernelLift_head_integral_exact : ∀ (K : ℕ) (s0 : ℝ) {h H : ℝ},
+  0 < h →
+    H < 1 / 2 →
+      ∀ (ε : ℝ),
+        ∫ (t : ℝ) in 0..ε, OptionPricingMSARJ.kernelLift K s0 h H t =
+          ∑ j,
+            OptionPricingMSARJ.liftWeight s0 h H ↑j / OptionPricingMSARJ.liftRate s0 h H ↑j *
+              (1 - Real.exp (-OptionPricingMSARJ.liftRate s0 h H ↑j * ε))
+OptionPricingMSARJ.kernelLift_head_integral_le : ∀ (K : ℕ) (s0 : ℝ) {h H ε : ℝ},
+  0 < h →
+    0 < H →
+      H < 1 / 2 →
+        0 ≤ ε →
+          ∫ (t : ℝ) in 0..ε, OptionPricingMSARJ.kernelLift K s0 h H t ≤ ε * ∑ j, OptionPricingMSARJ.liftWeight s0 h H ↑j
+OptionPricingMSARJ.kernel_lift_l1_three_way_split : ∀ (K : ℕ) (s0 : ℝ) {h H ε t₀ : ℝ},
+  0 < h →
+    0 < H →
+      H < 1 / 2 →
+        0 ≤ ε →
+          ε ≤ t₀ →
+            t₀ ≤ 1 →
+              ∫ (t : ℝ) in 0..1, |OptionPricingMSARJ.kernelLift K s0 h H t - OptionPricingMSARJ.exactKernel H t| ≤
+                (((∫ (t : ℝ) in 0..ε, OptionPricingMSARJ.exactKernel H t) +
+                      ∫ (t : ℝ) in 0..ε, OptionPricingMSARJ.kernelLift K s0 h H t) +
+                    ∫ (t : ℝ) in ε..t₀,
+                      |OptionPricingMSARJ.kernelLift K s0 h H t - OptionPricingMSARJ.exactKernel H t|) +
+                  ∫ (t : ℝ) in t₀..1, |OptionPricingMSARJ.kernelLift K s0 h H t - OptionPricingMSARJ.exactKernel H t|
+OptionPricingMSARJ.kernel_lift_l1_three_way_closed_head : ∀ (K : ℕ) (s0 : ℝ) {h H ε t₀ : ℝ},
+  0 < h →
+    0 < H →
+      H < 1 / 2 →
+        0 ≤ ε →
+          ε ≤ t₀ →
+            t₀ ≤ 1 →
+              ∫ (t : ℝ) in 0..1, |OptionPricingMSARJ.kernelLift K s0 h H t - OptionPricingMSARJ.exactKernel H t| ≤
+                (ε ^ (1 - OptionPricingMSARJ.betaOfH H) / Real.Gamma (2 - OptionPricingMSARJ.betaOfH H) +
+                      ε * ∑ j, OptionPricingMSARJ.liftWeight s0 h H ↑j +
+                    ∫ (t : ℝ) in ε..t₀,
+                      |OptionPricingMSARJ.kernelLift K s0 h H t - OptionPricingMSARJ.exactKernel H t|) +
+                  ∫ (t : ℝ) in t₀..1, |OptionPricingMSARJ.kernelLift K s0 h H t - OptionPricingMSARJ.exactKernel H t|
+'OptionPricingMSARJ.betaOfH' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OptionPricingMSARJ.liftWeight' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OptionPricingMSARJ.liftRate' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OptionPricingMSARJ.kernelLift' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OptionPricingMSARJ.kernelLiftSpec' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OptionPricingMSARJ.exactKernel' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OptionPricingMSARJ.betaOfH_pos' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OptionPricingMSARJ.betaOfH_lt_half' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OptionPricingMSARJ.sin_pi_beta_pos' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OptionPricingMSARJ.liftWeight_pos' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OptionPricingMSARJ.liftRate_pos' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OptionPricingMSARJ.liftRate_zero_lt_exp_s0' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OptionPricingMSARJ.liftRate_strictMono' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OptionPricingMSARJ.kernelLift_pos' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OptionPricingMSARJ.kernelLiftSpec_pos' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OptionPricingMSARJ.kernelLift_le_sum_weights' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OptionPricingMSARJ.liftWeight_zero_hasSum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OptionPricingMSARJ.liftWeight_mul_rate_zero_hasSum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OptionPricingMSARJ.iteratedDeriv_exp_sum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OptionPricingMSARJ.iteratedDeriv_kernelLift' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OptionPricingMSARJ.kernel_lift_completely_monotone_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OptionPricingMSARJ.kernel_lift_completely_monotone' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OptionPricingMSARJ.kernel_lift_completely_monotone_spec' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OptionPricingMSARJ.tendsto_betaOfH_zero_right' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OptionPricingMSARJ.tendsto_sin_pi_div_pi_mul' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OptionPricingMSARJ.tendsto_one_sub_exp_neg_div' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OptionPricingMSARJ.liftWeight_zero_tendsto_one' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OptionPricingMSARJ.liftRate_zero_tendsto_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OptionPricingMSARJ.liftWeight_succ_tendsto_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OptionPricingMSARJ.kernel_lift_limit_half' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OptionPricingMSARJ.kernel_lift_uniform_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OptionPricingMSARJ.kernel_lift_uniform_limit_half' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OptionPricingMSARJ.exactKernel_eq_beta' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OptionPricingMSARJ.exactKernel_pos' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OptionPricingMSARJ.exactKernel_nonneg' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OptionPricingMSARJ.gamma_reflection_pole_cancel' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OptionPricingMSARJ.exactKernel_intervalIntegrable' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OptionPricingMSARJ.kernelLift_continuous' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OptionPricingMSARJ.kernelLift_intervalIntegrable' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OptionPricingMSARJ.kernel_diff_abs_intervalIntegrable' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OptionPricingMSARJ.exactKernel_head_integral' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OptionPricingMSARJ.kernelLift_head_integral_exact' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OptionPricingMSARJ.kernelLift_head_integral_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OptionPricingMSARJ.kernel_lift_l1_three_way_split' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OptionPricingMSARJ.kernel_lift_l1_three_way_closed_head' depends on axioms: [propext, Classical.choice, Quot.sound]
+OptionPricingMSARJ.kappaDown : ℂ → ℂ
+OptionPricingMSARJ.psiJumpDown : ℂ → ℂ → ℂ
+OptionPricingMSARJ.kappaUp : ℂ → ℂ
+OptionPricingMSARJ.psiJumpUp : ℂ → ℂ → ℂ
+OptionPricingMSARJ.alpha0 : ℂ → ℂ → ℂ → ℂ
+OptionPricingMSARJ.alpha0DE : ℂ → ℂ → ℂ → ℂ → ℂ → ℂ
+OptionPricingMSARJ.alpha1 : ℂ → ℂ → ℂ → ℂ → ℂ
+OptionPricingMSARJ.alpha2 : ℂ → ℂ
+OptionPricingMSARJ.riccatiF : ℂ → ℂ → ℂ → ℂ → ℂ → ℂ → ℂ → ℂ
+OptionPricingMSARJ.riccatiFDE : ℂ → ℂ → ℂ → ℂ → ℂ → ℂ → ℂ → ℂ → ℂ → ℂ
+@OptionPricingMSARJ.weightedSum : {K : ℕ} → (Fin K → ℂ) → (Fin K → ℂ) → ℂ
+@OptionPricingMSARJ.riccatiRHS_rough : {K : ℕ} →
+  (Fin K → ℂ) → (Fin K → ℂ) → ℂ → ℂ → ℂ → ℂ → ℂ → ℂ → (Fin K → ℂ) → Fin K → ℂ
+OptionPricingMSARJ.riccatiRHS_fast : ℂ → ℂ → ℂ → ℂ → ℂ → ℂ → ℂ → ℂ
+@OptionPricingMSARJ.riccatiRHS_phi : {K : ℕ} → (Fin K → ℂ) → ℂ → ℂ → ℂ → ℂ → ℂ → ℂ → ℂ → ℂ → (Fin K → ℂ) → ℂ
+@OptionPricingMSARJ.riccatiRHS_rough_DE : {K : ℕ} →
+  (Fin K → ℂ) → (Fin K → ℂ) → ℂ → ℂ → ℂ → ℂ → ℂ → ℂ → ℂ → ℂ → (Fin K → ℂ) → Fin K → ℂ
+OptionPricingMSARJ.riccatiRHS_fast_DE : ℂ → ℂ → ℂ → ℂ → ℂ → ℂ → ℂ → ℂ → ℂ → ℂ
+@OptionPricingMSARJ.riccatiRHS_phi_DE : {K : ℕ} → (Fin K → ℂ) → ℂ → ℂ → ℂ → ℂ → ℂ → ℂ → ℂ → ℂ → ℂ → ℂ → (Fin K → ℂ) → ℂ
+OptionPricingMSARJ.cirFastD : ℂ → ℂ → ℂ → ℂ → ℂ → ℂ → ℂ → ℂ
+OptionPricingMSARJ.cirFastD_zero_tau : ∀ (lamV μJ ρ ν γFast u : ℂ),
+  OptionPricingMSARJ.cirFastD lamV μJ ρ ν γFast u 0 = 0
+OptionPricingMSARJ.cirFastD_hasDerivAt : ∀ (lamV μJ ρ ν γFast u τ : ℂ),
+  ν ≠ 0 →
+    γFast - Complex.I * u * ρ * ν +
+          OptionPricingMSARJ.principalSqrtPosRe
+            ((γFast - Complex.I * u * ρ * ν) ^ 2 - 2 * ν ^ 2 * OptionPricingMSARJ.alpha0 lamV μJ u) ≠
+        0 →
+      1 -
+            (γFast - Complex.I * u * ρ * ν -
+                  OptionPricingMSARJ.principalSqrtPosRe
+                    ((γFast - Complex.I * u * ρ * ν) ^ 2 - 2 * ν ^ 2 * OptionPricingMSARJ.alpha0 lamV μJ u)) /
+                (γFast - Complex.I * u * ρ * ν +
+                  OptionPricingMSARJ.principalSqrtPosRe
+                    ((γFast - Complex.I * u * ρ * ν) ^ 2 - 2 * ν ^ 2 * OptionPricingMSARJ.alpha0 lamV μJ u)) *
+              Complex.exp
+                (-OptionPricingMSARJ.principalSqrtPosRe
+                      ((γFast - Complex.I * u * ρ * ν) ^ 2 - 2 * ν ^ 2 * OptionPricingMSARJ.alpha0 lamV μJ u) *
+                  τ) ≠
+          0 →
+        HasDerivAt (fun t => OptionPricingMSARJ.cirFastD lamV μJ ρ ν γFast u t)
+          (OptionPricingMSARJ.riccatiRHS_fast lamV μJ ρ ν γFast u (OptionPricingMSARJ.cirFastD lamV μJ ρ ν γFast u τ)) τ
+@OptionPricingMSARJ.itoDriftResidual : {K : ℕ} →
+  (Fin K → ℂ) →
+    (Fin K → ℂ) → (Fin K → ℂ) → (Fin K → ℂ) → (Fin K → ℂ) → ℂ → ℂ → ℂ → ℂ → ℂ → ℂ → ℂ → ℂ → ℂ → ℂ → ℂ → ℂ → ℂ → ℂ
+@OptionPricingMSARJ.y_basis_ito_drift_zero : ∀ {K : ℕ} (c lam Y ψ dψ : Fin K → ℂ)
+  (vBase Vfast Dfast dDfast dphi lamV μJ ρ ν κ θ γFast u : ℂ),
+  (∀ (j : Fin K), dψ j = OptionPricingMSARJ.riccatiRHS_rough c lam lamV μJ ρ ν κ u ψ j) →
+    dDfast = OptionPricingMSARJ.riccatiRHS_fast lamV μJ ρ ν γFast u Dfast →
+      dphi = OptionPricingMSARJ.riccatiRHS_phi c vBase lamV μJ ρ ν κ θ u ψ →
+        OptionPricingMSARJ.itoDriftResidual c lam Y ψ dψ vBase Vfast Dfast dDfast dphi lamV μJ ρ ν κ θ γFast u = 0
+@OptionPricingMSARJ.itoDriftResidualDE : {K : ℕ} →
+  (Fin K → ℂ) →
+    (Fin K → ℂ) →
+      (Fin K → ℂ) → (Fin K → ℂ) → (Fin K → ℂ) → ℂ → ℂ → ℂ → ℂ → ℂ → ℂ → ℂ → ℂ → ℂ → ℂ → ℂ → ℂ → ℂ → ℂ → ℂ → ℂ
+@OptionPricingMSARJ.y_basis_ito_drift_zero_DE : ∀ {K : ℕ} (c lam Y ψ dψ : Fin K → ℂ)
+  (vBase Vfast Dfast dDfast dphi lamV μJ lamVUp μJUp ρ ν κ θ γFast u : ℂ),
+  (∀ (j : Fin K), dψ j = OptionPricingMSARJ.riccatiRHS_rough_DE c lam lamV μJ lamVUp μJUp ρ ν κ u ψ j) →
+    dDfast = OptionPricingMSARJ.riccatiRHS_fast_DE lamV μJ lamVUp μJUp ρ ν γFast u Dfast →
+      dphi = OptionPricingMSARJ.riccatiRHS_phi_DE c vBase lamV μJ lamVUp μJUp ρ ν κ θ u ψ →
+        OptionPricingMSARJ.itoDriftResidualDE c lam Y ψ dψ vBase Vfast Dfast dDfast dphi lamV μJ lamVUp μJUp ρ ν κ θ
+            γFast u =
+          0
+@OptionPricingMSARJ.one_add_ofReal_ne_zero_of_pos : ∀ {μ : ℝ}, 0 < μ → 1 + ↑μ ≠ 0
+@OptionPricingMSARJ.one_sub_ofReal_ne_zero_of_lt_one : ∀ {μ : ℝ}, μ < 1 → 1 - ↑μ ≠ 0
+OptionPricingMSARJ.psiJumpDown_zero : ∀ (μJ : ℂ), OptionPricingMSARJ.psiJumpDown μJ 0 = 0
+@OptionPricingMSARJ.psiJumpDown_neg_I : ∀ {μJ : ℂ}, 1 + μJ ≠ 0 → OptionPricingMSARJ.psiJumpDown μJ (-Complex.I) = 0
+OptionPricingMSARJ.psiJumpUp_zero : ∀ (μJUp : ℂ), OptionPricingMSARJ.psiJumpUp μJUp 0 = 0
+@OptionPricingMSARJ.psiJumpUp_neg_I : ∀ {μJUp : ℂ}, 1 - μJUp ≠ 0 → OptionPricingMSARJ.psiJumpUp μJUp (-Complex.I) = 0
+OptionPricingMSARJ.alpha0_zero : ∀ (lamV μJ : ℂ), OptionPricingMSARJ.alpha0 lamV μJ 0 = 0
+OptionPricingMSARJ.alpha0_neg_I : ∀ (lamV : ℂ) {μJ : ℂ}, 1 + μJ ≠ 0 → OptionPricingMSARJ.alpha0 lamV μJ (-Complex.I) = 0
+OptionPricingMSARJ.alpha0DE_zero : ∀ (lamV μJ lamVUp μJUp : ℂ), OptionPricingMSARJ.alpha0DE lamV μJ lamVUp μJUp 0 = 0
+OptionPricingMSARJ.alpha0DE_neg_I : ∀ (lamV lamVUp : ℂ) {μJ μJUp : ℂ},
+  1 + μJ ≠ 0 → 1 - μJUp ≠ 0 → OptionPricingMSARJ.alpha0DE lamV μJ lamVUp μJUp (-Complex.I) = 0
+@OptionPricingMSARJ.riccati_martingale_fixed_point : ∀ {K : ℕ} (c lam : Fin K → ℂ) (vBase lamV ρ ν κ θ γFast : ℂ)
+  {μJ : ℂ},
+  1 + μJ ≠ 0 →
+    OptionPricingMSARJ.riccatiF lamV μJ ρ ν κ (-Complex.I) 0 = 0 ∧
+      (∀ (j : Fin K), OptionPricingMSARJ.riccatiRHS_rough c lam lamV μJ ρ ν κ (-Complex.I) 0 j = 0) ∧
+        OptionPricingMSARJ.riccatiRHS_fast lamV μJ ρ ν γFast (-Complex.I) 0 = 0 ∧
+          OptionPricingMSARJ.riccatiRHS_phi c vBase lamV μJ ρ ν κ θ (-Complex.I) 0 = 0
+@OptionPricingMSARJ.riccati_martingale_fixed_point_DE : ∀ {K : ℕ} (c lam : Fin K → ℂ)
+  (vBase lamV lamVUp ρ ν κ θ γFast : ℂ) {μJ μJUp : ℂ},
+  1 + μJ ≠ 0 →
+    1 - μJUp ≠ 0 →
+      OptionPricingMSARJ.riccatiFDE lamV μJ lamVUp μJUp ρ ν κ (-Complex.I) 0 = 0 ∧
+        (∀ (j : Fin K), OptionPricingMSARJ.riccatiRHS_rough_DE c lam lamV μJ lamVUp μJUp ρ ν κ (-Complex.I) 0 j = 0) ∧
+          OptionPricingMSARJ.riccatiRHS_fast_DE lamV μJ lamVUp μJUp ρ ν γFast (-Complex.I) 0 = 0 ∧
+            OptionPricingMSARJ.riccatiRHS_phi_DE c vBase lamV μJ lamVUp μJUp ρ ν κ θ (-Complex.I) 0 = 0
+@OptionPricingMSARJ.riccati_normalization_zero : ∀ {K : ℕ} (c lam : Fin K → ℂ) (vBase lamV μJ ρ ν κ θ γFast : ℂ),
+  OptionPricingMSARJ.riccatiF lamV μJ ρ ν κ 0 0 = 0 ∧
+    (∀ (j : Fin K), OptionPricingMSARJ.riccatiRHS_rough c lam lamV μJ ρ ν κ 0 0 j = 0) ∧
+      OptionPricingMSARJ.riccatiRHS_fast lamV μJ ρ ν γFast 0 0 = 0 ∧
+        OptionPricingMSARJ.riccatiRHS_phi c vBase lamV μJ ρ ν κ θ 0 0 = 0
+OptionPricingMSARJ.cirFastD_neg_I : ∀ (lamV ρ ν γFast τ : ℂ) {μJ : ℂ},
+  1 + μJ ≠ 0 → 0 < (γFast - ρ * ν).re → OptionPricingMSARJ.cirFastD lamV μJ ρ ν γFast (-Complex.I) τ = 0
+OptionPricingMSARJ.ietW2 : ℝ → ℝ → ℝ
+OptionPricingMSARJ.ietW1 : ℝ → ℝ → ℝ
+@OptionPricingMSARJ.ietGamma : {K : ℕ} → (Fin K → ℝ) → (Fin K → ℝ) → ℝ → ℝ
+@OptionPricingMSARJ.ietW2_pos : ∀ {dt lam : ℝ}, 0 < dt → 0 ≤ lam → 0 < OptionPricingMSARJ.ietW2 dt lam
+@OptionPricingMSARJ.ietW1_pos : ∀ {dt lam : ℝ}, 0 < dt → 0 ≤ lam → 0 < OptionPricingMSARJ.ietW1 dt lam
+@OptionPricingMSARJ.ietGamma_pos : ∀ {K : ℕ},
+  1 ≤ K →
+    ∀ {c lam : Fin K → ℝ} {dt : ℝ},
+      (∀ (j : Fin K), 0 < c j) → (∀ (j : Fin K), 0 ≤ lam j) → 0 < dt → 0 < OptionPricingMSARJ.ietGamma c lam dt
+OptionPricingMSARJ.IETState : ℕ → Type
+OptionPricingMSARJ.ietZeroState : (K : ℕ) → OptionPricingMSARJ.IETState K
+OptionPricingMSARJ.ietInitState : (K : ℕ) → ℂ → ℂ → ℂ → OptionPricingMSARJ.IETState K
+@OptionPricingMSARJ.ietStep : {K : ℕ} →
+  (Fin K → ℝ) →
+    (Fin K → ℝ) → ℂ → ℂ → ℂ → ℂ → ℂ → ℂ → ℂ → ℂ → ℝ → OptionPricingMSARJ.IETState K → OptionPricingMSARJ.IETState K
+@OptionPricingMSARJ.ietRun : {K : ℕ} →
+  (Fin K → ℝ) → (Fin K → ℝ) → ℂ → ℂ → ℂ → ℂ → ℂ → ℂ → ℂ → ℂ → (ℕ → ℝ) → ℕ → OptionPricingMSARJ.IETState K
+@OptionPricingMSARJ.ietStep_satisfies_quadratic : ∀ {K : ℕ} (c lam : Fin K → ℝ) (vBase lamV μJ ρ ν κ θ u : ℂ) (dt : ℝ)
+  (st : OptionPricingMSARJ.IETState K),
+  1 - ↑(OptionPricingMSARJ.ietGamma c lam dt) * OptionPricingMSARJ.alpha1 ρ ν κ u +
+        OptionPricingMSARJ.principalSqrtPosRe
+          ((1 - ↑(OptionPricingMSARJ.ietGamma c lam dt) * OptionPricingMSARJ.alpha1 ρ ν κ u) ^ 2 -
+            4 * (↑(OptionPricingMSARJ.ietGamma c lam dt) * OptionPricingMSARJ.alpha2 ν) *
+              (∑ j, ↑(c j) * ↑(Real.exp (-lam j * dt)) * st.ψ j +
+                  (∑ j, ↑(c j) * ↑(OptionPricingMSARJ.ietW1 dt (lam j))) * st.A +
+                ↑(OptionPricingMSARJ.ietGamma c lam dt) * OptionPricingMSARJ.alpha0 lamV μJ u)) ≠
+      0 →
+    have st' := OptionPricingMSARJ.ietStep c lam vBase lamV μJ ρ ν κ θ u dt st;
+    have g := ↑(OptionPricingMSARJ.ietGamma c lam dt);
+    have bRhs :=
+      ∑ j, ↑(c j) * ↑(Real.exp (-lam j * dt)) * st.ψ j + (∑ j, ↑(c j) * ↑(OptionPricingMSARJ.ietW1 dt (lam j))) * st.A;
+    g * OptionPricingMSARJ.alpha2 ν * st'.W ^ 2 - (1 - g * OptionPricingMSARJ.alpha1 ρ ν κ u) * st'.W +
+          (bRhs + g * OptionPricingMSARJ.alpha0 lamV μJ u) =
+        0 ∧
+      OptionPricingMSARJ.weightedSum (fun j => ↑(c j)) st'.ψ = st'.W
+@OptionPricingMSARJ.iet_step_martingale_denom_ne_zero : ∀ {K : ℕ} (c lam : Fin K → ℝ) (lamV ρ ν κ : ℂ) {μJ : ℂ}
+  (dt : ℝ),
+  1 + μJ ≠ 0 →
+    0 < (1 - ↑(OptionPricingMSARJ.ietGamma c lam dt) * (ρ * ν - κ)).re →
+      have g := ↑(OptionPricingMSARJ.ietGamma c lam dt);
+      have qLin := 1 - g * OptionPricingMSARJ.alpha1 ρ ν κ (-Complex.I);
+      have cRhs := g * OptionPricingMSARJ.alpha0 lamV μJ (-Complex.I);
+      qLin + OptionPricingMSARJ.principalSqrtPosRe (qLin ^ 2 - 4 * (g * OptionPricingMSARJ.alpha2 ν) * cRhs) ≠ 0
+@OptionPricingMSARJ.iet_step_preserves_martingale : ∀ {K : ℕ} (c lam : Fin K → ℝ) (vBase lamV ρ ν κ θ : ℂ) {μJ : ℂ},
+  1 + μJ ≠ 0 →
+    ∀ (dt : ℝ),
+      OptionPricingMSARJ.ietStep c lam vBase lamV μJ ρ ν κ θ (-Complex.I) dt (OptionPricingMSARJ.ietZeroState K) =
+        OptionPricingMSARJ.ietZeroState K
+@OptionPricingMSARJ.iet_run_preserves_martingale : ∀ {K : ℕ} (c lam : Fin K → ℝ) (vBase lamV ρ ν κ θ : ℂ) {μJ : ℂ},
+  1 + μJ ≠ 0 →
+    ∀ (dt : ℕ → ℝ) (n : ℕ),
+      OptionPricingMSARJ.ietRun c lam vBase lamV μJ ρ ν κ θ (-Complex.I) dt n = OptionPricingMSARJ.ietZeroState K ∧
+        Complex.exp (OptionPricingMSARJ.ietRun c lam vBase lamV μJ ρ ν κ θ (-Complex.I) dt n).φ = 1
+OptionPricingMSARJ.hestonRiccatiRHS : ℂ → ℂ → ℂ → ℂ → ℂ → ℂ
+OptionPricingMSARJ.batesVPRiccatiRHS : ℂ → ℂ → ℂ → ℂ → ℂ → ℂ → ℂ → ℂ
+OptionPricingMSARJ.heston_riccati_exact_limit : ∀ (vBase μJ ρ ν κ θ u D : ℂ),
+  have c := fun x => 1;
+  have lam := fun x => 0;
+  have ψ := fun x => D;
+  OptionPricingMSARJ.riccatiRHS_rough c lam 0 μJ ρ ν κ u ψ 0 = OptionPricingMSARJ.hestonRiccatiRHS ρ ν κ u D ∧
+    OptionPricingMSARJ.riccatiRHS_phi c vBase 0 μJ ρ ν κ θ u ψ =
+      vBase * OptionPricingMSARJ.hestonRiccatiRHS ρ ν κ u D + κ * θ * D
+OptionPricingMSARJ.heston_riccati_exact_limit_via_rate : ∀ (μJ ρ ν κ u D : ℂ),
+  have c := fun x => 1;
+  have lam := fun x => κ;
+  have ψ := fun x => D;
+  OptionPricingMSARJ.riccatiRHS_rough c lam 0 μJ ρ ν 0 u ψ 0 = OptionPricingMSARJ.hestonRiccatiRHS ρ ν κ u D
+@OptionPricingMSARJ.bsm_riccati_phi_rhs_exact : ∀ {K : ℕ} (c : Fin K → ℂ) (v0 μJ ρ κ θ u : ℂ) (ψ : Fin K → ℂ),
+  κ = 0 ∨ θ = v0 → OptionPricingMSARJ.riccatiRHS_phi c v0 0 μJ ρ 0 κ θ u ψ = -(1 / 2) * v0 * (u ^ 2 + Complex.I * u)
+@OptionPricingMSARJ.bsm_exact_char_exponent : ∀ {K : ℕ} (c : Fin K → ℂ) (v0 μJ ρ κ θ u τ : ℂ) (ψ : Fin K → ℂ),
+  κ = 0 ∨ θ = v0 →
+    HasDerivAt (fun t => -(1 / 2) * v0 * (u ^ 2 + Complex.I * u) * t)
+        (OptionPricingMSARJ.riccatiRHS_phi c v0 0 μJ ρ 0 κ θ u ψ) τ ∧
+      -(1 / 2) * v0 * (u ^ 2 + Complex.I * u) * 0 = 0
+OptionPricingMSARJ.bates_vp_riccati_exact_limit : ∀ (vBase lamV μJ ρ ν κ θ u D : ℂ),
+  have c := fun x => 1;
+  have lam := fun x => 0;
+  have ψ := fun x => D;
+  OptionPricingMSARJ.riccatiRHS_rough c lam lamV μJ ρ ν κ u ψ 0 =
+      OptionPricingMSARJ.batesVPRiccatiRHS lamV μJ ρ ν κ u D ∧
+    OptionPricingMSARJ.riccatiRHS_phi c vBase lamV μJ ρ ν κ θ u ψ =
+      vBase * OptionPricingMSARJ.batesVPRiccatiRHS lamV μJ ρ ν κ u D + κ * θ * D
+OptionPricingMSARJ.ietAmplification : ℝ → ℂ → ℂ
+@OptionPricingMSARJ.iet_pure_decay_in_unit_interval : ∀ {lam dt : ℝ},
+  0 < lam →
+    0 < dt →
+      OptionPricingMSARJ.ietAmplification (lam * dt) 0 = ↑(Real.exp (-(lam * dt))) ∧
+        0 < Real.exp (-(lam * dt)) ∧ Real.exp (-(lam * dt)) < 1
+@OptionPricingMSARJ.iet_unconditional_A_stability : ∀ {z : ℝ},
+  0 < z → ∀ {ζ : ℂ}, ζ.re ≤ 0 → 1 - ζ * ↑(OptionPricingMSARJ.phi2 z) ≠ 0 ∧ ‖OptionPricingMSARJ.ietAmplification z ζ‖ < 1
+@OptionPricingMSARJ.iet_trapezoidal_A_stability : ∀ {ζ : ℂ},
+  ζ.re < 0 → 1 - ζ * ↑(OptionPricingMSARJ.phi2 0) ≠ 0 ∧ ‖OptionPricingMSARJ.ietAmplification 0 ζ‖ < 1
+'OptionPricingMSARJ.kappaDown' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OptionPricingMSARJ.psiJumpDown' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OptionPricingMSARJ.kappaUp' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OptionPricingMSARJ.psiJumpUp' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OptionPricingMSARJ.alpha0' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OptionPricingMSARJ.alpha0DE' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OptionPricingMSARJ.alpha1' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OptionPricingMSARJ.alpha2' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OptionPricingMSARJ.riccatiF' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OptionPricingMSARJ.riccatiFDE' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OptionPricingMSARJ.weightedSum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OptionPricingMSARJ.riccatiRHS_rough' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OptionPricingMSARJ.riccatiRHS_fast' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OptionPricingMSARJ.riccatiRHS_phi' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OptionPricingMSARJ.riccatiRHS_rough_DE' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OptionPricingMSARJ.riccatiRHS_fast_DE' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OptionPricingMSARJ.riccatiRHS_phi_DE' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OptionPricingMSARJ.cirFastD' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OptionPricingMSARJ.cirFastD_zero_tau' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OptionPricingMSARJ.cirFastD_hasDerivAt' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OptionPricingMSARJ.itoDriftResidual' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OptionPricingMSARJ.y_basis_ito_drift_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OptionPricingMSARJ.itoDriftResidualDE' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OptionPricingMSARJ.y_basis_ito_drift_zero_DE' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OptionPricingMSARJ.one_add_ofReal_ne_zero_of_pos' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OptionPricingMSARJ.one_sub_ofReal_ne_zero_of_lt_one' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OptionPricingMSARJ.psiJumpDown_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OptionPricingMSARJ.psiJumpDown_neg_I' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OptionPricingMSARJ.psiJumpUp_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OptionPricingMSARJ.psiJumpUp_neg_I' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OptionPricingMSARJ.alpha0_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OptionPricingMSARJ.alpha0_neg_I' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OptionPricingMSARJ.alpha0DE_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OptionPricingMSARJ.alpha0DE_neg_I' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OptionPricingMSARJ.riccati_martingale_fixed_point' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OptionPricingMSARJ.riccati_martingale_fixed_point_DE' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OptionPricingMSARJ.riccati_normalization_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OptionPricingMSARJ.cirFastD_neg_I' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OptionPricingMSARJ.ietW2' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OptionPricingMSARJ.ietW1' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OptionPricingMSARJ.ietGamma' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OptionPricingMSARJ.ietW2_pos' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OptionPricingMSARJ.ietW1_pos' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OptionPricingMSARJ.ietGamma_pos' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OptionPricingMSARJ.IETState' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OptionPricingMSARJ.ietZeroState' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OptionPricingMSARJ.ietInitState' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OptionPricingMSARJ.ietStep' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OptionPricingMSARJ.ietRun' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OptionPricingMSARJ.ietStep_satisfies_quadratic' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OptionPricingMSARJ.iet_step_martingale_denom_ne_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OptionPricingMSARJ.iet_step_preserves_martingale' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OptionPricingMSARJ.iet_run_preserves_martingale' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OptionPricingMSARJ.hestonRiccatiRHS' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OptionPricingMSARJ.batesVPRiccatiRHS' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OptionPricingMSARJ.heston_riccati_exact_limit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OptionPricingMSARJ.heston_riccati_exact_limit_via_rate' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OptionPricingMSARJ.bsm_riccati_phi_rhs_exact' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OptionPricingMSARJ.bsm_exact_char_exponent' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OptionPricingMSARJ.bates_vp_riccati_exact_limit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OptionPricingMSARJ.ietAmplification' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OptionPricingMSARJ.iet_pure_decay_in_unit_interval' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OptionPricingMSARJ.iet_unconditional_A_stability' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OptionPricingMSARJ.iet_trapezoidal_A_stability' depends on axioms: [propext, Classical.choice, Quot.sound]
+@OptionPricingMSARJ.vegaRoughSum : {K : ℕ} → (Fin K → ℝ) → ℝ
+OptionPricingMSARJ.quadCovFF : ℝ → ℝ → ℝ → ℝ → ℝ → ℝ
+OptionPricingMSARJ.quadCovCF : ℝ → ℝ → ℝ → ℝ → ℝ → ℝ → ℝ → ℝ → ℝ → ℝ → ℝ
+OptionPricingMSARJ.mvDeltaRaw : ℝ → ℝ → ℝ → ℝ → ℝ → ℝ → ℝ → ℝ → ℝ → ℝ → ℝ → ℝ
+@OptionPricingMSARJ.mvDeltaRawY : {K : ℕ} → ℝ → ℝ → ℝ → ℝ → (Fin K → ℝ) → ℝ → ℝ → ℝ → ℝ → ℝ → ℝ → ℝ
+OptionPricingMSARJ.mvDeltaRough : ℝ → ℝ → ℝ → ℝ → ℝ → ℝ → ℝ → ℝ → ℝ
+OptionPricingMSARJ.mvDeltaFast : ℝ → ℝ → ℝ → ℝ → ℝ → ℝ → ℝ → ℝ → ℝ
+OptionPricingMSARJ.varShare : ℝ → ℝ → ℝ
+OptionPricingMSARJ.mvDeltaConstIntensity : ℝ → ℝ → ℝ → ℝ → ℝ → ℝ → ℝ → ℝ → ℝ → ℝ
+@OptionPricingMSARJ.mv_delta_single_scale_vt_independent : ∀ {F V : ℝ},
+  F ≠ 0 →
+    V ≠ 0 →
+      ∀ (CF vegaRough vegaFast ρ ν lamV EjC Ej2 : ℝ),
+        1 + lamV * Ej2 ≠ 0 →
+          OptionPricingMSARJ.mvDeltaRaw F V 0 CF vegaRough vegaFast ρ ν lamV EjC Ej2 =
+            OptionPricingMSARJ.mvDeltaRough F CF vegaRough ρ ν lamV EjC Ej2
+@OptionPricingMSARJ.mv_delta_single_scale_Y_vt_independent : ∀ {K : ℕ} {F V₁ V₂ : ℝ},
+  F ≠ 0 →
+    V₁ ≠ 0 →
+      V₂ ≠ 0 →
+        ∀ (CF : ℝ) (dCY : Fin K → ℝ) (vegaFast ρ ν lamV EjC Ej2 : ℝ),
+          1 + lamV * Ej2 ≠ 0 →
+            OptionPricingMSARJ.mvDeltaRawY F V₁ 0 CF dCY vegaFast ρ ν lamV EjC Ej2 =
+              OptionPricingMSARJ.mvDeltaRawY F V₂ 0 CF dCY vegaFast ρ ν lamV EjC Ej2
+@OptionPricingMSARJ.mv_delta_single_scale_deriv_V_zero : ∀ {F V : ℝ},
+  F ≠ 0 →
+    0 < V →
+      ∀ (CF vegaRough vegaFast ρ ν lamV EjC Ej2 : ℝ),
+        1 + lamV * Ej2 ≠ 0 →
+          HasDerivAt (fun v => OptionPricingMSARJ.mvDeltaRaw F v 0 CF vegaRough vegaFast ρ ν lamV EjC Ej2) 0 V
+@OptionPricingMSARJ.mv_delta_single_scale_residual_form : ∀ {F : ℝ},
+  F ≠ 0 →
+    ∀ (CF vegaRough ρ ν lamV EjC Ej2 : ℝ),
+      1 + lamV * Ej2 ≠ 0 →
+        OptionPricingMSARJ.mvDeltaRough F CF vegaRough ρ ν lamV EjC Ej2 =
+          CF + (ρ * ν / F * vegaRough + lamV / F * (EjC - CF * F * Ej2)) / (1 + lamV * Ej2)
+OptionPricingMSARJ.mv_delta_single_scale_heston_limit : ∀ (F CF vegaRough ρ ν EjC Ej2 : ℝ),
+  OptionPricingMSARJ.mvDeltaRough F CF vegaRough ρ ν 0 EjC Ej2 = CF + ρ * ν / F * vegaRough
+@OptionPricingMSARJ.mv_delta_constant_intensity_deriv_V : ∀ {F V : ℝ},
+  F ≠ 0 →
+    ∀ (CF vegaRough ρ ν lam0 EjC Ej2 : ℝ),
+      V + lam0 * Ej2 ≠ 0 →
+        HasDerivAt (fun v => OptionPricingMSARJ.mvDeltaConstIntensity F v CF vegaRough ρ ν lam0 EjC Ej2)
+          (lam0 * ((CF * F + ρ * ν * vegaRough) * Ej2 - EjC) / (F * (V + lam0 * Ej2) ^ 2)) V
+@OptionPricingMSARJ.varShare_mem_Icc : ∀ {Vrough Vfast : ℝ},
+  0 ≤ Vrough → 0 ≤ Vfast → 0 < Vrough + Vfast → OptionPricingMSARJ.varShare Vrough Vfast ∈ Set.Icc 0 1
+@OptionPricingMSARJ.mv_delta_two_scale_convex_combination : ∀ {F Vrough Vfast : ℝ},
+  F ≠ 0 →
+    Vrough + Vfast ≠ 0 →
+      ∀ (CF vegaRough vegaFast ρ ν lamV EjC Ej2 : ℝ),
+        1 + lamV * Ej2 ≠ 0 →
+          OptionPricingMSARJ.mvDeltaRaw F Vrough Vfast CF vegaRough vegaFast ρ ν lamV EjC Ej2 =
+            OptionPricingMSARJ.varShare Vrough Vfast * OptionPricingMSARJ.mvDeltaRough F CF vegaRough ρ ν lamV EjC Ej2 +
+              (1 - OptionPricingMSARJ.varShare Vrough Vfast) *
+                OptionPricingMSARJ.mvDeltaFast F CF vegaFast ρ ν lamV EjC Ej2
+@OptionPricingMSARJ.mv_delta_two_scale_homogeneous_deg_zero : ∀ {F Vrough Vfast α : ℝ},
+  α ≠ 0 →
+    ∀ (CF vegaRough vegaFast ρ ν lamV EjC Ej2 : ℝ),
+      OptionPricingMSARJ.mvDeltaRaw F (α * Vrough) (α * Vfast) CF vegaRough vegaFast ρ ν lamV EjC Ej2 =
+        OptionPricingMSARJ.mvDeltaRaw F Vrough Vfast CF vegaRough vegaFast ρ ν lamV EjC Ej2
+@OptionPricingMSARJ.mv_delta_two_scale_deriv_scale_zero : ∀ {F Vrough Vfast α : ℝ},
+  0 < α →
+    ∀ (CF vegaRough vegaFast ρ ν lamV EjC Ej2 : ℝ),
+      HasDerivAt
+        (fun a => OptionPricingMSARJ.mvDeltaRaw F (a * Vrough) (a * Vfast) CF vegaRough vegaFast ρ ν lamV EjC Ej2) 0 α
+@OptionPricingMSARJ.mv_delta_two_scale_reduces_to_single_scale : ∀ {F Vrough : ℝ},
+  F ≠ 0 →
+    Vrough ≠ 0 →
+      ∀ (CF vegaRough vegaFast ρ ν lamV EjC Ej2 : ℝ),
+        1 + lamV * Ej2 ≠ 0 →
+          OptionPricingMSARJ.varShare Vrough 0 = 1 ∧
+            OptionPricingMSARJ.mvDeltaRaw F Vrough 0 CF vegaRough vegaFast ρ ν lamV EjC Ej2 =
+              OptionPricingMSARJ.mvDeltaRough F CF vegaRough ρ ν lamV EjC Ej2
+@OptionPricingMSARJ.mv_delta_two_scale_naive_bias : ∀ {F Vrough Vfast : ℝ},
+  F ≠ 0 →
+    Vrough + Vfast ≠ 0 →
+      ∀ (CF vegaRough vegaFast ρ ν lamV EjC Ej2 : ℝ),
+        1 + lamV * Ej2 ≠ 0 →
+          OptionPricingMSARJ.mvDeltaRaw F Vrough Vfast CF vegaRough vegaFast ρ ν lamV EjC Ej2 -
+              OptionPricingMSARJ.mvDeltaRough F CF vegaRough ρ ν lamV EjC Ej2 =
+            (1 - OptionPricingMSARJ.varShare Vrough Vfast) * (ρ * ν / F * (vegaFast - vegaRough) / (1 + lamV * Ej2))
+@OptionPricingMSARJ.mv_delta_two_scale_naive_bias_unit_spot : ∀ {Vrough Vfast : ℝ},
+  Vrough + Vfast ≠ 0 →
+    ∀ (CF vegaRough vegaFast ρ ν lamV EjC Ej2 : ℝ),
+      1 + lamV * Ej2 ≠ 0 →
+        OptionPricingMSARJ.mvDeltaRaw 1 Vrough Vfast CF vegaRough vegaFast ρ ν lamV EjC Ej2 -
+            OptionPricingMSARJ.mvDeltaRough 1 CF vegaRough ρ ν lamV EjC Ej2 =
+          (1 - OptionPricingMSARJ.varShare Vrough Vfast) * (ρ * ν * (vegaFast - vegaRough) / (1 + lamV * Ej2))
+@OptionPricingMSARJ.mv_delta_two_scale_deriv_Vrough : ∀ {F Vrough Vfast : ℝ},
+  F ≠ 0 →
+    Vrough + Vfast ≠ 0 →
+      ∀ (CF vegaRough vegaFast ρ ν lamV EjC Ej2 : ℝ),
+        1 + lamV * Ej2 ≠ 0 →
+          HasDerivAt (fun Vr => OptionPricingMSARJ.mvDeltaRaw F Vr Vfast CF vegaRough vegaFast ρ ν lamV EjC Ej2)
+            (ρ * ν / (F * (1 + lamV * Ej2)) * (Vfast / (Vrough + Vfast) ^ 2) * (vegaRough - vegaFast)) Vrough
+@OptionPricingMSARJ.mv_delta_two_scale_deriv_Vrough_ne_zero : ∀ {F Vrough Vfast ρ ν vegaRough vegaFast lamV Ej2 : ℝ},
+  F ≠ 0 →
+    Vrough + Vfast ≠ 0 →
+      Vfast ≠ 0 →
+        ρ ≠ 0 →
+          ν ≠ 0 →
+            vegaRough ≠ vegaFast →
+              1 + lamV * Ej2 ≠ 0 →
+                ρ * ν / (F * (1 + lamV * Ej2)) * (Vfast / (Vrough + Vfast) ^ 2) * (vegaRough - vegaFast) ≠ 0
+OptionPricingMSARJ.expJumpDensity : ℝ → ℝ → ℝ
+@OptionPricingMSARJ.exp_density_integral_one : ∀ {μ : ℝ},
+  0 < μ → ∫ (x : ℝ) in Set.Ioi 0, OptionPricingMSARJ.expJumpDensity μ x = 1
+@OptionPricingMSARJ.exp_jump_laplace_real : ∀ {μ c : ℝ},
+  0 < μ →
+    0 < 1 + c * μ → ∫ (x : ℝ) in Set.Ioi 0, Real.exp (-c * x) * OptionPricingMSARJ.expJumpDensity μ x = 1 / (1 + c * μ)
+@OptionPricingMSARJ.exp_jump_char_func : ∀ {μ : ℝ},
+  0 < μ →
+    ∀ {u : ℂ},
+      u.im < 1 / μ →
+        ∫ (x : ℝ) in Set.Ioi 0, Complex.exp (-Complex.I * u * ↑x) * ↑(OptionPricingMSARJ.expJumpDensity μ x) =
+          1 / (1 + Complex.I * u * ↑μ)
+@OptionPricingMSARJ.exp_jump_first_moment : ∀ {μ : ℝ},
+  0 < μ → ∫ (x : ℝ) in Set.Ioi 0, (Real.exp (-x) - 1) * OptionPricingMSARJ.expJumpDensity μ x = -μ / (1 + μ)
+@OptionPricingMSARJ.exp_jump_second_moment : ∀ {μ : ℝ},
+  0 < μ →
+    ∫ (x : ℝ) in Set.Ioi 0, (Real.exp (-x) - 1) ^ 2 * OptionPricingMSARJ.expJumpDensity μ x =
+      2 * μ ^ 2 / ((1 + μ) * (1 + 2 * μ))
+@OptionPricingMSARJ.exp_jump_second_moment_pos : ∀ {μ : ℝ}, 0 < μ → 0 < 2 * μ ^ 2 / ((1 + μ) * (1 + 2 * μ))
+@OptionPricingMSARJ.mv_denom_pos_of_exp_jump : ∀ {lamV μ : ℝ},
+  0 ≤ lamV → 0 < μ → 0 < 1 + lamV * (2 * μ ^ 2 / ((1 + μ) * (1 + 2 * μ)))
+@OptionPricingMSARJ.exp_up_jump_first_moment : ∀ {μ : ℝ},
+  0 < μ → μ < 1 → ∫ (x : ℝ) in Set.Ioi 0, (Real.exp x - 1) * OptionPricingMSARJ.expJumpDensity μ x = μ / (1 - μ)
+@OptionPricingMSARJ.exp_up_jump_second_moment : ∀ {μ : ℝ},
+  0 < μ →
+    μ < 1 / 2 →
+      ∫ (x : ℝ) in Set.Ioi 0, (Real.exp x - 1) ^ 2 * OptionPricingMSARJ.expJumpDensity μ x =
+        2 * μ ^ 2 / ((1 - μ) * (1 - 2 * μ))
+@OptionPricingMSARJ.affineCharFunc : {K : ℕ} → ℂ → ℂ → (Fin K → ℂ) → (Fin K → ℂ) → (Fin K → ℂ) → ℂ → ℂ
+@OptionPricingMSARJ.affineCharFunc_hasDerivAt_Y : ∀ {K : ℕ} (φ Dfast : ℂ) (c ψ Y : Fin K → ℂ) (Vfast : ℂ) (k : Fin K),
+  HasDerivAt (fun y => OptionPricingMSARJ.affineCharFunc φ Dfast c ψ (Function.update Y k y) Vfast)
+    (c k * ψ k * OptionPricingMSARJ.affineCharFunc φ Dfast c ψ Y Vfast) (Y k)
+@OptionPricingMSARJ.affineCharFunc_sum_Y_deriv : ∀ {K : ℕ} (φ Dfast : ℂ) (c ψ Y : Fin K → ℂ) (Vfast : ℂ),
+  ∑ k, c k * ψ k * OptionPricingMSARJ.affineCharFunc φ Dfast c ψ Y Vfast =
+    (∑ k, c k * ψ k) * OptionPricingMSARJ.affineCharFunc φ Dfast c ψ Y Vfast
+@OptionPricingMSARJ.affineCharFunc_hasDerivAt_Vfast : ∀ {K : ℕ} (φ Dfast : ℂ) (c ψ Y : Fin K → ℂ) (Vfast : ℂ),
+  HasDerivAt (fun vf => OptionPricingMSARJ.affineCharFunc φ Dfast c ψ Y vf)
+    (Dfast * OptionPricingMSARJ.affineCharFunc φ Dfast c ψ Y Vfast) Vfast
+OptionPricingMSARJ.ntbHalfWidth : ℝ → ℝ → ℝ → ℝ → ℝ
+OptionPricingMSARJ.ntbClamp : ℝ → ℝ → ℝ → ℝ
+@OptionPricingMSARJ.ntbHalfWidth_nonneg : ∀ {cNtb κTc : ℝ},
+  0 ≤ cNtb → 0 ≤ κTc → ∀ (F Γ : ℝ), 0 ≤ OptionPricingMSARJ.ntbHalfWidth cNtb κTc F Γ
+OptionPricingMSARJ.ntbHalfWidth_scale_invariant : ∀ (cNtb κTc F Γ : ℝ) {α : ℝ},
+  α ≠ 0 → OptionPricingMSARJ.ntbHalfWidth cNtb κTc (α * F) (Γ / α) = OptionPricingMSARJ.ntbHalfWidth cNtb κTc F Γ
+OptionPricingMSARJ.ntbClamp_mem_band : ∀ (hPrev Δ : ℝ) {δ : ℝ},
+  0 ≤ δ → Δ - δ ≤ OptionPricingMSARJ.ntbClamp hPrev Δ δ ∧ OptionPricingMSARJ.ntbClamp hPrev Δ δ ≤ Δ + δ
+OptionPricingMSARJ.ntbClamp_eq_self_iff : ∀ (hPrev Δ : ℝ) {δ : ℝ},
+  0 ≤ δ → (OptionPricingMSARJ.ntbClamp hPrev Δ δ = hPrev ↔ |hPrev - Δ| ≤ δ)
+@OptionPricingMSARJ.cosSumPrice : {N K : ℕ} →
+  (Fin N → ℝ) → (Fin N → ℂ) → (Fin N → ℂ) → (Fin N → ℂ) → (Fin K → ℂ) → (Fin N → Fin K → ℂ) → (Fin K → ℝ) → ℝ → ℝ
+@OptionPricingMSARJ.cosSumPrice_single_solve_accumulators : ∀ {N K : ℕ} (v : Fin N → ℝ) (phase φ Dfast : Fin N → ℂ)
+  (c : Fin K → ℂ) (ψ : Fin N → Fin K → ℂ) (Y : Fin K → ℝ) (Vfast : ℝ),
+  (∀ (k : Fin K),
+      HasDerivAt (fun y => OptionPricingMSARJ.cosSumPrice v phase φ Dfast c ψ (Function.update Y k y) Vfast)
+        (∑ m,
+          v m *
+            (phase m *
+                (c k * ψ m k * OptionPricingMSARJ.affineCharFunc (φ m) (Dfast m) c (ψ m) (fun j => ↑(Y j)) ↑Vfast)).re)
+        (Y k)) ∧
+    ∑ k,
+          ∑ m,
+            v m *
+              (phase m *
+                  (c k * ψ m k *
+                    OptionPricingMSARJ.affineCharFunc (φ m) (Dfast m) c (ψ m) (fun j => ↑(Y j)) ↑Vfast)).re =
+        ∑ m,
+          v m *
+            (phase m *
+                (OptionPricingMSARJ.weightedSum c (ψ m) *
+                  OptionPricingMSARJ.affineCharFunc (φ m) (Dfast m) c (ψ m) (fun j => ↑(Y j)) ↑Vfast)).re ∧
+      HasDerivAt (fun vf => OptionPricingMSARJ.cosSumPrice v phase φ Dfast c ψ Y vf)
+        (∑ m,
+          v m *
+            (phase m *
+                (Dfast m * OptionPricingMSARJ.affineCharFunc (φ m) (Dfast m) c (ψ m) (fun j => ↑(Y j)) ↑Vfast)).re)
+        Vfast
+'OptionPricingMSARJ.vegaRoughSum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OptionPricingMSARJ.quadCovFF' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OptionPricingMSARJ.quadCovCF' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OptionPricingMSARJ.mvDeltaRaw' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OptionPricingMSARJ.mvDeltaRawY' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OptionPricingMSARJ.mvDeltaRough' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OptionPricingMSARJ.mvDeltaFast' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OptionPricingMSARJ.varShare' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OptionPricingMSARJ.mvDeltaConstIntensity' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OptionPricingMSARJ.mv_delta_single_scale_vt_independent' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OptionPricingMSARJ.mv_delta_single_scale_Y_vt_independent' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OptionPricingMSARJ.mv_delta_single_scale_deriv_V_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OptionPricingMSARJ.mv_delta_single_scale_residual_form' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OptionPricingMSARJ.mv_delta_single_scale_heston_limit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OptionPricingMSARJ.mv_delta_constant_intensity_deriv_V' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OptionPricingMSARJ.varShare_mem_Icc' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OptionPricingMSARJ.mv_delta_two_scale_convex_combination' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OptionPricingMSARJ.mv_delta_two_scale_homogeneous_deg_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OptionPricingMSARJ.mv_delta_two_scale_deriv_scale_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OptionPricingMSARJ.mv_delta_two_scale_reduces_to_single_scale' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'OptionPricingMSARJ.mv_delta_two_scale_naive_bias' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OptionPricingMSARJ.mv_delta_two_scale_naive_bias_unit_spot' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OptionPricingMSARJ.mv_delta_two_scale_deriv_Vrough' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OptionPricingMSARJ.mv_delta_two_scale_deriv_Vrough_ne_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OptionPricingMSARJ.expJumpDensity' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OptionPricingMSARJ.exp_density_integral_one' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OptionPricingMSARJ.exp_jump_laplace_real' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OptionPricingMSARJ.exp_jump_char_func' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OptionPricingMSARJ.exp_jump_first_moment' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OptionPricingMSARJ.exp_jump_second_moment' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OptionPricingMSARJ.exp_jump_second_moment_pos' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OptionPricingMSARJ.mv_denom_pos_of_exp_jump' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OptionPricingMSARJ.exp_up_jump_first_moment' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OptionPricingMSARJ.exp_up_jump_second_moment' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OptionPricingMSARJ.affineCharFunc' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OptionPricingMSARJ.affineCharFunc_hasDerivAt_Y' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OptionPricingMSARJ.affineCharFunc_sum_Y_deriv' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OptionPricingMSARJ.affineCharFunc_hasDerivAt_Vfast' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OptionPricingMSARJ.ntbHalfWidth' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OptionPricingMSARJ.ntbClamp' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OptionPricingMSARJ.ntbHalfWidth_nonneg' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OptionPricingMSARJ.ntbHalfWidth_scale_invariant' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OptionPricingMSARJ.ntbClamp_mem_band' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OptionPricingMSARJ.ntbClamp_eq_self_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OptionPricingMSARJ.cosSumPrice' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OptionPricingMSARJ.cosSumPrice_single_solve_accumulators' depends on axioms: [propext, Classical.choice, Quot.sound]
+OptionPricingMSARJ.callPayoff : ℝ → ℝ → ℝ
+OptionPricingMSARJ.putPayoff : ℝ → ℝ → ℝ
+OptionPricingMSARJ.payoff_put_call_parity : ∀ (K x : ℝ),
+  OptionPricingMSARJ.callPayoff K x - OptionPricingMSARJ.putPayoff K x = x - K
+OptionPricingMSARJ.callPayoff_nonneg : ∀ (K x : ℝ), 0 ≤ OptionPricingMSARJ.callPayoff K x
+OptionPricingMSARJ.sub_le_callPayoff : ∀ (K x : ℝ), x - K ≤ OptionPricingMSARJ.callPayoff K x
+@OptionPricingMSARJ.callPayoff_le_self : ∀ {K x : ℝ}, 0 ≤ K → 0 ≤ x → OptionPricingMSARJ.callPayoff K x ≤ x
+@OptionPricingMSARJ.callPayoff_antitone : ∀ {K₁ K₂ : ℝ},
+  K₁ ≤ K₂ → ∀ (x : ℝ), OptionPricingMSARJ.callPayoff K₂ x ≤ OptionPricingMSARJ.callPayoff K₁ x
+@OptionPricingMSARJ.callPayoff_spread_bounds : ∀ {K₁ K₂ : ℝ},
+  K₁ ≤ K₂ →
+    ∀ (x : ℝ),
+      -(K₂ - K₁) ≤ OptionPricingMSARJ.callPayoff K₂ x - OptionPricingMSARJ.callPayoff K₁ x ∧
+        OptionPricingMSARJ.callPayoff K₂ x - OptionPricingMSARJ.callPayoff K₁ x ≤ 0
+@OptionPricingMSARJ.callPayoff_butterfly_convex : ∀ {K₁ K₂ K₃ : ℝ},
+  K₁ ≤ K₂ →
+    K₂ ≤ K₃ →
+      ∀ (x : ℝ),
+        (K₃ - K₁) * OptionPricingMSARJ.callPayoff K₂ x ≤
+          (K₃ - K₂) * OptionPricingMSARJ.callPayoff K₁ x + (K₂ - K₁) * OptionPricingMSARJ.callPayoff K₃ x
+@OptionPricingMSARJ.callPrice : {Ω : Type u_1} → [inst : MeasurableSpace Ω] → MeasureTheory.Measure Ω → (Ω → ℝ) → ℝ → ℝ
+@OptionPricingMSARJ.putPrice : {Ω : Type u_1} → [inst : MeasurableSpace Ω] → MeasureTheory.Measure Ω → (Ω → ℝ) → ℝ → ℝ
+@OptionPricingMSARJ.discCallPrice : {Ω : Type u_1} →
+  [inst : MeasurableSpace Ω] → ℝ → MeasureTheory.Measure Ω → (Ω → ℝ) → ℝ → ℝ
+@OptionPricingMSARJ.discPutPrice : {Ω : Type u_1} →
+  [inst : MeasurableSpace Ω] → ℝ → MeasureTheory.Measure Ω → (Ω → ℝ) → ℝ → ℝ
+@OptionPricingMSARJ.integrable_callPayoff : ∀ {Ω : Type u_1} [inst : MeasurableSpace Ω] {μ : MeasureTheory.Measure Ω}
+  [MeasureTheory.IsFiniteMeasure μ] {F : Ω → ℝ},
+  MeasureTheory.Integrable F μ → ∀ (K : ℝ), MeasureTheory.Integrable (fun ω => OptionPricingMSARJ.callPayoff K (F ω)) μ
+@OptionPricingMSARJ.integrable_putPayoff : ∀ {Ω : Type u_1} [inst : MeasurableSpace Ω] {μ : MeasureTheory.Measure Ω}
+  [MeasureTheory.IsFiniteMeasure μ] {F : Ω → ℝ},
+  MeasureTheory.Integrable F μ → ∀ (K : ℝ), MeasureTheory.Integrable (fun ω => OptionPricingMSARJ.putPayoff K (F ω)) μ
+@OptionPricingMSARJ.martingale_put_call_parity : ∀ {Ω : Type u_1} [inst : MeasurableSpace Ω]
+  {μ : MeasureTheory.Measure Ω} [MeasureTheory.IsProbabilityMeasure μ] {F : Ω → ℝ} {F₀ : ℝ},
+  MeasureTheory.Integrable F μ →
+    ∫ (ω : Ω), F ω ∂μ = F₀ → ∀ (K : ℝ), OptionPricingMSARJ.callPrice μ F K - OptionPricingMSARJ.putPrice μ F K = F₀ - K
+@OptionPricingMSARJ.martingale_disc_put_call_parity : ∀ {Ω : Type u_1} [inst : MeasurableSpace Ω]
+  {μ : MeasureTheory.Measure Ω} [MeasureTheory.IsProbabilityMeasure μ] {F : Ω → ℝ} {F₀ : ℝ},
+  MeasureTheory.Integrable F μ →
+    ∫ (ω : Ω), F ω ∂μ = F₀ →
+      ∀ (disc K : ℝ),
+        OptionPricingMSARJ.discCallPrice disc μ F K - OptionPricingMSARJ.discPutPrice disc μ F K = disc * (F₀ - K)
+@OptionPricingMSARJ.martingale_call_bounds : ∀ {Ω : Type u_1} [inst : MeasurableSpace Ω] {μ : MeasureTheory.Measure Ω}
+  [MeasureTheory.IsProbabilityMeasure μ] {F : Ω → ℝ} {F₀ K : ℝ},
+  MeasureTheory.Integrable F μ →
+    0 ≤ᵐ[μ] F →
+      ∫ (ω : Ω), F ω ∂μ = F₀ →
+        0 ≤ K → max (F₀ - K) 0 ≤ OptionPricingMSARJ.callPrice μ F K ∧ OptionPricingMSARJ.callPrice μ F K ≤ F₀
+@OptionPricingMSARJ.martingale_strike_monotonicity : ∀ {Ω : Type u_1} [inst : MeasurableSpace Ω]
+  {μ : MeasureTheory.Measure Ω} [MeasureTheory.IsFiniteMeasure μ] {F : Ω → ℝ},
+  MeasureTheory.Integrable F μ →
+    ∀ {K₁ K₂ : ℝ}, K₁ ≤ K₂ → OptionPricingMSARJ.callPrice μ F K₂ ≤ OptionPricingMSARJ.callPrice μ F K₁
+@OptionPricingMSARJ.martingale_call_spread_slope : ∀ {Ω : Type u_1} [inst : MeasurableSpace Ω]
+  {μ : MeasureTheory.Measure Ω} [MeasureTheory.IsProbabilityMeasure μ] {F : Ω → ℝ},
+  MeasureTheory.Integrable F μ →
+    ∀ {K₁ K₂ : ℝ},
+      K₁ < K₂ →
+        -1 ≤ (OptionPricingMSARJ.callPrice μ F K₂ - OptionPricingMSARJ.callPrice μ F K₁) / (K₂ - K₁) ∧
+          (OptionPricingMSARJ.callPrice μ F K₂ - OptionPricingMSARJ.callPrice μ F K₁) / (K₂ - K₁) ≤ 0
+@OptionPricingMSARJ.martingale_butterfly_convexity : ∀ {Ω : Type u_1} [inst : MeasurableSpace Ω]
+  {μ : MeasureTheory.Measure Ω} [MeasureTheory.IsFiniteMeasure μ] {F : Ω → ℝ},
+  MeasureTheory.Integrable F μ →
+    ∀ {K₁ K₂ K₃ : ℝ},
+      K₁ < K₂ →
+        K₂ < K₃ →
+          (K₃ - K₁) * OptionPricingMSARJ.callPrice μ F K₂ ≤
+            (K₃ - K₂) * OptionPricingMSARJ.callPrice μ F K₁ + (K₂ - K₁) * OptionPricingMSARJ.callPrice μ F K₃
+@OptionPricingMSARJ.martingale_butterfly_slope_mono : ∀ {Ω : Type u_1} [inst : MeasurableSpace Ω]
+  {μ : MeasureTheory.Measure Ω} [MeasureTheory.IsFiniteMeasure μ] {F : Ω → ℝ},
+  MeasureTheory.Integrable F μ →
+    ∀ {K₁ K₂ K₃ : ℝ},
+      K₁ < K₂ →
+        K₂ < K₃ →
+          (OptionPricingMSARJ.callPrice μ F K₂ - OptionPricingMSARJ.callPrice μ F K₁) / (K₂ - K₁) ≤
+            (OptionPricingMSARJ.callPrice μ F K₃ - OptionPricingMSARJ.callPrice μ F K₂) / (K₃ - K₂)
+@OptionPricingMSARJ.martingale_calendar_monotonicity : ∀ {Ω : Type u_1} {m₁ m₀ : MeasurableSpace Ω} (hm : m₁ ≤ m₀)
+  (μ : MeasureTheory.Measure Ω) [MeasureTheory.IsProbabilityMeasure μ] [MeasureTheory.SigmaFinite (μ.trim hm)]
+  {F₁ F₂ : Ω → ℝ},
+  MeasureTheory.Integrable F₂ μ →
+    F₁ =ᵐ[μ] μ[F₂ | m₁] → ∀ (K : ℝ), OptionPricingMSARJ.callPrice μ F₁ K ≤ OptionPricingMSARJ.callPrice μ F₂ K
+@OptionPricingMSARJ.martingale_normalized_calendar_monotonicity : ∀ {Ω : Type u_1} {m₁ m₀ : MeasurableSpace Ω}
+  (hm : m₁ ≤ m₀) (μ : MeasureTheory.Measure Ω) [MeasureTheory.IsProbabilityMeasure μ]
+  [MeasureTheory.SigmaFinite (μ.trim hm)] {M₁ M₂ : Ω → ℝ},
+  MeasureTheory.Integrable M₂ μ →
+    M₁ =ᵐ[μ] μ[M₂ | m₁] →
+      ∀ {F₁ F₂ : ℝ},
+        0 < F₁ →
+          0 < F₂ →
+            ∀ (m : ℝ),
+              OptionPricingMSARJ.callPrice μ (fun ω => F₁ * M₁ ω) (m * F₁) / F₁ ≤
+                OptionPricingMSARJ.callPrice μ (fun ω => F₂ * M₂ ω) (m * F₂) / F₂
+@OptionPricingMSARJ.finite_martingale_calendar_monotonicity : ∀ {ι : Type u_1} {κ : Type u_2} (s : Finset ι)
+  (t : Finset κ) (p : ι → ℝ) (q : ι → κ → ℝ) (x₁ : ι → ℝ) (x₂ : κ → ℝ) (K : ℝ),
+  (∀ i ∈ s, 0 ≤ p i) →
+    (∀ i ∈ s, ∀ j ∈ t, 0 ≤ q i j) →
+      (∀ i ∈ s, ∑ j ∈ t, q i j = 1) →
+        (∀ i ∈ s, ∑ j ∈ t, q i j * x₂ j = x₁ i) →
+          ∑ i ∈ s, p i * OptionPricingMSARJ.callPayoff K (x₁ i) ≤
+            ∑ i ∈ s, p i * ∑ j ∈ t, q i j * OptionPricingMSARJ.callPayoff K (x₂ j)
+@OptionPricingMSARJ.martingale_all_six_static_no_arbitrage_laws : ∀ {Ω : Type u_1} {m₁ m₀ : MeasurableSpace Ω}
+  (hm : m₁ ≤ m₀) (μ : MeasureTheory.Measure Ω) [MeasureTheory.IsProbabilityMeasure μ]
+  [MeasureTheory.SigmaFinite (μ.trim hm)] {F₁ F₂ : Ω → ℝ} {F₀ : ℝ},
+  MeasureTheory.Integrable F₂ μ →
+    0 ≤ᵐ[μ] F₂ →
+      ∫ (ω : Ω), F₂ ω ∂μ = F₀ →
+        F₁ =ᵐ[μ] μ[F₂ | m₁] →
+          (∀ (K : ℝ), OptionPricingMSARJ.callPrice μ F₂ K - OptionPricingMSARJ.putPrice μ F₂ K = F₀ - K) ∧
+            (∀ (K : ℝ),
+                0 ≤ K →
+                  max (F₀ - K) 0 ≤ OptionPricingMSARJ.callPrice μ F₂ K ∧ OptionPricingMSARJ.callPrice μ F₂ K ≤ F₀) ∧
+              (∀ (K₁ K₂ : ℝ), K₁ ≤ K₂ → OptionPricingMSARJ.callPrice μ F₂ K₂ ≤ OptionPricingMSARJ.callPrice μ F₂ K₁) ∧
+                (∀ (K₁ K₂ : ℝ),
+                    K₁ < K₂ →
+                      -1 ≤ (OptionPricingMSARJ.callPrice μ F₂ K₂ - OptionPricingMSARJ.callPrice μ F₂ K₁) / (K₂ - K₁) ∧
+                        (OptionPricingMSARJ.callPrice μ F₂ K₂ - OptionPricingMSARJ.callPrice μ F₂ K₁) / (K₂ - K₁) ≤ 0) ∧
+                  (∀ (K₁ K₂ K₃ : ℝ),
+                      K₁ < K₂ →
+                        K₂ < K₃ →
+                          (K₃ - K₁) * OptionPricingMSARJ.callPrice μ F₂ K₂ ≤
+                            (K₃ - K₂) * OptionPricingMSARJ.callPrice μ F₂ K₁ +
+                              (K₂ - K₁) * OptionPricingMSARJ.callPrice μ F₂ K₃) ∧
+                    ∀ (K : ℝ), OptionPricingMSARJ.callPrice μ F₁ K ≤ OptionPricingMSARJ.callPrice μ F₂ K
+OptionPricingMSARJ.ssviRad : ℝ → ℝ → ℝ → ℝ
+OptionPricingMSARJ.ssviTotalVar : ℝ → ℝ → ℝ → ℝ → ℝ
+OptionPricingMSARJ.ssviTotalVarDeriv : ℝ → ℝ → ℝ → ℝ → ℝ
+OptionPricingMSARJ.ssviTotalVarSecondDeriv : ℝ → ℝ → ℝ → ℝ → ℝ
+OptionPricingMSARJ.ssviTotalVarThetaDeriv : ℝ → ℝ → ℝ → ℝ → ℝ → ℝ
+OptionPricingMSARJ.ssviDurrlemanG : ℝ → ℝ → ℝ → ℝ → ℝ
+OptionPricingMSARJ.ssviRad_sq : ∀ (k φ ρ : ℝ) {hρ : |ρ| < 1},
+  OptionPricingMSARJ.ssviRad k φ ρ ^ 2 = (φ * k + ρ) ^ 2 + (1 - ρ ^ 2)
+OptionPricingMSARJ.ssviRad_pos : ∀ (k φ ρ : ℝ), |ρ| < 1 → 0 < OptionPricingMSARJ.ssviRad k φ ρ
+OptionPricingMSARJ.ssviTotalVar_at_zero : ∀ (θ φ ρ : ℝ), OptionPricingMSARJ.ssviTotalVar 0 θ φ ρ = θ
+OptionPricingMSARJ.ssviTotalVar_pos : ∀ (k : ℝ) {θ φ ρ : ℝ},
+  0 < θ → |ρ| < 1 → 0 < OptionPricingMSARJ.ssviTotalVar k θ φ ρ
+OptionPricingMSARJ.ssviTotalVar_hasDerivAt : ∀ (k θ φ ρ : ℝ),
+  |ρ| < 1 →
+    HasDerivAt (fun x => OptionPricingMSARJ.ssviTotalVar x θ φ ρ) (OptionPricingMSARJ.ssviTotalVarDeriv k θ φ ρ) k
+OptionPricingMSARJ.ssviTotalVarDeriv_hasDerivAt : ∀ (k θ φ ρ : ℝ),
+  |ρ| < 1 →
+    HasDerivAt (fun x => OptionPricingMSARJ.ssviTotalVarDeriv x θ φ ρ)
+      (OptionPricingMSARJ.ssviTotalVarSecondDeriv k θ φ ρ) k
+OptionPricingMSARJ.ssviTotalVarSecondDeriv_pos : ∀ (k : ℝ) {θ φ ρ : ℝ},
+  0 < θ → 0 < φ → |ρ| < 1 → 0 < OptionPricingMSARJ.ssviTotalVarSecondDeriv k θ φ ρ
+@OptionPricingMSARJ.ssvi_thm41_calendar_deriv_nonneg : ∀ {ρ r x : ℝ},
+  |ρ| < 1 →
+    0 ≤ r →
+      ρ ^ 2 * r ≤ 1 + √(1 - ρ ^ 2) →
+        0 ≤ r * x ^ 2 + ρ * (1 + r) * x + 1 + (1 + ρ * r * x) * √((x + ρ) ^ 2 + (1 - ρ ^ 2))
+OptionPricingMSARJ.ssvi_thm41_calendar_hasDerivAt_nonneg : ∀ (k θ : ℝ) {φ : ℝ → ℝ} {φ' ρ : ℝ},
+  HasDerivAt φ φ' θ →
+    0 < φ θ →
+      |ρ| < 1 →
+        0 ≤ (φ θ + θ * φ') / φ θ →
+          ρ ^ 2 * ((φ θ + θ * φ') / φ θ) ≤ 1 + √(1 - ρ ^ 2) →
+            HasDerivAt (fun t => OptionPricingMSARJ.ssviTotalVar k t (φ t) ρ)
+                (OptionPricingMSARJ.ssviTotalVarThetaDeriv k θ (φ θ) φ' ρ) θ ∧
+              0 ≤ OptionPricingMSARJ.ssviTotalVarThetaDeriv k θ (φ θ) φ' ρ
+OptionPricingMSARJ.ssvi_wing_slope_bound : ∀ (k : ℝ) {θ φ ρ : ℝ},
+  0 < θ → 0 < φ → |ρ| < 1 → θ * φ * (1 + |ρ|) < 4 → |OptionPricingMSARJ.ssviTotalVarDeriv k θ φ ρ| < 2
+OptionPricingMSARJ.ssvi_thm42_durrleman_pos : ∀ (k : ℝ) {θ φ ρ : ℝ},
+  0 < θ →
+    0 < φ → |ρ| < 1 → θ * φ * (1 + |ρ|) ≤ 4 → θ * φ ^ 2 * (1 + |ρ|) ≤ 4 → 0 < OptionPricingMSARJ.ssviDurrlemanG k θ φ ρ
+'OptionPricingMSARJ.callPayoff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OptionPricingMSARJ.putPayoff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OptionPricingMSARJ.payoff_put_call_parity' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OptionPricingMSARJ.callPayoff_nonneg' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OptionPricingMSARJ.sub_le_callPayoff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OptionPricingMSARJ.callPayoff_le_self' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OptionPricingMSARJ.callPayoff_antitone' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OptionPricingMSARJ.callPayoff_spread_bounds' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OptionPricingMSARJ.callPayoff_butterfly_convex' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OptionPricingMSARJ.callPrice' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OptionPricingMSARJ.putPrice' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OptionPricingMSARJ.discCallPrice' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OptionPricingMSARJ.discPutPrice' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OptionPricingMSARJ.integrable_callPayoff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OptionPricingMSARJ.integrable_putPayoff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OptionPricingMSARJ.martingale_put_call_parity' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OptionPricingMSARJ.martingale_disc_put_call_parity' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OptionPricingMSARJ.martingale_call_bounds' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OptionPricingMSARJ.martingale_strike_monotonicity' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OptionPricingMSARJ.martingale_call_spread_slope' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OptionPricingMSARJ.martingale_butterfly_convexity' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OptionPricingMSARJ.martingale_butterfly_slope_mono' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OptionPricingMSARJ.martingale_calendar_monotonicity' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OptionPricingMSARJ.martingale_normalized_calendar_monotonicity' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'OptionPricingMSARJ.finite_martingale_calendar_monotonicity' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OptionPricingMSARJ.martingale_all_six_static_no_arbitrage_laws' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'OptionPricingMSARJ.ssviRad' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OptionPricingMSARJ.ssviTotalVar' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OptionPricingMSARJ.ssviTotalVarDeriv' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OptionPricingMSARJ.ssviTotalVarSecondDeriv' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OptionPricingMSARJ.ssviTotalVarThetaDeriv' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OptionPricingMSARJ.ssviDurrlemanG' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OptionPricingMSARJ.ssviRad_sq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OptionPricingMSARJ.ssviRad_pos' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OptionPricingMSARJ.ssviTotalVar_at_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OptionPricingMSARJ.ssviTotalVar_pos' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OptionPricingMSARJ.ssviTotalVar_hasDerivAt' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OptionPricingMSARJ.ssviTotalVarDeriv_hasDerivAt' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OptionPricingMSARJ.ssviTotalVarSecondDeriv_pos' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OptionPricingMSARJ.ssvi_thm41_calendar_deriv_nonneg' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OptionPricingMSARJ.ssvi_thm41_calendar_hasDerivAt_nonneg' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OptionPricingMSARJ.ssvi_wing_slope_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OptionPricingMSARJ.ssvi_thm42_durrleman_pos' depends on axioms: [propext, Classical.choice, Quot.sound]

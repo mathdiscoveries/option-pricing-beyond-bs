@@ -1,0 +1,307 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/main/schema/formalization.schema.json
+version: "v0.4"
+
+project:
+  name: "Multi-Scale Affine Rough-Jump Option Pricing and Minimum-Variance Hedging"
+  description: "This Lean 4 + Mathlib package formalizes 65 structural theorems of the Multi-Scale Affine Rough-Jump (MS-ARJ) option-pricing and minimum-variance hedging framework. Across four pillars, it proves: (1) positivity, rate monotonicity, geometric left-tail Laplace moments, complete monotonicity, uniform convergence to 1 on [0, T] as H -> (1/2)^-, Euler reflection cancellation, and a closed-head three-way L^1([0, 1]) split for a log-trapezoid rough kernel lift; (2) standardized Y-basis Ito drift cancellation, CIR fast-shock Riccati solutions, martingale fixed points, implicit exponential-trapezoidal (IET) zero-state conservation, split scalar-linear complex A-stability, and Heston, BSM, and Bates-SVJ-VP limits; (3) Q-GKW minimum-variance single-scale variance cancellation, two-scale variance-share combination and bias laws, Lebesgue exponential jump moments, single-solve affine factor derivatives, finite COS-sum differentiated accumulators, and scale-invariant cube-root no-trade-band algebra; and (4) six measure-theoretic martingale static no-arbitrage laws plus Gatheral-Jacquier SSVI Theorem 4.1 (sufficiency) and Theorem 4.2 (Durrleman positivity). Pathwise SDE existence, singular-control asymptotics, interval bounds, and empirical benchmarks stay outside Lean. Companion page: https://mathdiscoveries.org/results/option-pricing-beyond-bs"
+  authors:
+    - "Tyler B. Hughes"
+  license: "Apache-2.0"
+  responsible_maintainers:
+    - "Tyler B. Hughes"
+
+classification:
+  arxiv: ["q-fin.PR", "q-fin.MF"]
+  msc2020: ["91G20", "91G60", "60G22", "65T40"]
+
+sources:
+  - title: "MS-ARJ Rough-Volatility Option Pricing and Minimum-Variance No-Trade-Band Hedging: Certified Complete-Monotone Lift, A-Stable Riccati-COS Integrator, and Empirical Surface Benchmark"
+    authors:
+      - "Tyler B. Hughes"
+    id: "https://mathdiscoveries.org/results/option-pricing-beyond-bs"
+    type: paper
+    location: "https://mathdiscoveries.org/results/option-pricing-beyond-bs"
+    relationship: formalizes
+    author_endorsement: participated
+    note: "The companion preprint states and proves the structural theorems formalized here (65 of 72 tracked atomic statements in Table 8 in pure-kernel Lean 4, including Section 3.3 finite COS-sum accumulator differentiation Lemma 3.37; 7 outside-Lean barriers E1-E7 covering pathwise Volterra/CIR SDE existence, singular-control asymptotics, outward-rounded 2D mpmath.iv interval bounds, and numerical/empirical benchmarks remain outside Lean). Generated and checked by AI systems. No human mathematician has yet refereed the proof."
+  - title: "Exponential Sum Approximations for t^(-beta)"
+    authors:
+      - "William McLean"
+    id: "https://arxiv.org/abs/1606.00123"
+    type: paper
+    location: "arXiv:1606.00123 (2016); Contemporary Computational Mathematics (Springer, 2018), 911-930"
+    relationship: background
+    author_endorsement: not-contacted
+    note: "Inherited method antecedent: bilateral-Laplace trapezoidal exponential-sum quadrature and one-node moment compression for power-law kernels t^(-beta). This formalization specializes McLean's one-node compression to the infinite geometric left tail (c_0, lambda_0), proves its structural properties (positivity, complete monotonicity, uniform Heston limit, Euler reflection cancellation, and closed-head three-way L^1 split) in Lean 4, and certifies explicit finite-grid bounds separately in Python."
+  - title: "Approximation by Exponential Sums Revisited"
+    authors:
+      - "Gregory Beylkin"
+      - "Lucas Monzón"
+    id: "https://doi.org/10.1016/j.acha.2009.08.011"
+    type: paper
+    location: "Applied and Computational Harmonic Analysis 28(2) (2010), 131-149"
+    relationship: background
+    author_endorsement: not-contacted
+    note: "Inherited method antecedent: exponential-sum quadrature framework for power-law kernels underlying the Markovian kernel lift. This formalization proves the structural properties of the geometric-tail specialization in Lean 4 and certifies explicit finite-grid K = 3, 4, 5 bounds separately in Python."
+  - title: "Arbitrage-Free SVI Volatility Surfaces"
+    authors:
+      - "Jim Gatheral"
+      - "Antoine Jacquier"
+    id: "https://doi.org/10.1080/14697688.2013.819986"
+    type: paper
+    location: "Quantitative Finance 14(1) (2014), 59-71 (Theorem 4.1, Theorem 4.2)"
+    relationship: independently-proves
+    author_endorsement: not-contacted
+    note: "Independently proves SSVI calendar-spread monotonicity sufficiency (Theorem 4.1) and butterfly-arbitrage Durrleman density positivity (Theorem 4.2) in Lean 4."
+  - title: "A Closed-Form Solution for Options with Stochastic Volatility with Applications to Bond and Currency Options"
+    authors:
+      - "Steven L. Heston"
+    id: "https://doi.org/10.1093/rfs/6.2.327"
+    type: paper
+    location: "Review of Financial Studies 6(2) (1993), 327-343"
+    relationship: background
+    author_endorsement: not-contacted
+    note: "Classical single-factor stochastic-volatility Riccati ODE recovered as an exact nested limit."
+  - title: "The Pricing of Options and Corporate Liabilities"
+    authors:
+      - "Fischer Black"
+      - "Myron Scholes"
+    id: "https://doi.org/10.1086/260062"
+    type: paper
+    location: "Journal of Political Economy 81(3) (1973), 637-654"
+    relationship: background
+    author_endorsement: not-contacted
+    note: "Constant-volatility benchmark recovered as an exact characteristic-exponent limit."
+  - title: "Theory of Rational Option Pricing"
+    authors:
+      - "Robert C. Merton"
+    id: "https://doi.org/10.2307/3003143"
+    type: paper
+    location: "Bell Journal of Economics and Management Science 4(1) (1973), 141-183"
+    relationship: background
+    author_endorsement: not-contacted
+    note: "Rational option pricing foundations for the Black-Scholes-Merton limit."
+  - title: "Jumps and Stochastic Volatility: Exchange Rate Processes Implicit in Deutsche Mark Options"
+    authors:
+      - "David S. Bates"
+    id: "https://doi.org/10.1093/rfs/9.1.69"
+    type: paper
+    location: "Review of Financial Studies 9(1) (1996), 69-107"
+    relationship: background
+    author_endorsement: not-contacted
+    note: "Classical constant-intensity Gaussian-jump stochastic-volatility benchmark cited as background (priced separately in Table 4); Lemma 2.18 (bates_vp_riccati_exact_limit) instead recovers the variance-proportional exponential-mark (Bates-SVJ-VP) Riccati ODEs as an exact nested limit, which differs from Bates (1996) in both state-dependent intensity and jump-mark law."
+  - title: "Multifactor Approximation of Rough Volatility Models"
+    authors:
+      - "Eduardo Abi Jaber"
+      - "Omar El Euch"
+    id: "https://doi.org/10.1137/18M1170236"
+    type: paper
+    location: "SIAM Journal on Financial Mathematics 10(2) (2019), 309-349"
+    relationship: background
+    author_endorsement: not-contacted
+    note: "Markovian multifactor approximation and lifted Volterra SDE existence cited for outside-Lean Proposition 2.6."
+  - title: "An Asymptotic Analysis of an Optimal Hedging Model for Option Pricing with Transaction Costs"
+    authors:
+      - "A. E. Whalley"
+      - "P. Wilmott"
+    id: "https://doi.org/10.1111/1467-9965.00034"
+    type: paper
+    location: "Mathematical Finance 7(3) (1997), 307-324"
+    relationship: background
+    author_endorsement: not-contacted
+    note: "Asymptotic kappa_tc^(1/3) no-trade-band width motivation cited for outside-Lean Proposition 3.42."
+  - title: "Option Pricing and Hedging with Small Transaction Costs"
+    authors:
+      - "Jan Kallsen"
+      - "Johannes Muhle-Karbe"
+    id: "https://doi.org/10.1111/mafi.12035"
+    type: paper
+    location: "Mathematical Finance 25(4) (2015), 702-723"
+    relationship: background
+    author_endorsement: not-contacted
+    note: "Small-transaction-cost singular-control asymptotics cited for outside-Lean Proposition 3.42."
+  - title: "Variance-Optimal Hedging in General Affine Stochastic Volatility Models"
+    authors:
+      - "Jan Kallsen"
+      - "Arnd Pauwels"
+    id: "https://doi.org/10.1017/S000186780000392X"
+    type: paper
+    location: "Advances in Applied Probability 42(1) (2010), 83-105"
+    relationship: background
+    author_endorsement: not-contacted
+    note: "Checked at bibliographic and author-abstract level (OpenAlex W1977465668): semi-explicit martingale-stock variance-optimal hedging via integral transforms in general Markovian affine stochastic-volatility models with correlated stock and activity jumps. Contrasted in Section 5 against MS-ARJ's certified finite-K rough kernel lift, two-scale rough/fast-CIR variance-share hedge decomposition, single-solve IET-COS engine, and Lean 4 formalization."
+  - title: "Variance-Optimal Hedging in the Rough Hawkes-Heston Model"
+    authors:
+      - "Yingli Wang"
+      - "Xiaoyu Wang"
+    id: "https://arxiv.org/abs/2609.08541"
+    type: paper
+    location: "arXiv:2609.08541 (September 2026)"
+    relationship: background
+    author_endorsement: not-contacted
+    note: "Read in full (arXiv HTML): Lewis-contour Q-GKW European-call hedges and L^2(S) convergence of predictable L^1-regularized-kernel strategies (illustrated via shifted fractional kernels) on fixed rough Hawkes-Heston markets with single-scale common self-exciting price-variance jumps. Contrasted in Section 5 against MS-ARJ's explicit finite-K geometric-tail complete-monotone lift with outward 2D bounds, two-scale rough/fast-CIR variance-share hedge law, variance-proportional price-only jumps, single-solve IET-COS Greeks, kappa_tc^(1/3) discrete-rebalancing bands, empirical Deribit/stress benchmarks, and Lean 4 formalization."
+
+related_formalizations: []
+
+status:
+  scope: "Lean 4 + Mathlib formalization of 65 compared structural theorems (65 of 72 tracked atomic statements; 226 public library declarations, zero sorry in the proof library with 65 intentional Challenge.lean placeholders, zero native_decide, standard axioms only). Pathwise Volterra/CIR SDE existence, singular-control asymptotics, outward-rounded interval error bounds, and numerical/empirical benchmarks are outside Lean."
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: ["propext", "Quot.sound", "Classical.choice"]
+
+automation:
+  methods:
+    - method: agent
+      models: []
+      framework: "AI systems"
+      tool_setup: "Human-directed automated research and Lean 4 formalization workflow using AI systems paired with the Lean 4 kernel (lake build, OptionPricingMSARJ/Verify.lean, OptionPricingMSARJ/Sanity.lean) and Palomar Comparator; individual AI model versions and session logs are unrecorded in this archive."
+      cost:
+        wall_time: "not tracked"
+        spend_usd: "not tracked"
+        hardware: "not tracked"
+      prompting_notes: "The human author selected the problem scope, built and operated the automated workflow, and curated the repository; automated AI systems carried out mathematical discovery, proof drafting, Lean 4 formalization, and statement-fidelity checks, while mechanical verification was performed by the Lean 4 kernel and Palomar Comparator."
+  spend_usd: "not tracked"
+  notes: "Generated and checked by AI systems. Role split: the human author defined the problem scope, operated the automated workflow, and curated the repository without manually authoring or refereeing the proofs; automated AI systems handled mathematical discovery, Lean 4 formalization, and statement-fidelity checks, while the Lean 4 kernel (lake build, OptionPricingMSARJ/Verify.lean axiom checks, and OptionPricingMSARJ/Sanity.lean witness checks) and Palomar Comparator performed mechanical proof checking. Specific AI model names, versions, and prompt transcripts are unrecorded in this repository (models: []). No human mathematician has yet refereed the proof."
+
+fidelity:
+  divergences: "65 of 72 tracked atomic statements in Table 8 of the companion preprint (including Section 3.3 finite COS-sum accumulator differentiation C65 / Lemma 3.37) are formalized at exact mathematical fidelity in pure-kernel Lean 4. Seven companion-paper propositions (E1-E7 in Table 8) remain outside Lean: pathwise Volterra/CIR SDE existence and Feynman-Kac representation (Proposition 2.6, written proof citing Abi Jaber & El Euch 2019), singular-control kappa_tc^(1/3) no-trade-band asymptotics (Proposition 3.42, written motivation citing Whalley & Wilmott 1997 / Kallsen & Muhle-Karbe 2015), outward-rounded 2D mpmath.iv kernel error bounds (Proposition 3.16), and numerical COS/Romberg/Gauss-Laguerre/Monte Carlo empirical benchmarks (Propositions 3.23, 3.24, 3.43, 4.1, deterministic Python certificates)."
+
+review:
+  status: agent-reviewed
+  reviewers:
+    - "AI systems (automated statement-fidelity assessment and mechanical verification)"
+  notes: "An automated statement-fidelity assessment recorded in OptionPricingMSARJ/fidelity.json documents the 65 formal Lean theorem statements mapped against their informal mathematical statements, together with non-vacuity witness references and domain/quantifier signoffs; because this public archive omits model, harness, and session provenance, readers should treat these records as statement-fidelity and theorem-mapping documentation rather than independent third-party review. Mechanical checks were run via OptionPricingMSARJ/Verify.lean (226/226 declarations, zero sorry in the proof library with 65 intentional Challenge.lean placeholders, zero native_decide, standard axioms only), OptionPricingMSARJ/Sanity.lean (191 sanity theorems: 65 kernel-matched non-vacuity witnesses + 126 definition tests covering 63/63 definitions), and a local Palomar Comparator run covering 65/65 compared theorems; independent Palomar registry replay is pending submission. Generated and checked by AI systems. No human mathematician has yet refereed the proof."
+
+alignment:
+  namespace: "OptionPricingMSARJ"
+  theorems:
+    - name: "liftWeight_pos"
+      informal: "Every geometric-tail-summed log-trapezoid kernel weight c_j(H) is strictly positive for H in (0, 1/2) and h > 0."
+    - name: "liftRate_pos"
+      informal: "Every geometric-tail-summed log-trapezoid mean-reversion rate lambda_j(H) is strictly positive for H < 1/2 and h > 0."
+    - name: "liftRate_strictMono"
+      informal: "The lifted mean-reversion rates j -> lambda_j(H) are strictly increasing for H < 1/2 and h > 0."
+    - name: "kernelLift_pos"
+      informal: "The K-mode lifted kernel K_H^(K)(t) is strictly positive for every K >= 1, H in (0, 1/2), h > 0, and t in R."
+    - name: "liftWeight_zero_hasSum"
+      informal: "The collapsed weight c_0(H) matches the exact 0th-moment infinite geometric left-tail series."
+    - name: "liftWeight_mul_rate_zero_hasSum"
+      informal: "The product c_0(H) * lambda_0(H) matches the exact 1st-moment infinite geometric left-tail series."
+    - name: "kernel_lift_completely_monotone_eq"
+      informal: "For every order m in N and t in R, (-1)^m d^m/dt^m K_H^(K)(t) equals sum_j c_j lambda_j^m exp(-lambda_j t)."
+    - name: "kernel_lift_completely_monotone"
+      informal: "Strict complete monotonicity: (-1)^m d^m/dt^m K_H^(K)(t) > 0 for all K >= 1, H in (0, 1/2), h > 0, m in N, and t in R."
+    - name: "liftWeight_zero_tendsto_one"
+      informal: "As H -> (1/2)^-, the collapsed left-tail weight c_0(H) converges to 1."
+    - name: "liftRate_zero_tendsto_zero"
+      informal: "As H -> (1/2)^-, the collapsed slow rate lambda_0(H) converges to 0."
+    - name: "liftWeight_succ_tendsto_zero"
+      informal: "As H -> (1/2)^-, every interior weight c_{j+1}(H) converges to 0."
+    - name: "kernel_lift_limit_half"
+      informal: "Pointwise continuous Heston boundary limit: K_H^(K)(t) -> 1 as H -> (1/2)^- for every K >= 1, h > 0, and t in R."
+    - name: "kernel_lift_uniform_limit_half"
+      informal: "Uniform continuous Heston boundary limit: K_H^(K) -> 1 uniformly on [0, T] as H -> (1/2)^-."
+    - name: "gamma_reflection_pole_cancel"
+      informal: "Euler reflection removable-pole cancellation: Gamma(1 - beta) * sin(pi * beta) / pi = beta / Gamma(beta + 1) for beta in (0, 1)."
+    - name: "kernel_lift_l1_three_way_closed_head"
+      informal: "Three-way L^1([0, 1]) splitting inequality with closed-form singularity and lifted-kernel head caps for 0 <= eps <= t_0 <= 1."
+    - name: "cirFastD_zero_tau"
+      informal: "The closed-form CIR fast-shock Riccati function cirFastD vanishes at tau = 0."
+    - name: "cirFastD_hasDerivAt"
+      informal: "Under non-vanishing denominators, cirFastD satisfies the exact complex CIR fast-shock Riccati ODE."
+    - name: "y_basis_ito_drift_zero"
+      informal: "Exact standardized Y-basis Kolmogorov/Ito drift cancellation over C for MS-ARJ for every mode count K in N."
+    - name: "y_basis_ito_drift_zero_DE"
+      informal: "Exact standardized Y-basis Kolmogorov/Ito drift cancellation over C for double-exponential MS-ARJ-DE for every K in N."
+    - name: "riccati_martingale_fixed_point"
+      informal: "At u = -i with 1 + mu_J != 0, the MS-ARJ generator and all three Riccati ODE right-hand sides vanish at zero."
+    - name: "riccati_martingale_fixed_point_DE"
+      informal: "At u = -i with 1 + mu_J != 0 and 1 - mu_JUp != 0, all MS-ARJ-DE Riccati ODE right-hand sides vanish at zero."
+    - name: "riccati_normalization_zero"
+      informal: "At u = 0, the MS-ARJ generator and all three Riccati ODE right-hand sides vanish at zero."
+    - name: "cirFastD_neg_I"
+      informal: "At u = -i with 1 + mu_J != 0 and Re(gamma_fast - rho * nu) > 0, cirFastD vanishes identically for all tau."
+    - name: "ietGamma_pos"
+      informal: "The aggregate scalar implicit IET weight gamma_n is strictly positive for K >= 1, c_j > 0, lambda_j >= 0, and dt > 0."
+    - name: "ietStep_satisfies_quadratic"
+      informal: "Each non-degenerate IET step solves the collapsed scalar quadratic for W^{n+1} and satisfies exact coupling sum_j c_j psi_j^{n+1} = W^{n+1}."
+    - name: "iet_step_martingale_denom_ne_zero"
+      informal: "At u = -i with 1 + mu_J != 0 and Re(1 - gamma_n (rho * nu - kappa)) > 0, the Citardauq denominator is non-zero."
+    - name: "iet_run_preserves_martingale"
+      informal: "Under the Lean binder 1 + mu_J != 0, for every step count n and graded step schedule dt, ietRun at u = -i stays at the zero state with exp(phi^n) = 1 (ordinary divided numerical updates additionally require the stepwise non-vanishing Citardauq denominator guard of iet_step_martingale_denom_ne_zero)."
+    - name: "iet_unconditional_A_stability"
+      informal: "For all z > 0 and complex zeta with Re(zeta) <= 0, the IET amplification denominator is non-zero and |R_IET(z, zeta)| < 1."
+    - name: "iet_trapezoidal_A_stability"
+      informal: "At z = 0, for all complex zeta with Re(zeta) < 0, the IET trapezoidal denominator is non-zero and |R_IET(0, zeta)| < 1."
+    - name: "heston_riccati_exact_limit"
+      informal: "Setting K = 1, c_0 = 1, lambda_0 = 0, lambda_v = 0 recovers the exact Heston (1993) Riccati ODEs."
+    - name: "heston_riccati_exact_limit_via_rate"
+      informal: "Setting K = 1, c_0 = 1, lambda_0 = kappa, kappa_model = 0, lambda_v = 0 recovers the exact Heston (1993) Riccati ODE."
+    - name: "bsm_exact_char_exponent"
+      informal: "Under nu = 0, lambda_v = 0, and (kappa = 0 or theta = v_0), the exact Black-Scholes-Merton (1973) characteristic exponent solves the phi-ODE."
+    - name: "bates_vp_riccati_exact_limit"
+      informal: "Setting K = 1, c_0 = 1, lambda_0 = 0 recovers the exact variance-proportional exponential-mark Bates-SVJ-VP Riccati ODEs (distinct from the constant-intensity Gaussian-jump Bates (1996) benchmark)."
+    - name: "mv_delta_single_scale_vt_independent"
+      informal: "On the single-scale submodel (V_fast = 0, V != 0), instantaneous variance V cancels identically from mvDeltaRaw."
+    - name: "mv_delta_single_scale_Y_vt_independent"
+      informal: "In the K-factor Y-basis at V_fast = 0, mvDeltaRawY is identical for all non-zero V_1, V_2."
+    - name: "mv_delta_single_scale_deriv_V_zero"
+      informal: "The partial derivative of single-scale mvDeltaRaw with respect to V > 0 is identically zero."
+    - name: "mv_delta_single_scale_residual_form"
+      informal: "Algebraic equivalence between mvDeltaRough and its residual-jump decomposition."
+    - name: "mv_delta_single_scale_heston_limit"
+      informal: "At lambda_v = 0, mvDeltaRough reduces to the exact Heston minimum-variance hedge ratio."
+    - name: "mv_delta_constant_intensity_deriv_V"
+      informal: "Under state-independent jump intensity lambda_0, gives the exact closed-form V-derivative of mvDeltaConstIntensity for F != 0 and V + lambda_0 * E_{J^2} != 0."
+    - name: "varShare_mem_Icc"
+      informal: "The dimensionless rough-variance share w_t = V_rough / (V_rough + V_fast) lies in [0, 1] when V_rough, V_fast >= 0 and V_rough + V_fast > 0."
+    - name: "mv_delta_two_scale_convex_combination"
+      informal: "Two-scale MV delta equals the exact variance-share affine combination w_t * mvDeltaRough + (1 - w_t) * mvDeltaFast (convex when V_rough, V_fast >= 0 by varShare_mem_Icc)."
+    - name: "mv_delta_two_scale_homogeneous_deg_zero"
+      informal: "Two-scale MV delta is strictly degree-0 homogeneous under (V_rough, V_fast) -> (alpha * V_rough, alpha * V_fast) for alpha != 0."
+    - name: "mv_delta_two_scale_naive_bias"
+      informal: "Exact closed-form bias of applying the single-scale MV formula to the two-scale model."
+    - name: "mv_delta_two_scale_deriv_Vrough"
+      informal: "Exact partial derivative of two-scale mvDeltaRaw with respect to V_rough."
+    - name: "mv_delta_two_scale_deriv_Vrough_ne_zero"
+      informal: "Strict non-vanishing of the rough-variance derivative whenever F, V_rough + V_fast, V_fast, rho, nu, 1 + lambda_v * E_{J^2} are non-zero and vegaRough != vegaFast."
+    - name: "exp_jump_char_func"
+      informal: "Exact Lebesgue integral characteristic function E[exp(i u J)] = 1 / (1 + i u mu) for negative exponential jumps with mu > 0 and Im(u) < 1 / mu."
+    - name: "exp_jump_first_moment"
+      informal: "Exact Lebesgue first moment E[exp(J) - 1] = -mu / (1 + mu) for negative exponential jumps (mu > 0)."
+    - name: "exp_jump_second_moment"
+      informal: "Exact Lebesgue second moment E[(exp(J) - 1)^2] = 2 mu^2 / ((1 + mu)(1 + 2 mu)) for negative exponential jumps (mu > 0)."
+    - name: "exp_up_jump_first_moment"
+      informal: "Exact Lebesgue first moment E[exp(J_up) - 1] = mu / (1 - mu) for upward exponential jumps (0 < mu < 1)."
+    - name: "exp_up_jump_second_moment"
+      informal: "Exact Lebesgue second moment E[(exp(J_up) - 1)^2] = 2 mu^2 / ((1 - mu)(1 - 2 mu)) for upward exponential jumps (0 < mu < 1/2)."
+    - name: "affineCharFunc_hasDerivAt_Y"
+      informal: "Exact complex partial derivative of affineCharFunc with respect to factor state Y_k equals c_k * psi_k * phi."
+    - name: "affineCharFunc_sum_Y_deriv"
+      informal: "Sum of rough-factor derivatives equals (sum_k c_k psi_k) * phi, enabling single-Riccati-solve factor vegas."
+    - name: "affineCharFunc_hasDerivAt_Vfast"
+      informal: "Exact complex partial derivative of affineCharFunc with respect to V_fast equals D_fast * phi."
+    - name: "ntbHalfWidth_nonneg"
+      informal: "The cube-root no-trade-band half-width ntbHalfWidth is non-negative whenever c_ntb >= 0 and kappa_tc >= 0."
+    - name: "ntbHalfWidth_scale_invariant"
+      informal: "Exact scale invariance of ntbHalfWidth under (F, Gamma) -> (alpha * F, Gamma / alpha) for alpha != 0."
+    - name: "ntbClamp_mem_band"
+      informal: "For delta >= 0, the clamped hedge position ntbClamp lies inside [Delta - delta, Delta + delta]."
+    - name: "ntbClamp_eq_self_iff"
+      informal: "For delta >= 0, ntbClamp leaves h_prev unchanged if and only if |h_prev - Delta| <= delta."
+    - name: "martingale_all_six_static_no_arbitrage_laws"
+      informal: "Master measure-theoretic bundle proving all six static no-arbitrage laws (put-call parity, bounds, strike monotonicity, call-spread slope, butterfly convexity, and calendar monotonicity via conditional expectation) over any probability space."
+    - name: "martingale_normalized_calendar_monotonicity"
+      informal: "Forward-normalized calendar monotonicity C(m F_1, T_1) / F_1 <= C(m F_2, T_2) / F_2 at constant moneyness m for any integrable martingale pair (M_1, M_2) and F_1, F_2 > 0."
+    - name: "ssviTotalVar_hasDerivAt"
+      informal: "Exact first log-moneyness derivative of Gatheral-Jacquier SSVI total implied variance for |rho| < 1."
+    - name: "ssviTotalVarDeriv_hasDerivAt"
+      informal: "Exact second log-moneyness derivative of Gatheral-Jacquier SSVI total implied variance for |rho| < 1."
+    - name: "ssvi_thm41_calendar_hasDerivAt_nonneg"
+      informal: "Gatheral-Jacquier (2014) Theorem 4.1: exact theta-derivative of SSVI total implied variance w(k, theta) is non-negative for all k in R under the log-elasticity sufficiency bounds."
+    - name: "ssvi_wing_slope_bound"
+      informal: "Roger Lee wing-slope bound |w'(k)| < 2 uniformly on R under theta * phi * (1 + |rho|) < 4."
+    - name: "ssvi_thm42_durrleman_pos"
+      informal: "Gatheral-Jacquier (2014) Theorem 4.2: strict positivity g(k) > 0 of the Durrleman butterfly density for all k in R when theta > 0, phi > 0, |rho| < 1, theta * phi * (1 + |rho|) <= 4, and theta * phi^2 * (1 + |rho|) <= 4."
+    - name: "cosSumPrice_single_solve_accumulators"
+      informal: "Exact finite COS-sum factor differentiation: termwise Y_k partial derivatives of cosSumPrice sum over k to the single rough-factor W_m accumulator, and the V_fast partial derivative equals the single fast-factor D_fast accumulator."
