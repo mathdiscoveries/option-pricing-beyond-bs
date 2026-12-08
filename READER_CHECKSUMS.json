@@ -22,23 +22,23 @@
       "path": "OptionPricingMSARJ/fidelity.json",
       "source_sha256": "ff895e9ddcd746039d0bfca86a7138357de1ce442493849666532638ea8ecf9d",
       "source_lines": 1425,
-      "reader_sha256": "1252c54edad727064e72c03357875bae50432c9a3f2bd3ef8f4b9044f545c70e",
+      "reader_sha256": "9a55587e5b5c3672c5ac755a247a556b22e36acbf5c0f3c9e209f2feb5937371",
       "reader_lines": 1234,
       "summary": "standalone reader metadata export; shipped source digests recomputed"
     },
     {
       "path": "OptionPricingMSARJ/receipt.json",
-      "source_sha256": "1fb87793292d65826ef07dc2dc8cfa18ff251fc24c43c06dc5a8c0d4f37735cb",
+      "source_sha256": "1f4fcfd0a77b90ea9e3f1cbe49933aab5fd2ac93ed696e7ce77661773b9d1517",
       "source_lines": 6886,
-      "reader_sha256": "04a6f771520924d6f42e4d189120748ff89a106034e6c488dbbc8c90dde9337f",
+      "reader_sha256": "4275096c97c64dddd52c5fe3730f8cf5fbdfd2f094ab94d80c7568c180c2ade9",
       "reader_lines": 6860,
       "summary": "standalone reader metadata export"
     },
     {
       "path": "README.md",
-      "source_sha256": "f8e656cafa11e98c7d3a505d25278384a8f710972a20c907f67498ad14a71b53",
+      "source_sha256": "ad383b22997985c01693ca43f2e3d6e4b66e97115ba7d8d05f5bcf6f99abc97b",
       "source_lines": 50,
-      "reader_sha256": "0f168f5fd5ae3139b61f29bec44abbbed4a3147a36039e2b0f20f79ce5e51cee",
+      "reader_sha256": "ad5eabba5f551e1607bfb87dfc06b2f159c22fd32c281c3338f2d77af2aa2bfa",
       "reader_lines": 52,
       "summary": "reader checksum note added"
     }
