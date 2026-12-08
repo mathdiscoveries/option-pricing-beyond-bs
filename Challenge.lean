@@ -19,8 +19,10 @@ public import Mathlib.MeasureTheory.Function.ConditionalExpectation.Basic
 public import Mathlib.Probability.ProbabilityMassFunction.Basic
 /-!
 # Palomar Challenge: Multi-Scale Affine Rough-Jump (`MS-ARJ`) Option Pricing and Minimum-Variance Hedging
-Standalone challenge specification declaring all 63 public definitions/structures and all
-65 compared theorems of `OptionPricingMSARJ` across four pillars:
+Standalone challenge specification declaring the 63 primary specification definitions/structures
+and all 65 compared theorems of `OptionPricingMSARJ` across four pillars (auxiliary library
+definitions outside `Defs.lean`, such as `LiftGridSpec`, `specK3`, `kernelLiftSpec`, and
+`discCallPrice`, live in their respective proof modules):
 1. Theorem 1.1: Geometric-tail-summed log-trapezoid rough kernel lift (positivity, strict rate
    monotonicity, left-tail `HasSum` moments, strict complete monotonicity, pointwise and uniform
    $H \to (1/2)^-$ Heston limit, Euler reflection pole cancellation, and 3-way $L^1([0,1])$ split).
@@ -179,21 +181,29 @@ theorem kernel_lift_l1_three_way_closed_head (K : ℕ) (s0 : ℝ) {h H ε t₀ :
 end KernelLift
 section RiccatiMartingale
 open Finset
-/-- Exact martingale drift compensator $\kappa_J = \mathbb{E}[e^J - 1] = -\frac{\mu_J}{1 + \mu_J}$
-for negative exponential crash jumps $J \sim -\mathrm{Exp}(1/\mu_J)$. -/
+/-- Algebraic martingale drift compensator $\kappa_J = -\frac{\mu_J}{1 + \mu_J}$ for negative
+exponential crash jumps $J \sim -\mathrm{Exp}(1/\mu_J)$. Complex division in Lean is totalized
+(`z / 0 = 0`), so this definition is total on `ℂ`; its interpretation as the genuine jump
+expectation $\mathbb{E}[e^J - 1]$ holds on the convergent domain (e.g., $\mu_J > 0$, proved in
+`exp_jump_first_moment`). -/
 noncomputable def kappaDown (μJ : ℂ) : ℂ :=
   -μJ / (1 + μJ)
-/-- Compensated negative-exponential jump Laplace exponent
-$\Psi_J^{\mathrm{dn}}(u) = \frac{1}{1 + i u \mu_J} - 1 - i u \kappa_J$. -/
+/-- Algebraic compensated negative-exponential jump Laplace exponent
+$\Psi_J^{\mathrm{dn}}(u) = \frac{1}{1 + i u \mu_J} - 1 - i u \kappa_J$. Complex division in Lean
+is totalized (`z / 0 = 0`); its interpretation as a genuine exponential-jump characteristic
+exponent applies on the convergent analytic strip where denominators are nonzero
+(e.g., $\mu_J > 0$ and $\operatorname{Im}(u) < 1/\mu_J$, proved in `exp_jump_char_func`). -/
 noncomputable def psiJumpDown (μJ u : ℂ) : ℂ :=
   1 / (1 + Complex.I * u * μJ) - 1 - Complex.I * u * kappaDown μJ
-/-- Exact martingale drift compensator
-$\kappa_{J,\mathrm{up}} = \mathbb{E}[e^{J_{\mathrm{up}}} - 1] = \frac{\mu_{J,\mathrm{up}}}{1 - \mu_{J,\mathrm{up}}}$
-for upward exponential jumps (`MS-ARJ-DE`, finite iff $\mu_{J,\mathrm{up}} < 1$). -/
+/-- Algebraic martingale drift compensator $\kappa_{J,\mathrm{up}} = \frac{\mu_{J,\mathrm{up}}}{1 - \mu_{J,\mathrm{up}}}$
+for upward exponential jumps (`MS-ARJ-DE`). Totalized on `ℂ`; coincides with
+$\mathbb{E}[e^{J_{\mathrm{up}}} - 1]$ for $0 < \mu_{J,\mathrm{up}} < 1$ (`exp_up_jump_first_moment`). -/
 noncomputable def kappaUp (μJUp : ℂ) : ℂ :=
   μJUp / (1 - μJUp)
-/-- Compensated upward-exponential jump Laplace exponent (`MS-ARJ-DE`):
-$\Psi_J^{\mathrm{up}}(u) = \frac{1}{1 - i u \mu_{J,\mathrm{up}}} - 1 - i u \kappa_{J,\mathrm{up}}$. -/
+/-- Algebraic compensated upward-exponential jump Laplace exponent (`MS-ARJ-DE`):
+$\Psi_J^{\mathrm{up}}(u) = \frac{1}{1 - i u \mu_{J,\mathrm{up}}} - 1 - i u \kappa_{J,\mathrm{up}}$.
+Totalized on `ℂ`; coincides with the genuine jump characteristic exponent on the convergent strip
+where $1 - i u \mu_{J,\mathrm{up}} \ne 0$ and $1 - \mu_{J,\mathrm{up}} \ne 0$. -/
 noncomputable def psiJumpUp (μJUp u : ℂ) : ℂ :=
   1 / (1 - Complex.I * u * μJUp) - 1 - Complex.I * u * kappaUp μJUp
 /-- Scalar Riccati coefficient $\alpha_0(u)$ for one-sided crash-jump `MS-ARJ`. -/
@@ -372,9 +382,13 @@ theorem cirFastD_hasDerivAt (lamV μJ ρ ν γFast u τ : ℂ)
       (riccatiRHS_fast lamV μJ ρ ν γFast u (cirFastD lamV μJ ρ ν γFast u τ)) τ := by
   sorry
 /-- **Theorem 1.2(a) — Exact Algebraic $Y$-Basis Itô Drift Cancellation (All $K \in \mathbb{N}$):**
-Whenever $(\dot{\psi}_j, \dot{D}_{\mathrm{fast}}, \dot{\phi})$ satisfies the exact two-scale
-`MS-ARJ` Riccati ODE system, the instantaneous martingale drift residual vanishes identically
-over `ℂ` for every state $(Y, V_{\mathrm{fast}})$ and every mode count $K \in \mathbb{N}$. -/
+Whenever $(\dot{\psi}_j, \dot{D}_{\mathrm{fast}}, \dot{\phi})$ satisfies the algebraic two-scale
+`MS-ARJ` Riccati ODE right-hand sides, the defined algebraic drift residual vanishes identically
+over `ℂ` for every state $(Y, V_{\mathrm{fast}})$ and every mode count $K \in \mathbb{N}$. Note
+that Lean totalizes complex division (`z / 0 = 0`) inside `psiJumpDown`/`kappaDown`; the
+stochastic interpretation as genuine jump expectations and Itô/Kolmogorov martingale drift
+coefficients applies on the convergent analytic strip where those denominators are nonzero (with
+pathwise SDE/Itô-Feynman-Kac derivation remaining outside Lean). -/
 theorem y_basis_ito_drift_zero {K : ℕ} (c lam Y ψ dψ : Fin K → ℂ)
     (vBase Vfast Dfast dDfast dphi lamV μJ ρ ν κ θ γFast u : ℂ)
     (hdψ : ∀ j : Fin K, dψ j = riccatiRHS_rough c lam lamV μJ ρ ν κ u ψ j)
@@ -382,8 +396,10 @@ theorem y_basis_ito_drift_zero {K : ℕ} (c lam Y ψ dψ : Fin K → ℂ)
     (hdphi : dphi = riccatiRHS_phi c vBase lamV μJ ρ ν κ θ u ψ) :
     itoDriftResidual c lam Y ψ dψ vBase Vfast Dfast dDfast dphi lamV μJ ρ ν κ θ γFast u = 0 := by
   sorry
-/-- **Theorem 1.2(a) (`MS-ARJ-DE` Extension):** Identical algebraic $Y$-basis Itô drift
-cancellation holds for the double-exponential jump model for every $K \in \mathbb{N}$. -/
+/-- **Theorem 1.2(a) (`MS-ARJ-DE` Extension):** Identical algebraic $Y$-basis drift cancellation
+holds over `ℂ` for the totalized double-exponential expressions for every $K \in \mathbb{N}$
+(interpretable as stochastic martingale drift coefficients on the convergent strip where the
+downward and upward jump-transform denominators are nonzero). -/
 theorem y_basis_ito_drift_zero_DE {K : ℕ} (c lam Y ψ dψ : Fin K → ℂ)
     (vBase Vfast Dfast dDfast dphi lamV μJ lamVUp μJUp ρ ν κ θ γFast u : ℂ)
     (hdψ : ∀ j : Fin K, dψ j = riccatiRHS_rough_DE c lam lamV μJ lamVUp μJUp ρ ν κ u ψ j)
@@ -871,10 +887,12 @@ Under $\theta > 0$, $\varphi > 0$, $|\rho| < 1$, $\theta \varphi (1 + |\rho|) \l
 $\theta \varphi^2 (1 + |\rho|) \le 4$, the Durrleman density function is strictly positive
 (`0 < ssviDurrlemanG k θ φ ρ`) for **every** log-moneyness $k \in \mathbb{R}$. Note that this
 compared theorem concludes strict positivity pointwise (even at the boundary
-$\theta \varphi (1 + |\rho|) = 4$) and does not itself conclude a quantitative lower bound or full
-surface-level butterfly-arbitrage sufficiency (which additionally requires the strict parameter
-inequality $\theta \varphi (1 + |\rho|) < 4$ — assumed as a hypothesis by `ssvi_wing_slope_bound`
-— so that the Black–Scholes option-price right-tail limit $d_+ \to -\infty$ holds). -/
+$\theta \varphi (1 + |\rho|) = 4$) and does not itself conclude a quantitative lower bound or
+formalize the separate option-price right-tail limit $d_+ \to -\infty$ needed for full absence of
+butterfly arbitrage (for which Gatheral and Jacquier's Theorem 4.2 assumes the sufficient strict
+condition $\theta \varphi (1 + |\rho|) < 4$, used as a hypothesis by `ssvi_wing_slope_bound`;
+note that $\theta \varphi (1 + |\rho|) < 4$ is sufficient rather than necessary for
+$d_+ \to -\infty$, since the right-wing slope is $\theta \varphi (1 + \rho)/2$). -/
 theorem ssvi_thm42_durrleman_pos (k : ℝ) {θ φ ρ : ℝ}
     (hθ : 0 < θ) (hφ : 0 < φ) (hρ : |ρ| < 1)
     (hlin : θ * φ * (1 + |ρ|) ≤ 4) (hquad : θ * φ ^ 2 * (1 + |ρ|) ≤ 4) :

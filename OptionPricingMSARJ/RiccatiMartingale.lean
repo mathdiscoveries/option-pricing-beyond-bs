@@ -151,9 +151,13 @@ theorem cirFastD_hasDerivAt (lamV μJ ρ ν γFast u τ : ℂ)
 /-! ### Exact Algebraic $Y$-Basis Itô / Kolmogorov Drift Cancellation -/
 
 /-- **Exact Algebraic $Y$-Basis Itô Drift Cancellation (All $K \in \mathbb{N}$):**
-Whenever $(\dot{\psi}_j, \dot{D}_{\mathrm{fast}}, \dot{\phi})$ satisfies the exact two-scale
-`MS-ARJ` Riccati ODE system, the instantaneous martingale drift residual vanishes identically
-over `ℂ` for every state $(Y, V_{\mathrm{fast}})$ and every mode count $K \in \mathbb{N}$. -/
+Whenever $(\dot{\psi}_j, \dot{D}_{\mathrm{fast}}, \dot{\phi})$ satisfies the algebraic two-scale
+`MS-ARJ` Riccati ODE right-hand sides, the defined algebraic drift residual vanishes identically
+over `ℂ` for every state $(Y, V_{\mathrm{fast}})$ and every mode count $K \in \mathbb{N}$. Note
+that Lean totalizes complex division (`z / 0 = 0`) inside `psiJumpDown`/`kappaDown`; the
+stochastic interpretation as genuine jump expectations and Itô/Kolmogorov martingale drift
+coefficients applies on the convergent analytic strip where those denominators are nonzero (with
+pathwise SDE/Itô-Feynman-Kac derivation remaining outside Lean). -/
 theorem y_basis_ito_drift_zero {K : ℕ} (c lam Y ψ dψ : Fin K → ℂ)
     (vBase Vfast Dfast dDfast dphi lamV μJ ρ ν κ θ γFast u : ℂ)
     (hdψ : ∀ j : Fin K, dψ j = riccatiRHS_rough c lam lamV μJ ρ ν κ u ψ j)
@@ -205,8 +209,10 @@ theorem y_basis_ito_drift_zero {K : ℕ} (c lam Y ψ dψ : Fin K → ℂ)
   simp only [riccatiRHS_phi, riccatiRHS_fast, riccatiF, alpha1, alpha2, W, Fw]
   ring
 
-/-- **Algebraic $Y$-Basis Itô Drift Cancellation (`MS-ARJ-DE` Extension):** Identical algebraic $Y$-basis Itô drift
-cancellation holds for the double-exponential jump model for every $K \in \mathbb{N}$. -/
+/-- **Algebraic $Y$-Basis Itô Drift Cancellation (`MS-ARJ-DE` Extension):** Identical algebraic
+$Y$-basis drift cancellation holds over `ℂ` for the totalized double-exponential expressions for
+every $K \in \mathbb{N}$ (interpretable as stochastic martingale drift coefficients on the
+convergent strip where the downward and upward jump-transform denominators are nonzero). -/
 theorem y_basis_ito_drift_zero_DE {K : ℕ} (c lam Y ψ dψ : Fin K → ℂ)
     (vBase Vfast Dfast dDfast dphi lamV μJ lamVUp μJUp ρ ν κ θ γFast u : ℂ)
     (hdψ : ∀ j : Fin K, dψ j = riccatiRHS_rough_DE c lam lamV μJ lamVUp μJUp ρ ν κ u ψ j)

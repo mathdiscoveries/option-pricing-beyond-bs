@@ -711,10 +711,12 @@ Under $\theta > 0$, $\varphi > 0$, $|\rho| < 1$, $\theta \varphi (1 + |\rho|) \l
 $\theta \varphi^2 (1 + |\rho|) \le 4$, the Durrleman density function is strictly positive
 (`0 < ssviDurrlemanG k θ φ ρ`) for **every** log-moneyness $k \in \mathbb{R}$. Note that this
 compared theorem concludes strict positivity pointwise (even at the boundary
-$\theta \varphi (1 + |\rho|) = 4$) and does not itself conclude a quantitative lower bound or full
-surface-level butterfly-arbitrage sufficiency (which additionally requires the strict parameter
-inequality $\theta \varphi (1 + |\rho|) < 4$ — assumed as a hypothesis by `ssvi_wing_slope_bound`
-— so that the Black–Scholes option-price right-tail limit $d_+ \to -\infty$ holds). -/
+$\theta \varphi (1 + |\rho|) = 4$) and does not itself conclude a quantitative lower bound or
+formalize the separate option-price right-tail limit $d_+ \to -\infty$ needed for full absence of
+butterfly arbitrage (for which Gatheral and Jacquier's Theorem 4.2 assumes the sufficient strict
+condition $\theta \varphi (1 + |\rho|) < 4$, used as a hypothesis by `ssvi_wing_slope_bound`;
+note that $\theta \varphi (1 + |\rho|) < 4$ is sufficient rather than necessary for
+$d_+ \to -\infty$, since the right-wing slope is $\theta \varphi (1 + \rho)/2$). -/
 theorem ssvi_thm42_durrleman_pos (k : ℝ) {θ φ ρ : ℝ}
     (hθ : 0 < θ) (hφ : 0 < φ) (hρ : |ρ| < 1)
     (hlin : θ * φ * (1 + |ρ|) ≤ 4) (hquad : θ * φ ^ 2 * (1 + |ρ|) ≤ 4) :

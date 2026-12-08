@@ -22,9 +22,11 @@ public import Mathlib.Probability.ProbabilityMassFunction.Basic
 /-!
 # Public Specification Definitions (`OptionPricingMSARJ.Defs`)
 
-Unified pure-term-mode definition surface of `OptionPricingMSARJ` (all 63 public definitions and
-structures across the four pillars of Multi-Scale Affine Rough-Jump option pricing and
-minimum-variance hedging), matching `Challenge.lean` in exact imports, section scopes, and
+Unified pure-term-mode primary specification surface of `OptionPricingMSARJ` (the 63 primary
+specification definitions and structures across the four pillars of Multi-Scale Affine Rough-Jump
+option pricing and minimum-variance hedging; auxiliary library definitions such as `LiftGridSpec`,
+`specK3`, `kernelLiftSpec`, and `discCallPrice` live in their respective proof modules), matching
+`Challenge.lean` in exact imports, section scopes, and
 declaration order for bit-for-bit kernel-`Expr` Comparator equality.
 
 Generated and checked by AI systems. No human mathematician has yet refereed the proof.
@@ -94,24 +96,32 @@ section RiccatiMartingale
 
 open Finset
 
-/-- Exact martingale drift compensator $\kappa_J = \mathbb{E}[e^J - 1] = -\frac{\mu_J}{1 + \mu_J}$
-for negative exponential crash jumps $J \sim -\mathrm{Exp}(1/\mu_J)$. -/
+/-- Algebraic martingale drift compensator $\kappa_J = -\frac{\mu_J}{1 + \mu_J}$ for negative
+exponential crash jumps $J \sim -\mathrm{Exp}(1/\mu_J)$. Complex division in Lean is totalized
+(`z / 0 = 0`), so this definition is total on `ℂ`; its interpretation as $\mathbb{E}[e^J - 1]$
+holds on the convergent domain (e.g., $\mu_J > 0$, proved in `exp_jump_first_moment`). -/
 noncomputable def kappaDown (μJ : ℂ) : ℂ :=
   -μJ / (1 + μJ)
 
-/-- Compensated negative-exponential jump Laplace exponent
-$\Psi_J^{\mathrm{dn}}(u) = \frac{1}{1 + i u \mu_J} - 1 - i u \kappa_J$. -/
+/-- Algebraic compensated negative-exponential jump Laplace exponent
+$\Psi_J^{\mathrm{dn}}(u) = \frac{1}{1 + i u \mu_J} - 1 - i u \kappa_J$. Complex division in Lean
+is totalized (`z / 0 = 0`); its interpretation as a genuine jump characteristic exponent applies
+on the convergent analytic strip where denominators are nonzero (e.g., $\mu_J > 0$ and
+$\operatorname{Im}(u) < 1/\mu_J$, proved in `exp_jump_char_func`). -/
 noncomputable def psiJumpDown (μJ u : ℂ) : ℂ :=
   1 / (1 + Complex.I * u * μJ) - 1 - Complex.I * u * kappaDown μJ
 
-/-- Exact martingale drift compensator
-$\kappa_{J,\mathrm{up}} = \mathbb{E}[e^{J_{\mathrm{up}}} - 1] = \frac{\mu_{J,\mathrm{up}}}{1 - \mu_{J,\mathrm{up}}}$
-for upward exponential jumps (`MS-ARJ-DE`, finite iff $\mu_{J,\mathrm{up}} < 1$). -/
+/-- Algebraic martingale drift compensator
+$\kappa_{J,\mathrm{up}} = \frac{\mu_{J,\mathrm{up}}}{1 - \mu_{J,\mathrm{up}}}$ for upward
+exponential jumps (`MS-ARJ-DE`). Totalized on `ℂ`; coincides with
+$\mathbb{E}[e^{J_{\mathrm{up}}} - 1]$ for $0 < \mu_{J,\mathrm{up}} < 1$ (`exp_up_jump_first_moment`). -/
 noncomputable def kappaUp (μJUp : ℂ) : ℂ :=
   μJUp / (1 - μJUp)
 
-/-- Compensated upward-exponential jump Laplace exponent (`MS-ARJ-DE`):
-$\Psi_J^{\mathrm{up}}(u) = \frac{1}{1 - i u \mu_{J,\mathrm{up}}} - 1 - i u \kappa_{J,\mathrm{up}}$. -/
+/-- Algebraic compensated upward-exponential jump Laplace exponent (`MS-ARJ-DE`):
+$\Psi_J^{\mathrm{up}}(u) = \frac{1}{1 - i u \mu_{J,\mathrm{up}}} - 1 - i u \kappa_{J,\mathrm{up}}$.
+Totalized on `ℂ`; coincides with the genuine jump characteristic exponent on the convergent strip
+where $1 - i u \mu_{J,\mathrm{up}} \ne 0$ and $1 - \mu_{J,\mathrm{up}} \ne 0$. -/
 noncomputable def psiJumpUp (μJUp u : ℂ) : ℂ :=
   1 / (1 - Complex.I * u * μJUp) - 1 - Complex.I * u * kappaUp μJUp
 
