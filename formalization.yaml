@@ -32,7 +32,7 @@ sources:
     location: "arXiv:1606.00123 (2016); Contemporary Computational Mathematics (Springer, 2018), 911-930"
     relationship: background
     author_endorsement: not-contacted
-    note: "Inherited method antecedent: bilateral-Laplace trapezoidal exponential-sum quadrature and one-node moment compression for power-law kernels t^(-beta). This formalization specializes McLean's one-node compression to the infinite geometric left tail (c_0, lambda_0), proves its structural properties (positivity, complete monotonicity, uniform Heston limit, Euler reflection cancellation, and closed-head three-way L^1 split) in Lean 4, and certifies explicit finite-grid bounds separately in Python."
+    note: "Inherited method antecedent: bilateral-Laplace trapezoidal exponential-sum quadrature and one-node moment compression for power-law kernels t^(-beta). This formalization specializes McLean's one-node compression to the infinite geometric left tail (c_0, lambda_0) and proves its structural properties (positivity, complete monotonicity, uniform Heston limit, Euler reflection cancellation, and closed-head three-way L^1 split) in Lean 4; explicit finite-grid numerical bounds are reported as external Python computations in the companion materials (absent from this standalone package and not independently confirmed from this record)."
   - title: "Approximation by Exponential Sums Revisited"
     authors:
       - "Gregory Beylkin"
@@ -42,7 +42,7 @@ sources:
     location: "Applied and Computational Harmonic Analysis 28(2) (2010), 131-149"
     relationship: background
     author_endorsement: not-contacted
-    note: "Inherited method antecedent: exponential-sum quadrature framework for power-law kernels underlying the Markovian kernel lift. This formalization proves the structural properties of the geometric-tail specialization in Lean 4 and certifies explicit finite-grid K = 3, 4, 5 bounds separately in Python."
+    note: "Inherited method antecedent: exponential-sum quadrature framework for power-law kernels underlying the Markovian kernel lift. This formalization proves the structural properties of the geometric-tail specialization in Lean 4; explicit finite-grid K = 3, 4, 5 numerical bounds are reported as external Python computations in the companion materials (absent from this standalone package and not independently confirmed from this record)."
   - title: "Arbitrage-Free SVI Volatility Surfaces"
     authors:
       - "Jim Gatheral"
@@ -144,7 +144,7 @@ sources:
 related_formalizations: []
 
 status:
-  scope: "Lean 4 + Mathlib formalization of 65 compared structural theorems (65 of 72 tracked atomic statements; 226 public library declarations, zero sorry in the proof library with 65 intentional Challenge.lean placeholders, zero native_decide, standard axioms only). Pathwise Volterra/CIR SDE existence, singular-control asymptotics, outward-rounded interval error bounds, and numerical/empirical benchmarks are outside Lean."
+  scope: "Lean 4 + Mathlib formalization whose Solution.lean and supporting OptionPricingMSARJ proof library prove all 65 compared structural theorems (65 of 72 tracked atomic statements; 226 declarations explicitly listed in OptionPricingMSARJ/Verify.lean) with zero sorry, zero native_decide, and standard axioms only. Comparator checks Solution.lean against Challenge.lean (which intentionally holds 65 sorry specification placeholders) per comparator.json; Palomar submission is pending. Pathwise Volterra/CIR SDE existence, singular-control asymptotics, outward-rounded interval error bounds, and numerical/empirical benchmarks are outside Lean."
   sorry_count: 0
   sorry_in_definitions: 0
   axioms: ["propext", "Quot.sound", "Classical.choice"]
@@ -154,23 +154,23 @@ automation:
     - method: agent
       models: []
       framework: "AI systems"
-      tool_setup: "Human-directed automated research and Lean 4 formalization workflow using AI systems paired with the Lean 4 kernel (lake build, OptionPricingMSARJ/Verify.lean, OptionPricingMSARJ/Sanity.lean) and Palomar Comparator; individual AI model versions and session logs are unrecorded in this archive."
+      tool_setup: "Human-directed automated research and Lean 4 formalization workflow using AI systems paired with local Lean 4 kernel checking (lake build, OptionPricingMSARJ/Verify.lean, OptionPricingMSARJ/Sanity.lean) and Comparator configuration for Palomar submission; individual AI model versions and session logs are unrecorded in this archive."
       cost:
         wall_time: "not tracked"
         spend_usd: "not tracked"
         hardware: "not tracked"
-      prompting_notes: "The human author selected the problem scope, built and operated the automated workflow, and curated the repository; automated AI systems carried out mathematical discovery, proof drafting, Lean 4 formalization, and statement-fidelity checks, while mechanical verification was performed by the Lean 4 kernel and Palomar Comparator."
+      prompting_notes: "The human author selected the problem scope, built and operated the automated workflow, and curated the repository; automated AI systems carried out mathematical discovery, proof drafting, Lean 4 formalization, and statement-fidelity checks, while local mechanical proof checking was performed by the Lean 4 kernel and Palomar Comparator verification takes place in the Palomar submission pipeline."
   spend_usd: "not tracked"
-  notes: "Generated and checked by AI systems. Role split: the human author defined the problem scope, operated the automated workflow, and curated the repository without manually authoring or refereeing the proofs; automated AI systems handled mathematical discovery, Lean 4 formalization, and statement-fidelity checks, while the Lean 4 kernel (lake build, OptionPricingMSARJ/Verify.lean axiom checks, and OptionPricingMSARJ/Sanity.lean witness checks) and Palomar Comparator performed mechanical proof checking. Specific AI model names, versions, and prompt transcripts are unrecorded in this repository (models: []). No human mathematician has yet refereed the proof."
+  notes: "Generated and checked by AI systems. Role split: the human author defined the problem scope, operated the automated workflow, and curated the repository without manually authoring or refereeing the proofs; automated AI systems handled mathematical discovery, Lean 4 formalization, and statement-fidelity checks, while the Lean 4 kernel (lake build, OptionPricingMSARJ/Verify.lean axiom checks, and OptionPricingMSARJ/Sanity.lean witness checks) performed local mechanical proof checking; Palomar Comparator verification takes place upon submission to the Palomar Registry (no completed Palomar mechanical report is pinned in this repository). Specific AI model names, versions, and prompt transcripts are unrecorded in this repository (models: []). No human mathematician has yet refereed the proof."
 
 fidelity:
-  divergences: "65 of 72 tracked atomic statements in Table 8 of the companion preprint (including Section 3.3 finite COS-sum accumulator differentiation C65 / Lemma 3.37) are formalized at exact mathematical fidelity in pure-kernel Lean 4. Seven companion-paper propositions (E1-E7 in Table 8) remain outside Lean: pathwise Volterra/CIR SDE existence and Feynman-Kac representation (Proposition 2.6, written proof citing Abi Jaber & El Euch 2019), singular-control kappa_tc^(1/3) no-trade-band asymptotics (Proposition 3.42, written motivation citing Whalley & Wilmott 1997 / Kallsen & Muhle-Karbe 2015), outward-rounded 2D mpmath.iv kernel error bounds (Proposition 3.16), and numerical COS/Romberg/Gauss-Laguerre/Monte Carlo empirical benchmarks (Propositions 3.23, 3.24, 3.43, 4.1, deterministic Python certificates)."
+  divergences: "65 of 72 tracked atomic statements in Table 8 of the companion preprint (including Section 3.3 finite COS-sum accumulator differentiation C65 / Lemma 3.37) are formalized at exact mathematical fidelity in pure-kernel Lean 4. Seven companion-paper propositions (E1-E7 in Table 8) remain outside Lean: pathwise Volterra/CIR SDE existence and Feynman-Kac representation (Proposition 2.6, written proof citing Abi Jaber & El Euch 2019), singular-control kappa_tc^(1/3) no-trade-band asymptotics (Proposition 3.42, written motivation citing Whalley & Wilmott 1997 / Kallsen & Muhle-Karbe 2015), outward-rounded 2D mpmath.iv kernel error bounds (Proposition 3.16), and numerical COS/Romberg/Gauss-Laguerre/Monte Carlo empirical benchmarks (Propositions 3.23, 3.24, 3.43, 4.1); the external Python computations for E3-E7 are reported in the companion materials, whose scripts and receipts are absent from this standalone package and cannot be independently confirmed from this record."
 
 review:
   status: agent-reviewed
   reviewers:
-    - "AI systems (automated statement-fidelity assessment and mechanical verification)"
-  notes: "An automated statement-fidelity assessment recorded in OptionPricingMSARJ/fidelity.json documents the 65 formal Lean theorem statements mapped against their informal mathematical statements, together with non-vacuity witness references and domain/quantifier signoffs; because this public archive omits model, harness, and session provenance, readers should treat these records as statement-fidelity and theorem-mapping documentation rather than independent third-party review. Mechanical checks were run via OptionPricingMSARJ/Verify.lean (226/226 declarations, zero sorry in the proof library with 65 intentional Challenge.lean placeholders, zero native_decide, standard axioms only), OptionPricingMSARJ/Sanity.lean (191 sanity theorems: 65 kernel-matched non-vacuity witnesses + 126 definition tests covering 63/63 definitions), and a local Palomar Comparator run covering 65/65 compared theorems; independent Palomar registry replay is pending submission. Generated and checked by AI systems. No human mathematician has yet refereed the proof."
+    - "AI systems (automated statement-fidelity assessment)"
+  notes: "An automated statement-fidelity assessment recorded in OptionPricingMSARJ/fidelity.json documents the 65 formal Lean theorem statements mapped against their informal mathematical statements, together with non-vacuity witness references and domain/quantifier signoffs; because this public archive omits model, harness, and session provenance, readers should treat these records as statement-fidelity and theorem-mapping documentation rather than independent third-party review. Local mechanical checks were run via OptionPricingMSARJ/Verify.lean (226 explicitly listed declarations), OptionPricingMSARJ/Sanity.lean (191 sanity theorems: 65 kernel-matched non-vacuity witnesses + 126 definition tests covering 63/63 definitions), and local specification comparison; Solution.lean and the OptionPricingMSARJ proof library use zero sorry, zero native_decide, and standard axioms only, while Challenge.lean intentionally holds 65 sorry specification placeholders checked against Solution.lean by Comparator per comparator.json. Palomar submission and Comparator replay in the Palomar submission pipeline are pending. Generated and checked by AI systems. No human mathematician has yet refereed the proof."
 
 alignment:
   namespace: "OptionPricingMSARJ"

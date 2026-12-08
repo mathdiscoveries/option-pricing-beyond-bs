@@ -6,7 +6,7 @@
     }
   ],
   "title": "Multi-Scale Affine Rough-Jump Option Pricing and Minimum-Variance Hedging",
-  "description": "Lean 4 + Mathlib formalization (option-pricing-beyond-bs; 65 compared theorems, 226 library declarations, zero sorry in the proof library with 65 intentional Challenge.lean placeholders, zero native_decide, standard axioms only). Generated and checked by AI systems. No human mathematician has yet refereed the proof.",
+  "description": "Lean 4 + Mathlib formalization (option-pricing-beyond-bs; 65 compared theorems, 226 declarations explicitly listed in OptionPricingMSARJ/Verify.lean; Solution.lean and the OptionPricingMSARJ proof library use zero sorry, zero native_decide, and standard axioms only, while Challenge.lean intentionally holds 65 sorry placeholders checked against Solution.lean by Comparator). Generated and checked by AI systems. No human mathematician has yet refereed the proof.",
   "upload_type": "software",
   "access_right": "open",
   "license": "apache-2.0",

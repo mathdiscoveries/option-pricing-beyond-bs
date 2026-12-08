@@ -4,7 +4,7 @@ Unconditional pure-kernel Lean 4 (`v4.35.0` + Mathlib `v4.35.0`) formalization o
 
 **Provenance & Review Status:** Generated and checked by AI systems. **No human mathematician has yet refereed the proof.**
 
-Every declaration in the `OptionPricingMSARJ` proof library is proved from first principles with **zero `sorry` in the proof library** (the separate [../Challenge.lean](../Challenge.lean) contains 65 intentional `sorry` placeholders), **zero `admit`**, **zero custom axioms**, **zero `opaque`/`unsafe`/`implemented_by`/`extern`**, and **zero `native_decide`** (`allow_native_decide: false`; `Lean.ofReduceBool` and `Lean.trustCompiler` absent; 100% of public declarations audited in [Verify.lean](Verify.lean) depend on at most `{propext, Classical.choice, Quot.sound}`).
+Every declaration in `Solution.lean` and the `OptionPricingMSARJ` proof library is proved from first principles with **zero `sorry`**, **zero `admit`**, **zero custom axioms**, **zero `opaque`/`unsafe`/`implemented_by`/`extern`**, and **zero `native_decide`** (`allow_native_decide: false`; `Lean.ofReduceBool` and `Lean.trustCompiler` absent; all `226` declarations explicitly listed in [Verify.lean](Verify.lean) depend on at most `{propext, Classical.choice, Quot.sound}`). The separate specification [../Challenge.lean](../Challenge.lean) intentionally contains 65 `sorry` placeholders checked against `Solution.lean` by Comparator per `comparator.json`.
 
 ## File Layout & Formalized Results
 
@@ -44,7 +44,7 @@ Every declaration in the `OptionPricingMSARJ` proof library is proved from first
 
 6. **[Sanity.lean](Sanity.lean) (191 theorems):** Kernel-bound non-vacuity witnesses (`65/65`) for all 65 compared theorems in [../Challenge.lean](../Challenge.lean) plus `126` affirmative and negative tests covering 100% (`63/63`) of public definitions and structures.
 
-7. **[Verify.lean](Verify.lean):** Kernel `#check @...` and `#print axioms ...` audit covering **100%** (`226` of `226` = `63 + 25 + 40 + 33 + 32 + 33`) of public declarations across `OptionPricingMSARJ` (`axioms.out`: all `226/226` depend on `{propext, Classical.choice, Quot.sound}` only).
+7. **[Verify.lean](Verify.lean):** Kernel `#check @...` and `#print axioms ...` audit covering all `226` declarations explicitly listed in `Verify.lean` (`63 + 25 + 40 + 33 + 32 + 33` across `OptionPricingMSARJ`; `axioms.out`: all `226` depend on `{propext, Classical.choice, Quot.sound}` only).
 
 ## Build and Verification
 
