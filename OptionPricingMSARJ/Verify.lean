@@ -10,11 +10,13 @@ public import OptionPricingMSARJ
 /-!
 # Kernel Type and Axiom Verification Audit for `OptionPricingMSARJ`
 
-Verifies via `#check` and `#print axioms` that **100%** (226/226) of public structures,
-definitions, and theorems across all five modules of `OptionPricingMSARJ` (`Basic`, `KernelLift`,
-`RiccatiMartingale`, `MinVarianceDelta`, `StaticNoArbitrage`) compile cleanly and depend
-ONLY on Lean 4's three standard axioms (`propext`, `Classical.choice`, `Quot.sound`) —
-NEVER `sorryAx`, `Lean.ofReduceBool`, `Lean.trustCompiler`, or any custom axiom.
+Verifies via `#check` and `#print axioms` that all `226` explicitly listed declarations
+(explicitly authored structures, definitions, and theorems across `Defs`, `Basic`, `KernelLift`,
+`RiccatiMartingale`, `MinVarianceDelta`, and `StaticNoArbitrage`; compiler-generated structure
+projections such as `IETState.A`, `IETState.W`, `IETState.φ`, and `IETState.ψ` are not separately
+queried here) compile cleanly and depend ONLY on Lean 4's three standard axioms (`propext`,
+`Classical.choice`, `Quot.sound`) — NEVER `sorryAx`, `Lean.ofReduceBool`, `Lean.trustCompiler`,
+or any custom axiom.
 -/
 
 -- 1. Foundational Real/Complex Helpers & Grid Specifications (`Basic.lean`, 28 declarations)

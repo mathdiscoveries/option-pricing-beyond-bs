@@ -1300,7 +1300,7 @@
   "spec_file": "Challenge.lean",
   "sanity_file": "OptionPricingMSARJ/Sanity.lean",
   "source_files": 9,
-  "sources_sha256": "bc397c2edd822b88ba2eb417452b9af91be9b94b3833324e9f7def4178cbb13f",
+  "sources_sha256": "489bc15197b38ef1058babb464152c58fe7e38006b97233e293528d9a2f1cd78",
   "per_file_sha256": {
     "OptionPricingMSARJ.lean": "40689ec4f08c19f8f7467b0c1d12ec0519aab1d062135e7cba8009b427d5c294",
     "OptionPricingMSARJ/Basic.lean": "3ed9f012bc1e22311962f05515ae6e1f215ed8d13e244b7a8e8db85bdf5b90e6",
@@ -1309,18 +1309,18 @@
     "OptionPricingMSARJ/MinVarianceDelta.lean": "13efa7b0f2e3e2396215a7dc244770f562987dd5643222cf84d2afcb635eca48",
     "OptionPricingMSARJ/RiccatiMartingale.lean": "2c3048d8d1fa67c68af523e241fcc48d1e95517de0dcd69cd17d54dcc61145b7",
     "OptionPricingMSARJ/Sanity.lean": "9eb88147a181096a21a367feb8ceeb2a2ecc15e966980497353e967e91237e08",
-    "OptionPricingMSARJ/StaticNoArbitrage.lean": "319ce3a03c39efdd9d2dca6cfbe6f8e86c47dfc08ea03d02976e7172667eea1b",
-    "OptionPricingMSARJ/Verify.lean": "ad1793d2ab40211ffcaaaa2869edf97a9426769b85b4973c9fb20e375d5f9ea9"
+    "OptionPricingMSARJ/StaticNoArbitrage.lean": "cf8aeab83033ad25b1fe3f83f545f78009aaab3a23a51d0ba0792b38205cf15f",
+    "OptionPricingMSARJ/Verify.lean": "571a66de5f17f30906f5d20e64db88e53bb478f74903f6ac7e8361e71b7ec3d0"
   },
   "inputs_sha256": {
-    "OptionPricingMSARJ/Verify.lean": "ad1793d2ab40211ffcaaaa2869edf97a9426769b85b4973c9fb20e375d5f9ea9",
+    "OptionPricingMSARJ/Verify.lean": "571a66de5f17f30906f5d20e64db88e53bb478f74903f6ac7e8361e71b7ec3d0",
     "OptionPricingMSARJ.lean": "40689ec4f08c19f8f7467b0c1d12ec0519aab1d062135e7cba8009b427d5c294",
     "OptionPricingMSARJ/Basic.lean": "3ed9f012bc1e22311962f05515ae6e1f215ed8d13e244b7a8e8db85bdf5b90e6",
     "OptionPricingMSARJ/Defs.lean": "0f38d9e2f2afe188286048d001edc931563971da1ee39f50a65d1ebbc81ff889",
     "OptionPricingMSARJ/KernelLift.lean": "079b5e309493b93ebb9731d791fd7a6934eadc041cf32b856779c7ef95c1ef86",
     "OptionPricingMSARJ/MinVarianceDelta.lean": "13efa7b0f2e3e2396215a7dc244770f562987dd5643222cf84d2afcb635eca48",
     "OptionPricingMSARJ/RiccatiMartingale.lean": "2c3048d8d1fa67c68af523e241fcc48d1e95517de0dcd69cd17d54dcc61145b7",
-    "OptionPricingMSARJ/StaticNoArbitrage.lean": "319ce3a03c39efdd9d2dca6cfbe6f8e86c47dfc08ea03d02976e7172667eea1b",
+    "OptionPricingMSARJ/StaticNoArbitrage.lean": "cf8aeab83033ad25b1fe3f83f545f78009aaab3a23a51d0ba0792b38205cf15f",
     "lean-toolchain": "ca5f1f601d34c49079e38d7e7041eb0f2a9c227fbc1df0f404820069a052330c",
     "lake-manifest.json": "8c80d4af54c1048006bc8837c4f7a9f804cc1fccd7b0b1a24b5821848eb7306e"
   },

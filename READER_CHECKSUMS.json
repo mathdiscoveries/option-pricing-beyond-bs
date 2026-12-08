@@ -22,15 +22,15 @@
       "path": "OptionPricingMSARJ/fidelity.json",
       "source_sha256": "ff895e9ddcd746039d0bfca86a7138357de1ce442493849666532638ea8ecf9d",
       "source_lines": 1425,
-      "reader_sha256": "e84495d57b0bbec933d50d772b94fca5a7cac45485ff8ab541660540ae73fd3c",
+      "reader_sha256": "31c1438a6c4a79626d3c3c941cd405e0af32c497462c27c3193b2f037d0cdd83",
       "reader_lines": 1234,
       "summary": "standalone reader metadata export; shipped source digests recomputed"
     },
     {
       "path": "OptionPricingMSARJ/receipt.json",
-      "source_sha256": "6de8c3e1b537f88d1d7263faebacb713dfcacec06d3bb5a0995addc1877c9592",
-      "source_lines": 6888,
-      "reader_sha256": "1e5079d3aec19687b01ed54a5215180374e027fcdde45ac2c10f72860e1bc4d8",
+      "source_sha256": "7b64eb0866f7003aa6c20137977adaf5ee93be275a13ae5678826387e90a841e",
+      "source_lines": 6889,
+      "reader_sha256": "61f3e7f95d41939aec31540c752c6991dbde28be0b66ac4c3a18b976b4d318a7",
       "reader_lines": 6860,
       "summary": "standalone reader metadata export"
     },

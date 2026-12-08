@@ -41,17 +41,24 @@ Pure-kernel Lean 4 formalization of:
       a.s., $C(K, T_1) \le C(K, T_2)$ — proved directly via `MeasureTheory.setIntegral_condExp`,
       together with the forward-normalized moneyness form and discrete Markov kernel form.
 
-2. **Gatheral–Jacquier (2014) SSVI Static-Arbitrage Sufficiency Theorems over `ℝ`:**
+2. **Gatheral–Jacquier (2014) SSVI Derivative, Wing-Slope, and Durrleman Density Components over `ℝ`:**
    - Exact first and second log-moneyness derivatives of $w(k; \theta, \varphi, \rho)$
-     (`ssviTotalVar_hasDerivAt`, `ssviTotalVarDeriv_hasDerivAt`, `ssviTotalVarSecondDeriv_pos`),
-   - **Theorem 4.1 (Calendar-Spread Sufficiency, `ssvi_thm41_calendar_deriv_nonneg`):**
+     (`ssviTotalVar_hasDerivAt`, `ssviTotalVarDeriv_hasDerivAt`, plus library strict-convexity
+     theorem `ssviTotalVarSecondDeriv_pos` under $\theta > 0, \varphi > 0$),
+   - **Theorem 4.1 (Pointwise $\theta$-Derivative Non-Negativity Component,
+     `ssvi_thm41_calendar_deriv_nonneg`, `ssvi_thm41_calendar_hasDerivAt_nonneg`):**
      Under $|\rho| < 1$ and $0 \le r$ with $\rho^2 r \le 1 + \sqrt{1 - \rho^2}$,
-     $\partial_\theta w(k, \theta) \ge 0$ for all $k \in \mathbb{R}$,
-   - **Theorem 4.2 (Butterfly-Arbitrage Sufficiency & Durrleman Density Positivity,
+     $\partial_\theta w(k, \theta) \ge 0$ for all $k \in \mathbb{R}$ (full surface-level calendar
+     monotonicity over maturity additionally requires $\theta(T)$ non-decreasing in maturity $T$),
+   - **Theorem 4.2 (Wing-Slope Bound & Pointwise Durrleman Density Positivity,
      `ssvi_wing_slope_bound`, `ssvi_thm42_durrleman_pos`):**
-     Under $\theta > 0, \varphi > 0, |\rho| < 1$, $\theta\varphi(1 + |\rho|) \le 4$, and
-     $\theta\varphi^2(1 + |\rho|) \le 4$, the Durrleman density function satisfies
-     $g(k) > 0$ strictly for every $k \in \mathbb{R}$!
+     Under $\theta > 0, \varphi > 0, |\rho| < 1$, the hypothesis $\theta\varphi(1 + |\rho|) < 4$
+     yields $|w'(k)| < 2$ (`ssvi_wing_slope_bound`), while the weak parameter inequalities
+     $\theta\varphi(1 + |\rho|) \le 4$ and $\theta\varphi^2(1 + |\rho|) \le 4$ yield pointwise
+     Durrleman density positivity $g(k) > 0$ for every $k \in \mathbb{R}$
+     (`ssvi_thm42_durrleman_pos`; full absence of butterfly arbitrage additionally requires the
+     separate option-price right-tail limit $d_+ \to -\infty$, for which Gatheral–Jacquier
+     Theorem 4.2 assumes the sufficient strict condition $\theta\varphi(1 + |\rho|) < 4$).
 -/
 
 @[expose] public section
