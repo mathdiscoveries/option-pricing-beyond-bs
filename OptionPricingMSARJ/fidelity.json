@@ -2,7 +2,7 @@
   "schema_version": 2,
   "target": "OptionPricingMSARJ",
   "spec_module": "Challenge",
-  "sources_sha256": "489bc15197b38ef1058babb464152c58fe7e38006b97233e293528d9a2f1cd78",
+  "sources_sha256": "76843963bb1bfbdd447fd104a4ba6525ca4ae569e2d8c547e62e848153e1edfe",
   "external_hypotheses": [],
   "claims": [
     {

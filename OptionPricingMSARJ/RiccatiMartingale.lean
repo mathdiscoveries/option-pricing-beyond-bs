@@ -211,8 +211,9 @@ theorem y_basis_ito_drift_zero {K : ℕ} (c lam Y ψ dψ : Fin K → ℂ)
 
 /-- **Algebraic $Y$-Basis Itô Drift Cancellation (`MS-ARJ-DE` Extension):** Identical algebraic
 $Y$-basis drift cancellation holds over `ℂ` for the totalized double-exponential expressions for
-every $K \in \mathbb{N}$ (interpretable as stochastic martingale drift coefficients on the
-convergent strip where the downward and upward jump-transform denominators are nonzero). -/
+every $K \in \mathbb{N}$ (interpretable as genuine jump-expectation / stochastic martingale drift
+coefficients on the probabilistic convergence strip $\mu_J > 0$, $0 < \mu_{J,\mathrm{up}} < 1$, and
+$-1 / \mu_{J,\mathrm{up}} < \operatorname{Im}(u) < 1 / \mu_J$). -/
 theorem y_basis_ito_drift_zero_DE {K : ℕ} (c lam Y ψ dψ : Fin K → ℂ)
     (vBase Vfast Dfast dDfast dphi lamV μJ lamVUp μJUp ρ ν κ θ γFast u : ℂ)
     (hdψ : ∀ j : Fin K, dψ j = riccatiRHS_rough_DE c lam lamV μJ lamVUp μJUp ρ ν κ u ψ j)

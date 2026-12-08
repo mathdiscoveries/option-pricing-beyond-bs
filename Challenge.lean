@@ -202,8 +202,10 @@ noncomputable def kappaUp (μJUp : ℂ) : ℂ :=
   μJUp / (1 - μJUp)
 /-- Algebraic compensated upward-exponential jump Laplace exponent (`MS-ARJ-DE`):
 $\Psi_J^{\mathrm{up}}(u) = \frac{1}{1 - i u \mu_{J,\mathrm{up}}} - 1 - i u \kappa_{J,\mathrm{up}}$.
-Totalized on `ℂ`; coincides with the genuine jump characteristic exponent on the convergent strip
-where $1 - i u \mu_{J,\mathrm{up}} \ne 0$ and $1 - \mu_{J,\mathrm{up}} \ne 0$. -/
+Defined as a totalized rational expression on `ℂ` (`z / 0 = 0`); as a genuine compensated
+exponential-jump characteristic exponent, the underlying Laplace integral converges on the
+probabilistic strip $0 < \mu_{J,\mathrm{up}} < 1$ and $\operatorname{Im}(u) > -1 / \mu_{J,\mathrm{up}}$
+(nonzero denominators alone define the rational extension, not integrability). -/
 noncomputable def psiJumpUp (μJUp u : ℂ) : ℂ :=
   1 / (1 - Complex.I * u * μJUp) - 1 - Complex.I * u * kappaUp μJUp
 /-- Scalar Riccati coefficient $\alpha_0(u)$ for one-sided crash-jump `MS-ARJ`. -/
@@ -398,8 +400,9 @@ theorem y_basis_ito_drift_zero {K : ℕ} (c lam Y ψ dψ : Fin K → ℂ)
   sorry
 /-- **Theorem 1.2(a) (`MS-ARJ-DE` Extension):** Identical algebraic $Y$-basis drift cancellation
 holds over `ℂ` for the totalized double-exponential expressions for every $K \in \mathbb{N}$
-(interpretable as stochastic martingale drift coefficients on the convergent strip where the
-downward and upward jump-transform denominators are nonzero). -/
+(interpretable as genuine jump-expectation / stochastic martingale drift coefficients on the
+probabilistic convergence strip $\mu_J > 0$, $0 < \mu_{J,\mathrm{up}} < 1$, and
+$-1 / \mu_{J,\mathrm{up}} < \operatorname{Im}(u) < 1 / \mu_J$). -/
 theorem y_basis_ito_drift_zero_DE {K : ℕ} (c lam Y ψ dψ : Fin K → ℂ)
     (vBase Vfast Dfast dDfast dphi lamV μJ lamVUp μJUp ρ ν κ θ γFast u : ℂ)
     (hdψ : ∀ j : Fin K, dψ j = riccatiRHS_rough_DE c lam lamV μJ lamVUp μJUp ρ ν κ u ψ j)

@@ -120,8 +120,10 @@ noncomputable def kappaUp (μJUp : ℂ) : ℂ :=
 
 /-- Algebraic compensated upward-exponential jump Laplace exponent (`MS-ARJ-DE`):
 $\Psi_J^{\mathrm{up}}(u) = \frac{1}{1 - i u \mu_{J,\mathrm{up}}} - 1 - i u \kappa_{J,\mathrm{up}}$.
-Totalized on `ℂ`; coincides with the genuine jump characteristic exponent on the convergent strip
-where $1 - i u \mu_{J,\mathrm{up}} \ne 0$ and $1 - \mu_{J,\mathrm{up}} \ne 0$. -/
+Defined as a totalized rational expression on `ℂ` (`z / 0 = 0`); as a genuine compensated
+exponential-jump characteristic exponent, the underlying Laplace integral converges on the
+probabilistic strip $0 < \mu_{J,\mathrm{up}} < 1$ and $\operatorname{Im}(u) > -1 / \mu_{J,\mathrm{up}}$
+(nonzero denominators alone define the rational extension, not integrability). -/
 noncomputable def psiJumpUp (μJUp u : ℂ) : ℂ :=
   1 / (1 - Complex.I * u * μJUp) - 1 - Complex.I * u * kappaUp μJUp
 
