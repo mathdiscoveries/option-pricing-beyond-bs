@@ -445,8 +445,10 @@ theorem ssviTotalVar_hasDerivAt (k θ φ ρ : ℝ) (hρ : |ρ| < 1) :
   rw [heq_deriv]
   exact hfull
 
-/-- Exact second derivative of SSVI total implied variance w.r.t. log-moneyness $k$, and strict
-convexity $w''(k) > 0$. -/
+/-- Exact closed-form second derivative identity for SSVI total implied variance w.r.t.
+log-moneyness $k$ for $|\rho| < 1$ (strict convexity $w''(k) > 0$ additionally requires
+$\theta > 0$ and $\varphi > 0$, proved separately in `ssviTotalVarSecondDeriv_pos`, which is not
+selected in `comparator.json`). -/
 theorem ssviTotalVarDeriv_hasDerivAt (k θ φ ρ : ℝ) (hρ : |ρ| < 1) :
     HasDerivAt (fun x : ℝ => ssviTotalVarDeriv x θ φ ρ) (ssviTotalVarSecondDeriv k θ φ ρ) k := by
   have hrad_pos : 0 < ssviRad k φ ρ := ssviRad_pos k φ ρ hρ
@@ -704,12 +706,15 @@ theorem ssvi_wing_slope_bound (k : ℝ) {θ φ ρ : ℝ}
   rw [abs_mul, abs_of_pos hcoeff]
   nlinarith
 
-/-- **Gatheral–Jacquier (2014) Theorem 4.2 (Exact Butterfly-Arbitrage Sufficiency / Durrleman
-Density Positivity):**
+/-- **Gatheral–Jacquier (2014) Theorem 4.2 (Pointwise Durrleman Density Positivity):**
 Under $\theta > 0$, $\varphi > 0$, $|\rho| < 1$, $\theta \varphi (1 + |\rho|) \le 4$, and
 $\theta \varphi^2 (1 + |\rho|) \le 4$, the Durrleman density function satisfies
 $$g(k) \ge \frac{1}{4\,\mathrm{rad}^2} + \frac{\theta\varphi^2 (1 - \rho^2)}{4\,\mathrm{rad}^3} > 0$$
-strictly for **every** log-moneyness $k \in \mathbb{R}$. -/
+strictly for **every** log-moneyness $k \in \mathbb{R}$. Note that this theorem proves pointwise
+Durrleman positivity even at the boundary $\theta \varphi (1 + |\rho|) = 4$; full
+butterfly-arbitrage sufficiency in Gatheral–Jacquier Theorem 4.2 additionally requires the strict
+first inequality $\theta \varphi (1 + |\rho|) < 4$ (paired with `ssvi_wing_slope_bound`) so that
+the Black–Scholes option-price right-tail limit $d_+ \to -\infty$ holds. -/
 theorem ssvi_thm42_durrleman_pos (k : ℝ) {θ φ ρ : ℝ}
     (hθ : 0 < θ) (hφ : 0 < φ) (hρ : |ρ| < 1)
     (hlin : θ * φ * (1 + |ρ|) ≤ 4) (hquad : θ * φ ^ 2 * (1 + |ρ|) ≤ 4) :

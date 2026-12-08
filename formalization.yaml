@@ -52,7 +52,7 @@ sources:
     location: "Quantitative Finance 14(1) (2014), 59-71 (Theorem 4.1, Theorem 4.2)"
     relationship: independently-proves
     author_endorsement: not-contacted
-    note: "Independently proves SSVI calendar-spread monotonicity sufficiency (Theorem 4.1) and butterfly-arbitrage Durrleman density positivity (Theorem 4.2) in Lean 4."
+    note: "This formalization independently proves in Lean 4 Gatheral and Jacquier's (2014) SSVI calendar-spread monotonicity sufficiency (Theorem 4.1) and pointwise Durrleman density positivity (part of Theorem 4.2; full butterfly-arbitrage sufficiency additionally requires the strict wing bound theta * phi * (1 + |rho|) < 4, proved in ssvi_wing_slope_bound)."
   - title: "A Closed-Form Solution for Options with Stochastic Volatility with Applications to Bond and Currency Options"
     authors:
       - "Steven L. Heston"
@@ -170,7 +170,7 @@ review:
   status: agent-reviewed
   reviewers:
     - "AI systems (automated statement-fidelity assessment)"
-  notes: "An automated statement-fidelity assessment recorded in OptionPricingMSARJ/fidelity.json documents the 65 formal Lean theorem statements mapped against their informal mathematical statements, together with non-vacuity witness references and domain/quantifier signoffs; because this public archive omits model, harness, and session provenance, readers should treat these records as statement-fidelity and theorem-mapping documentation rather than independent third-party review. Local mechanical checks were run via OptionPricingMSARJ/Verify.lean (226 explicitly listed declarations), OptionPricingMSARJ/Sanity.lean (191 sanity theorems: 65 kernel-matched non-vacuity witnesses + 126 definition tests covering 63/63 definitions), and local specification comparison; Solution.lean and the OptionPricingMSARJ proof library use zero sorry, zero native_decide, and standard axioms only, while Challenge.lean intentionally holds 65 sorry specification placeholders checked against Solution.lean by Comparator per comparator.json. Palomar submission and Comparator replay in the Palomar submission pipeline are pending. Generated and checked by AI systems. No human mathematician has yet refereed the proof."
+  notes: "An automated statement-fidelity assessment recorded in OptionPricingMSARJ/fidelity.json documents the 65 formal Lean theorem statements mapped against their informal mathematical statements, together with non-vacuity witness references and domain/quantifier signoffs; because this public archive omits model, harness, and session provenance, readers should treat these records as statement-fidelity and theorem-mapping documentation rather than independent third-party review. Local mechanical checks were run via OptionPricingMSARJ/Verify.lean (226 explicitly listed declarations), OptionPricingMSARJ/Sanity.lean (191 sanity theorems: 65 kernel-matched non-vacuity witnesses + 126 definition tests covering all 63 primary specification definitions and structures in Defs.lean / Challenge.lean), and local specification comparison; Solution.lean and the OptionPricingMSARJ proof library use zero sorry, zero native_decide, and standard axioms only, while Challenge.lean intentionally holds 65 sorry specification placeholders checked against Solution.lean by Comparator per comparator.json. Palomar submission and Comparator replay in the Palomar submission pipeline are pending. Generated and checked by AI systems. No human mathematician has yet refereed the proof."
 
 alignment:
   namespace: "OptionPricingMSARJ"
@@ -302,6 +302,6 @@ alignment:
     - name: "ssvi_wing_slope_bound"
       informal: "Roger Lee wing-slope bound |w'(k)| < 2 uniformly on R under theta * phi * (1 + |rho|) < 4."
     - name: "ssvi_thm42_durrleman_pos"
-      informal: "Gatheral-Jacquier (2014) Theorem 4.2: strict positivity g(k) > 0 of the Durrleman butterfly density for all k in R when theta > 0, phi > 0, |rho| < 1, theta * phi * (1 + |rho|) <= 4, and theta * phi^2 * (1 + |rho|) <= 4."
+      informal: "Gatheral-Jacquier (2014) Theorem 4.2 (pointwise Durrleman density positivity): strict positivity g(k) > 0 of the Durrleman density for all k in R when theta > 0, phi > 0, |rho| < 1, theta * phi * (1 + |rho|) <= 4, and theta * phi^2 * (1 + |rho|) <= 4 (full butterfly-arbitrage sufficiency additionally requires strict theta * phi * (1 + |rho|) < 4 for the right-tail limit, paired with ssvi_wing_slope_bound)."
     - name: "cosSumPrice_single_solve_accumulators"
       informal: "Exact finite COS-sum factor differentiation: termwise Y_k partial derivatives of cosSumPrice sum over k to the single rough-factor W_m accumulator, and the V_fast partial derivative equals the single fast-factor D_fast accumulator."
