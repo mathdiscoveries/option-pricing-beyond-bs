@@ -690,8 +690,12 @@ theorem ssvi_thm41_calendar_hasDerivAt_nonneg (k θ : ℝ) {φ : ℝ → ℝ} {�
   have h2rad_pos : 0 < 2 * rad := by positivity
   exact nonneg_of_mul_nonneg_right (by linarith [hid, hnum_nn]) h2rad_pos
 
-/-- Roger Lee asymptotic wing-slope bound: under Gatheral–Jacquier Theorem 4.2 condition
-$\theta \varphi (1 + |\rho|) < 4$, we have $|w'(k)| < 2$ uniformly for all $k \in \mathbb{R}$. -/
+/-- SSVI-specific uniform wing-slope bound: under the strict Gatheral–Jacquier (2014) Theorem 4.2
+condition $\theta \varphi (1 + |\rho|) < 4$, we have $|w'(k)| < 2$ for every $k \in \mathbb{R}$.
+
+This model-specific derivative inequality is distinct from Roger Lee's (2004) general asymptotic
+moment-formula bound $\limsup_{|k| \to \infty} w(k)/|k| \le 2$, which it implies for SSVI under
+this condition. -/
 theorem ssvi_wing_slope_bound (k : ℝ) {θ φ ρ : ℝ}
     (hθ : 0 < θ) (hφ : 0 < φ) (hρ : |ρ| < 1) (hlin : θ * φ * (1 + |ρ|) < 4) :
     |ssviTotalVarDeriv k θ φ ρ| < 2 := by

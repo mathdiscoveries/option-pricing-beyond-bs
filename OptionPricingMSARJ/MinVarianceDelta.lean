@@ -30,7 +30,8 @@ exponential jump moments, affine factor vegas, and cube-root no-trade band for `
      $V \ne 0$, $1 + \lambda_v E_{J^2} \ne 0$);
    - `mv_delta_single_scale_deriv_V_zero`: exact partial derivative $\frac{\partial}{\partial V}\mathrm{mvDeltaRaw} \equiv 0$ ($V > 0$);
    - `mv_delta_single_scale_residual_form`: equivalence to the residual-jump form;
-   - `mv_delta_single_scale_heston_limit`: exact Heston ($\lambda_v = 0$) limit;
+   - `mv_delta_single_scale_heston_limit`: no-jump ($\lambda_v = 0$) hedge-ratio identity in
+     Heston form (algebraic, at fixed Greeks);
    - `mv_delta_constant_intensity_deriv_V`: exact contrast showing that constant jump intensity
      $\lambda_t \equiv \lambda_0$ breaks $V_t$-cancellation whenever the jump/diffusion hedge terms differ.
 3. **Exact Two-Scale Variance-Share Convex Combination, Scaling, & Bias Law:**
@@ -114,8 +115,10 @@ theorem mv_delta_single_scale_residual_form {F : ℝ} (hF : F ≠ 0)
   field_simp [hF, hden]
   ring
 
-/-- **Exact Heston ($\lambda_v = 0$) Limit (`mv_delta_single_scale_heston_limit`):**
-When $\lambda_v = 0$, $\Delta^{\mathrm{MV,rough}} = \partial_F C + \frac{\rho\nu}{F} \mathcal{V}^{\mathrm{rough}}$. -/
+/-- **No-Jump ($\lambda_v = 0$) Hedge-Ratio Identity, Heston Form (`mv_delta_single_scale_heston_limit`):**
+When $\lambda_v = 0$, $\Delta^{\mathrm{MV,rough}} = \partial_F C + \frac{\rho\nu}{F} \mathcal{V}^{\mathrm{rough}}$,
+the Heston-form minimum-variance hedge ratio. This is an algebraic hedge-ratio identity at fixed
+Greeks; it does not reduce multifactor rough-volatility dynamics to Heston dynamics. -/
 theorem mv_delta_single_scale_heston_limit (F CF vegaRough ρ ν EjC Ej2 : ℝ) :
     mvDeltaRough F CF vegaRough ρ ν 0 EjC Ej2 = CF + (ρ * ν / F) * vegaRough := by
   simp [mvDeltaRough]

@@ -84,6 +84,11 @@
       "identifier": "https://arxiv.org/abs/2609.08541",
       "relation": "references",
       "resource_type": "publication-preprint"
+    },
+    {
+      "identifier": "https://doi.org/10.1111/j.0960-1627.2004.00200.x",
+      "relation": "references",
+      "resource_type": "publication-article"
     }
   ],
   "notes": "Unrefereed AI-assisted Lean 4 formalization. No human mathematician has yet refereed the proof."

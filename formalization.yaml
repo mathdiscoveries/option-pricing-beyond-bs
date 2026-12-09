@@ -71,7 +71,7 @@ sources:
     location: "Journal of Political Economy 81(3) (1973), 637-654"
     relationship: background
     author_endorsement: not-contacted
-    note: "Constant-volatility benchmark recovered as an exact characteristic-exponent limit."
+    note: "Constant-volatility benchmark: its characteristic exponent solves the constant-term phi-ODE in the nu = 0, lambda_v = 0 specialization (an algebraic component identity, not recovery of the complete affine characteristic function)."
   - title: "Theory of Rational Option Pricing"
     authors:
       - "Robert C. Merton"
@@ -81,6 +81,15 @@ sources:
     relationship: background
     author_endorsement: not-contacted
     note: "Rational option pricing foundations for the Black-Scholes-Merton limit."
+  - title: "The Moment Formula for Implied Volatility at Extreme Strikes"
+    authors:
+      - "Roger W. Lee"
+    id: "https://doi.org/10.1111/j.0960-1627.2004.00200.x"
+    type: paper
+    location: "Mathematical Finance 14(3) (2004), 469-480"
+    relationship: background
+    author_endorsement: not-contacted
+    note: "Contextual contrast only: Lee's moment formula bounds the asymptotic wing slope limsup w(k)/|k| <= 2 of every arbitrage-free implied-variance smile. The SSVI-specific uniform derivative bound ssvi_wing_slope_bound is a different, model-specific statement and is not Lee's result."
   - title: "Jumps and Stochastic Volatility: Exchange Rate Processes Implicit in Deutsche Mark Options"
     authors:
       - "David S. Bates"
@@ -238,7 +247,7 @@ alignment:
     - name: "heston_riccati_exact_limit_via_rate"
       informal: "Setting K = 1, c_0 = 1, lambda_0 = kappa, kappa_model = 0, lambda_v = 0 recovers the exact Heston (1993) Riccati ODE."
     - name: "bsm_exact_char_exponent"
-      informal: "Under nu = 0, lambda_v = 0, and (kappa = 0 or theta = v_0), the exact Black-Scholes-Merton (1973) characteristic exponent solves the phi-ODE."
+      informal: "Under nu = 0, lambda_v = 0, and (kappa = 0 or theta = v_0), the exact Black-Scholes-Merton (1973) characteristic exponent solves the constant-term phi-ODE (a constant-term identity only, not recovery of the complete affine characteristic function)."
     - name: "bates_vp_riccati_exact_limit"
       informal: "Setting K = 1, c_0 = 1, lambda_0 = 0 recovers the exact variance-proportional exponential-mark Bates-SVJ-VP Riccati ODEs (distinct from the constant-intensity Gaussian-jump Bates (1996) benchmark)."
     - name: "mv_delta_single_scale_vt_independent"
@@ -250,7 +259,7 @@ alignment:
     - name: "mv_delta_single_scale_residual_form"
       informal: "Algebraic equivalence between mvDeltaRough and its residual-jump decomposition."
     - name: "mv_delta_single_scale_heston_limit"
-      informal: "At lambda_v = 0, mvDeltaRough reduces to the exact Heston minimum-variance hedge ratio."
+      informal: "At lambda_v = 0 (no jumps), mvDeltaRough equals the Heston-form hedge ratio C_F + (rho nu / F) vega_rough (an algebraic hedge-ratio identity at fixed Greeks, not a reduction of multifactor rough-volatility dynamics to Heston dynamics)."
     - name: "mv_delta_constant_intensity_deriv_V"
       informal: "Under state-independent jump intensity lambda_0, gives the exact closed-form V-derivative of mvDeltaConstIntensity for F != 0 and V + lambda_0 * E_{J^2} != 0."
     - name: "varShare_mem_Icc"
@@ -300,7 +309,7 @@ alignment:
     - name: "ssvi_thm41_calendar_hasDerivAt_nonneg"
       informal: "Gatheral-Jacquier (2014) Theorem 4.1 (pointwise theta-derivative component): exact theta-derivative of SSVI total implied variance w(k, theta) is non-negative for all k in R under the log-elasticity sufficiency bounds (full surface-level calendar monotonicity over maturity additionally requires theta(T) non-decreasing in maturity T)."
     - name: "ssvi_wing_slope_bound"
-      informal: "Roger Lee wing-slope bound |w'(k)| < 2 uniformly on R under the hypothesis theta * phi * (1 + |rho|) < 4."
+      informal: "SSVI-specific uniform derivative bound |w'(k)| < 2 for every k in R under the strict Gatheral-Jacquier Theorem 4.2 hypothesis theta * phi * (1 + |rho|) < 4 (a model-specific inequality, distinct from Lee's (2004) general asymptotic moment-formula bound)."
     - name: "ssvi_thm42_durrleman_pos"
       informal: "Gatheral-Jacquier (2014) Theorem 4.2 (pointwise Durrleman density positivity): strict positivity g(k) > 0 of the Durrleman density for all k in R when theta > 0, phi > 0, |rho| < 1, theta * phi * (1 + |rho|) <= 4, and theta * phi^2 * (1 + |rho|) <= 4 (does not formalize the separate option-price right-tail limit d_+ -> -infty needed for full absence of butterfly arbitrage, for which Gatheral-Jacquier Theorem 4.2 assumes the sufficient strict condition theta * phi * (1 + |rho|) < 4, used as a hypothesis in ssvi_wing_slope_bound)."
     - name: "cosSumPrice_single_solve_accumulators"

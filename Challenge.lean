@@ -530,10 +530,12 @@ theorem heston_riccati_exact_limit_via_rate (μJ ρ ν κ u D : ℂ) :
     let ψ : Fin 1 → ℂ := fun _ => D
     riccatiRHS_rough c lam 0 μJ ρ ν 0 u ψ 0 = hestonRiccatiRHS ρ ν κ u D := by
   sorry
-/-- **Theorem 1.2(c) — Exact Black–Scholes–Merton (1973) Characteristic Exponent:**
+/-- **Theorem 1.2(c) — Constant-Term $\phi$-ODE Identity for the Black–Scholes–Merton Characteristic Exponent:**
 Under $\nu = 0, \lambda_v = 0$ (with $\kappa = 0$ or $\theta = v_0$), the exact BSM characteristic
 exponent $\phi_{\mathrm{BSM}}(\tau; u) = -\frac{1}{2} v_0 (u^2 + i u)\tau$ solves the `MS-ARJ`
-$\phi$-ODE identically with $\phi_{\mathrm{BSM}}(0; u) = 0$. -/
+constant-term $\phi$-ODE identically with $\phi_{\mathrm{BSM}}(0; u) = 0$. This is an algebraic
+identity for the constant term only; it does not by itself recover the complete affine
+characteristic function, whose rough- and fast-factor contributions are separate. -/
 theorem bsm_exact_char_exponent {K : ℕ} (c : Fin K → ℂ)
     (v0 μJ ρ κ θ u τ : ℂ) (ψ : Fin K → ℂ) (hκθ : κ = 0 ∨ θ = v0) :
     HasDerivAt (fun t : ℂ => -(1 / 2 : ℂ) * v0 * (u ^ 2 + Complex.I * u) * t)
@@ -641,8 +643,10 @@ theorem mv_delta_single_scale_residual_form {F : ℝ} (hF : F ≠ 0)
     mvDeltaRough F CF vegaRough ρ ν lamV EjC Ej2 =
       CF + ((ρ * ν / F) * vegaRough + (lamV / F) * (EjC - CF * F * Ej2)) / (1 + lamV * Ej2) := by
   sorry
-/-- **Theorem 1.3(a) — Exact Heston ($\lambda_v = 0$) Limit:**
-When $\lambda_v = 0$, $\Delta^{\mathrm{MV,rough}} = \partial_F C + \frac{\rho\nu}{F} \mathcal{V}^{\mathrm{rough}}$. -/
+/-- **Theorem 1.3(a) — No-Jump ($\lambda_v = 0$) Hedge-Ratio Identity (Heston Form):**
+When $\lambda_v = 0$, $\Delta^{\mathrm{MV,rough}} = \partial_F C + \frac{\rho\nu}{F} \mathcal{V}^{\mathrm{rough}}$,
+the Heston-form minimum-variance hedge ratio. This is an algebraic hedge-ratio identity at fixed
+Greeks; it does not reduce multifactor rough-volatility dynamics to Heston dynamics. -/
 theorem mv_delta_single_scale_heston_limit (F CF vegaRough ρ ν EjC Ej2 : ℝ) :
     mvDeltaRough F CF vegaRough ρ ν 0 EjC Ej2 = CF + (ρ * ν / F) * vegaRough := by
   sorry
@@ -887,8 +891,12 @@ theorem ssvi_thm41_calendar_hasDerivAt_nonneg (k θ : ℝ) {φ : ℝ → ℝ} {�
         (ssviTotalVarThetaDeriv k θ (φ θ) φ' ρ) θ ∧
       0 ≤ ssviTotalVarThetaDeriv k θ (φ θ) φ' ρ := by
   sorry
-/-- Roger Lee asymptotic wing-slope bound: under Gatheral–Jacquier Theorem 4.2 condition
-$\theta \varphi (1 + |\rho|) < 4$, we have $|w'(k)| < 2$ uniformly for all $k \in \mathbb{R}$. -/
+/-- SSVI-specific uniform wing-slope bound: under the strict Gatheral–Jacquier (2014) Theorem 4.2
+condition $\theta \varphi (1 + |\rho|) < 4$, we have $|w'(k)| < 2$ for every $k \in \mathbb{R}$.
+
+This model-specific derivative inequality is distinct from Roger Lee's (2004) general asymptotic
+moment-formula bound $\limsup_{|k| \to \infty} w(k)/|k| \le 2$, which it implies for SSVI under
+this condition. -/
 theorem ssvi_wing_slope_bound (k : ℝ) {θ φ ρ : ℝ}
     (hθ : 0 < θ) (hφ : 0 < φ) (hρ : |ρ| < 1) (hlin : θ * φ * (1 + |ρ|) < 4) :
     |ssviTotalVarDeriv k θ φ ρ| < 2 := by

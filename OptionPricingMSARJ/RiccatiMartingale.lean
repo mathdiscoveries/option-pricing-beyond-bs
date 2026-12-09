@@ -40,8 +40,9 @@ and IET integrator properties for the Multi-Scale Affine Rough-Jump (`MS-ARJ`) f
    and $\exp(\phi^n) = 1$, with classical nonzero step denominators via `iet_step_martingale_denom_ne_zero`.
 4. **Exact Nested Limits:**
    Recovers exact **Heston (1993)** (`heston_riccati_exact_limit`,
-   `heston_riccati_exact_limit_via_rate`), **Black–Scholes–Merton (1973)**
-   (`bsm_riccati_phi_rhs_exact`, `bsm_exact_char_exponent`), and **Bates-SVJ-VP**
+   `heston_riccati_exact_limit_via_rate`), the **Black–Scholes–Merton (1973)** constant-term
+   $\phi$-ODE identity (`bsm_riccati_phi_rhs_exact`, `bsm_exact_char_exponent`; not a recovery
+   of the complete affine characteristic function), and **Bates-SVJ-VP**
    (`bates_vp_riccati_exact_limit`).
 5. **Split-Linear A-Stability of the IET Integrator:**
    Proves positivity of IET quadrature weights (`ietW1_pos`, `ietW2_pos`, `ietGamma_pos`),
@@ -573,10 +574,12 @@ theorem bsm_riccati_phi_rhs_exact {K : ℕ} (c : Fin K → ℂ)
   simp only [riccatiRHS_phi, riccatiF, alpha0, alpha1, alpha2]
   rcases hκθ with rfl | rfl <;> ring
 
-/-- **Exact Black–Scholes–Merton (1973) Characteristic Exponent:**
+/-- **Constant-Term $\phi$-ODE Identity for the Black–Scholes–Merton Characteristic Exponent:**
 Under $\nu = 0, \lambda_v = 0$ (with $\kappa = 0$ or $\theta = v_0$), the exact BSM characteristic
 exponent $\phi_{\mathrm{BSM}}(\tau; u) = -\frac{1}{2} v_0 (u^2 + i u)\tau$ solves the `MS-ARJ`
-$\phi$-ODE identically with $\phi_{\mathrm{BSM}}(0; u) = 0$. -/
+constant-term $\phi$-ODE identically with $\phi_{\mathrm{BSM}}(0; u) = 0$. This is an algebraic
+identity for the constant term only; it does not by itself recover the complete affine
+characteristic function, whose rough- and fast-factor contributions are separate. -/
 theorem bsm_exact_char_exponent {K : ℕ} (c : Fin K → ℂ)
     (v0 μJ ρ κ θ u τ : ℂ) (ψ : Fin K → ℂ) (hκθ : κ = 0 ∨ θ = v0) :
     HasDerivAt (fun t : ℂ => -(1 / 2 : ℂ) * v0 * (u ^ 2 + Complex.I * u) * t)
