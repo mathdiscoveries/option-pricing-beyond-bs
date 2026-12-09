@@ -20,42 +20,6 @@
       "dossier_sha256": "f80598815aeeda1fc9e8f667194a9fff2f32863c6ff71a2ccaa19f86149bd3b2"
     },
     {
-      "path": "OptionPricingMSARJ/Defs.lean",
-      "source_sha256": "5fb842829325f3b2c078294fd0aaee2f735487dc88b765f95758ad33c35c2d84",
-      "source_lines": 456,
-      "reader_sha256": "5fb842829325f3b2c078294fd0aaee2f735487dc88b765f95758ad33c35c2d84",
-      "reader_lines": 456,
-      "summary": "Comments edited after the companion dossier was built; Lean code unchanged.",
-      "dossier_sha256": "41ae97c98d6d5b925e6a62e845282ad8c4eea29c2b9ef5f5a497b48416289f9c"
-    },
-    {
-      "path": "OptionPricingMSARJ/MinVarianceDelta.lean",
-      "source_sha256": "0a08c86f8ae8fe6bc428783c432f79e23f78b6278ce14b3d968e1c8c2c3b0d3f",
-      "source_lines": 793,
-      "reader_sha256": "0a08c86f8ae8fe6bc428783c432f79e23f78b6278ce14b3d968e1c8c2c3b0d3f",
-      "reader_lines": 793,
-      "summary": "Comments edited after the companion dossier was built; Lean code unchanged.",
-      "dossier_sha256": "13efa7b0f2e3e2396215a7dc244770f562987dd5643222cf84d2afcb635eca48"
-    },
-    {
-      "path": "OptionPricingMSARJ/RiccatiMartingale.lean",
-      "source_sha256": "d7d3bd2e6533b238ffb72db6cf10bce0a021f571bacd0f9e6569c3835965f5b4",
-      "source_lines": 691,
-      "reader_sha256": "d7d3bd2e6533b238ffb72db6cf10bce0a021f571bacd0f9e6569c3835965f5b4",
-      "reader_lines": 691,
-      "summary": "Comments edited after the companion dossier was built; Lean code unchanged.",
-      "dossier_sha256": "518798ee5be292c2d811bdb23cde36ca5d24092399e3b9f730ae2ba066c38850"
-    },
-    {
-      "path": "OptionPricingMSARJ/StaticNoArbitrage.lean",
-      "source_sha256": "5ea9c22d672a04ee486033c90afffc83c3a2f2d0e4a4406bbd98fdb239e2e798",
-      "source_lines": 887,
-      "reader_sha256": "5ea9c22d672a04ee486033c90afffc83c3a2f2d0e4a4406bbd98fdb239e2e798",
-      "reader_lines": 887,
-      "summary": "Comments edited after the companion dossier was built; Lean code unchanged.",
-      "dossier_sha256": "787a9797b67b71a6b4527d764f80dba8f8d2e8b67c1e402b491d8fd418e5bd11"
-    },
-    {
       "path": "OptionPricingMSARJ/Verify.lean",
       "source_sha256": "571a66de5f17f30906f5d20e64db88e53bb478f74903f6ac7e8361e71b7ec3d0",
       "source_lines": 487,
