@@ -49,4 +49,4 @@ Full Palomar Comparator theorem-signature and transitive-definition comparison b
 
 Generated and checked by AI systems. No human mathematician has yet refereed the proof. Local Lean 4 kernel build, `OptionPricingMSARJ/Verify.lean` axiom checks, and local specification comparison recorded in `OptionPricingMSARJ/receipt.json` succeeded; submission to the Palomar Registry and Palomar Comparator workflow execution in the submission pipeline are pending.
 
-Note: Checksums printed in the paper or companion dossier identify the audited source files; `READER_CHECKSUMS.json` maps each modified file to the reader copy supplied here.
+Note: Checksums printed in the paper or companion dossier identify the audited source files as of that document's build. `READER_CHECKSUMS.json` maps each shipped file whose bytes differ from those digests to the copy supplied here: `source_sha256` records reader-copy edits, and `dossier_sha256` records Lean files whose comments changed after the dossier was built while their Lean code stayed identical. Verification receipts are reissued on each recertification, so their digests can differ from the printed ones.

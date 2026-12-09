@@ -488,7 +488,9 @@ theorem iet_step_martingale_denom_ne_zero {K : ℕ} (c lam : Fin K → ℝ)
 /-- **Theorem 1.2(b) — All-Steps Discrete IET Martingale Conservation:**
 For every step count $n \in \mathbb{N}$ and any graded step-size schedule `dt : ℕ → ℝ`,
 `ietRun` at $u = -i$ satisfies $\psi^n = 0, W^n = 0, A^n = 0, \phi^n = 0$, hence
-$\varphi(-i; T) = \exp(\phi^n) = 1$ identically. -/
+$\varphi(-i; T) = \exp(\phi^n) = 1$ identically (under Lean's totalized division with $1 + \mu_J \ne 0$;
+ordinary divided updates additionally need the stepwise non-vanishing Citardauq denominator of
+`iet_step_martingale_denom_ne_zero`). -/
 theorem iet_run_preserves_martingale {K : ℕ} (c lam : Fin K → ℝ)
     (vBase lamV ρ ν κ θ : ℂ) {μJ : ℂ} (hμ : 1 + μJ ≠ 0) (dt : ℕ → ℝ) (n : ℕ) :
     ietRun c lam vBase lamV μJ ρ ν κ θ (-Complex.I) dt n = ietZeroState K ∧
@@ -606,15 +608,17 @@ noncomputable def ntbHalfWidth (cNtb κTc F Γ : ℝ) : ℝ :=
 def ntbClamp (hPrev Δ δ : ℝ) : ℝ :=
   min (max hPrev (Δ - δ)) (Δ + δ)
 /-- **Theorem 1.3(a) — Exact $V_t$-Cancellation on the Single-Scale Lifted Submodel:**
-When $V_t^{\mathrm{fast}} = 0$ and $V_t = V_t^{\mathrm{rough}} > 0$, the instantaneous variance
-$V_t$ cancels identically from $\Delta_t^{\mathrm{MV}} = d\langle C, F\rangle_t / d\langle F, F\rangle_t$. -/
+When $V_t^{\mathrm{fast}} = 0$ and $V_t = V_t^{\mathrm{rough}} \ne 0$, holding the Greeks and jump moments $(C_F, \mathcal{V}^{\mathrm{rough}}, \mathcal{V}^{\mathrm{fast}}, E_{JC}, E_{J^2})$ fixed (repricing an option while varying state variance also alters these Greeks implicitly), the explicit
+instantaneous-variance factor $V_t$ cancels identically from the bracket ratio
+$\Delta_t^{\mathrm{MV}} = d\langle C, F\rangle_t / d\langle F, F\rangle_t$. -/
 theorem mv_delta_single_scale_vt_independent {F V : ℝ} (hF : F ≠ 0) (hV : V ≠ 0)
     (CF vegaRough vegaFast ρ ν lamV EjC Ej2 : ℝ) (hden : 1 + lamV * Ej2 ≠ 0) :
     mvDeltaRaw F V 0 CF vegaRough vegaFast ρ ν lamV EjC Ej2 =
       mvDeltaRough F CF vegaRough ρ ν lamV EjC Ej2 := by
   sorry
-/-- $K$-factor $Y$-basis corollary: $\Delta_t^{\mathrm{MV}}$ is independent of $V_t > 0$ and
-depends on factor vegas solely through $\sum_{j=0}^{K-1} \partial_{Y^{(j)}} C$. -/
+/-- $K$-factor $Y$-basis corollary: holding the Greeks and jump moments $(C_F, \partial_{Y^{(j)}} C, \mathcal{V}^{\mathrm{fast}}, E_{JC}, E_{J^2})$ fixed (repricing an option while varying state variance also alters these Greeks implicitly),
+$\Delta_t^{\mathrm{MV}}$ takes the same value at every $V_t \ne 0$ and depends on factor vegas solely
+through $\sum_{j=0}^{K-1} \partial_{Y^{(j)}} C$. -/
 theorem mv_delta_single_scale_Y_vt_independent {K : ℕ} {F V₁ V₂ : ℝ}
     (hF : F ≠ 0) (hV₁ : V₁ ≠ 0) (hV₂ : V₂ ≠ 0)
     (CF : ℝ) (dCY : Fin K → ℝ) (vegaFast ρ ν lamV EjC Ej2 : ℝ) (hden : 1 + lamV * Ej2 ≠ 0) :
@@ -623,7 +627,7 @@ theorem mv_delta_single_scale_Y_vt_independent {K : ℕ} {F V₁ V₂ : ℝ}
   sorry
 /-- **Theorem 1.3(a) — Exact Zero Partial Derivative w.r.t. $V_t$:**
 $\frac{\partial \Delta_t^{\mathrm{MV}}}{\partial V_t} \equiv 0$ at every $V_t > 0$ on the
-single-scale submodel. -/
+single-scale submodel, holding the Greeks and jump moments $(C_F, \mathcal{V}^{\mathrm{rough}}, \mathcal{V}^{\mathrm{fast}}, E_{JC}, E_{J^2})$ fixed (repricing an option while varying state variance also alters these Greeks implicitly). -/
 theorem mv_delta_single_scale_deriv_V_zero {F V : ℝ} (hF : F ≠ 0) (hV : 0 < V)
     (CF vegaRough vegaFast ρ ν lamV EjC Ej2 : ℝ) (hden : 1 + lamV * Ej2 ≠ 0) :
     HasDerivAt (fun v : ℝ => mvDeltaRaw F v 0 CF vegaRough vegaFast ρ ν lamV EjC Ej2) 0 V := by
@@ -659,6 +663,7 @@ theorem varShare_mem_Icc {Vrough Vfast : ℝ} (hVr : 0 ≤ Vrough) (hVf : 0 ≤ 
     varShare Vrough Vfast ∈ Set.Icc (0 : ℝ) 1 := by
   sorry
 /-- **Theorem 1.3(b) — Exact Two-Scale Variance-Share Convex Combination:**
+Holding the Greeks and jump moments $(C_F, \mathcal{V}^{\mathrm{rough}}, \mathcal{V}^{\mathrm{fast}}, E_{JC}, E_{J^2})$ fixed,
 $$\Delta_t^{\mathrm{MV}}(V^{\mathrm{rough}}, V^{\mathrm{fast}})
   = w_t\,\Delta^{\mathrm{MV,rough}} + (1 - w_t)\,\Delta^{\mathrm{MV,fast}},
   \qquad w_t = \frac{V^{\mathrm{rough}}}{V^{\mathrm{rough}} + V^{\mathrm{fast}}}.$$ -/
@@ -671,13 +676,14 @@ theorem mv_delta_two_scale_convex_combination {F Vrough Vfast : ℝ}
   sorry
 /-- **Theorem 1.3(b) — Strict Degree-0 Homogeneity (Scale Invariance):**
 Under uniform variance scaling $(V^{\mathrm{rough}}, V^{\mathrm{fast}}) \mapsto (\alpha V^{\mathrm{rough}}, \alpha V^{\mathrm{fast}})$
-for any $\alpha > 0$, $\Delta_t^{\mathrm{MV}}$ is strictly invariant. -/
+for any $\alpha \ne 0$, holding the Greeks and jump moments $(C_F, \mathcal{V}^{\mathrm{rough}}, \mathcal{V}^{\mathrm{fast}}, E_{JC}, E_{J^2})$ fixed (repricing an option while varying state variance also alters these Greeks implicitly), $\Delta_t^{\mathrm{MV}}$ is strictly invariant. -/
 theorem mv_delta_two_scale_homogeneous_deg_zero {F Vrough Vfast α : ℝ}
     (hα : α ≠ 0) (CF vegaRough vegaFast ρ ν lamV EjC Ej2 : ℝ) :
     mvDeltaRaw F (α * Vrough) (α * Vfast) CF vegaRough vegaFast ρ ν lamV EjC Ej2 =
       mvDeltaRaw F Vrough Vfast CF vegaRough vegaFast ρ ν lamV EjC Ej2 := by
   sorry
 /-- **Theorem 1.3(b) — Exact Bias Relative to the Naive Single-Scale Formula:**
+Holding the Greeks and jump moments $(C_F, \mathcal{V}^{\mathrm{rough}}, \mathcal{V}^{\mathrm{fast}}, E_{JC}, E_{J^2})$ fixed,
 $$\Delta_t^{\mathrm{MV}}(V^{\mathrm{rough}}, V^{\mathrm{fast}}) - \Delta_t^{\mathrm{MV,rough}}
   = (1 - w_t) \cdot \frac{\frac{\rho \nu}{F_t}(\mathcal{V}^{\mathrm{fast}} - \mathcal{V}^{\mathrm{rough}})}{1 + \lambda_v \mathbb{E}[(e^J - 1)^2]}.$$ -/
 theorem mv_delta_two_scale_naive_bias {F Vrough Vfast : ℝ}
@@ -689,6 +695,8 @@ theorem mv_delta_two_scale_naive_bias {F Vrough Vfast : ℝ}
         (((ρ * ν / F) * (vegaFast - vegaRough)) / (1 + lamV * Ej2)) := by
   sorry
 /-- **Theorem 1.3(b) — Exact Partial Derivative w.r.t. $V^{\mathrm{rough}}$:**
+Holding the Greeks and jump moments $(C_F, \mathcal{V}^{\mathrm{rough}}, \mathcal{V}^{\mathrm{fast}}, E_{JC}, E_{J^2})$ fixed
+(repricing an option while varying state variance also alters these Greeks implicitly),
 $$\frac{\partial \Delta_t^{\mathrm{MV}}}{\partial V_t^{\mathrm{rough}}}
   = \frac{\rho\nu}{F_t (1 + \lambda_v \mathbb{E}[(e^J - 1)^2])}
     \cdot \frac{V_t^{\mathrm{fast}}}{(V_t^{\mathrm{rough}} + V_t^{\mathrm{fast}})^2}

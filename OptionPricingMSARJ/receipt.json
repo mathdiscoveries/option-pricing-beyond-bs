@@ -6,7 +6,7 @@
   "spec_footguns": [
     {
       "file": "Challenge.lean",
-      "line": 201,
+      "line": 213,
       "kind": "division_operator",
       "declaration": "OptionPricingMSARJ.alpha0",
       "snippet": "-(1 / 2 : ℂ) * (u ^ 2 + Complex.I * u) + lamV * psiJumpDown μJ u",
@@ -21,7 +21,7 @@
     },
     {
       "file": "Challenge.lean",
-      "line": 210,
+      "line": 222,
       "kind": "division_operator",
       "declaration": "OptionPricingMSARJ.alpha2",
       "snippet": "(1 / 2 : ℂ) * ν ^ 2",
@@ -36,7 +36,7 @@
     },
     {
       "file": "Challenge.lean",
-      "line": 345,
+      "line": 357,
       "kind": "division_operator",
       "declaration": "OptionPricingMSARJ.batesVPRiccatiRHS",
       "snippet": "-(1 / 2 : ℂ) * (u ^ 2 + Complex.I * u) + lamV * psiJumpDown μJ u +",
@@ -51,7 +51,7 @@
     },
     {
       "file": "Challenge.lean",
-      "line": 60,
+      "line": 62,
       "kind": "division_operator",
       "declaration": "OptionPricingMSARJ.betaOfH",
       "snippet": "noncomputable def betaOfH (H : ℝ) : ℝ := 1 / 2 - H",
@@ -66,7 +66,7 @@
     },
     {
       "file": "Challenge.lean",
-      "line": 518,
+      "line": 539,
       "kind": "division_operator",
       "declaration": "OptionPricingMSARJ.bsm_exact_char_exponent",
       "snippet": "HasDerivAt (fun t : ℂ => -(1 / 2 : ℂ) * v0 * (u ^ 2 + Complex.I * u) * t)",
@@ -94,7 +94,7 @@
     },
     {
       "file": "Challenge.lean",
-      "line": 249,
+      "line": 261,
       "kind": "division_operator",
       "declaration": "OptionPricingMSARJ.cirFastD",
       "snippet": "let gf := (bf - df) / (bf + df)",
@@ -109,7 +109,7 @@
     },
     {
       "file": "Challenge.lean",
-      "line": 365,
+      "line": 377,
       "kind": "division_operator",
       "declaration": "OptionPricingMSARJ.cirFastD_hasDerivAt",
       "snippet": "2 * ν ^ 2 * alpha0 lamV μJ u)) /",
@@ -124,7 +124,7 @@
     },
     {
       "file": "Challenge.lean",
-      "line": 82,
+      "line": 84,
       "kind": "division_operator",
       "declaration": "OptionPricingMSARJ.exactKernel",
       "snippet": "t ^ (H - 1 / 2) / Real.Gamma (H + 1 / 2)",
@@ -139,7 +139,7 @@
     },
     {
       "file": "Challenge.lean",
-      "line": 576,
+      "line": 597,
       "kind": "division_operator",
       "declaration": "OptionPricingMSARJ.expJumpDensity",
       "snippet": "(1 / μ) * Real.exp (-(1 / μ) * x)",
@@ -154,7 +154,7 @@
     },
     {
       "file": "Challenge.lean",
-      "line": 696,
+      "line": 723,
       "kind": "division_operator",
       "declaration": "OptionPricingMSARJ.exp_jump_char_func",
       "snippet": "theorem exp_jump_char_func {μ : ℝ} (hμ : 0 < μ) {u : ℂ} (hu : u.im < 1 / μ) :",
@@ -183,7 +183,7 @@
     },
     {
       "file": "Challenge.lean",
-      "line": 705,
+      "line": 732,
       "kind": "division_operator",
       "declaration": "OptionPricingMSARJ.exp_jump_first_moment",
       "snippet": "∫ x in Set.Ioi (0 : ℝ), (Real.exp (-x) - 1) * expJumpDensity μ x = -μ / (1 + μ)",
@@ -211,7 +211,7 @@
     },
     {
       "file": "Challenge.lean",
-      "line": 713,
+      "line": 740,
       "kind": "division_operator",
       "declaration": "OptionPricingMSARJ.exp_jump_second_moment",
       "snippet": "2 * μ ^ 2 / ((1 + μ) * (1 + 2 * μ))",
@@ -239,7 +239,7 @@
     },
     {
       "file": "Challenge.lean",
-      "line": 719,
+      "line": 746,
       "kind": "division_operator",
       "declaration": "OptionPricingMSARJ.exp_up_jump_first_moment",
       "snippet": "∫ x in Set.Ioi (0 : ℝ), (Real.exp x - 1) * expJumpDensity μ x = μ / (1 - μ)",
@@ -267,7 +267,7 @@
     },
     {
       "file": "Challenge.lean",
-      "line": 724,
+      "line": 751,
       "kind": "division_operator",
       "declaration": "OptionPricingMSARJ.exp_up_jump_second_moment",
       "snippet": "theorem exp_up_jump_second_moment {μ : ℝ} (hμ0 : 0 < μ) (hμ_half : μ < 1 / 2) :",
@@ -295,7 +295,7 @@
     },
     {
       "file": "Challenge.lean",
-      "line": 165,
+      "line": 167,
       "kind": "division_operator",
       "declaration": "OptionPricingMSARJ.gamma_reflection_pole_cancel",
       "snippet": "Real.Gamma (1 - β) * (Real.sin (Real.pi * β) / Real.pi) = β / Real.Gamma (β + 1)",
@@ -310,7 +310,7 @@
     },
     {
       "file": "Challenge.lean",
-      "line": 342,
+      "line": 354,
       "kind": "division_operator",
       "declaration": "OptionPricingMSARJ.hestonRiccatiRHS",
       "snippet": "-(1 / 2 : ℂ) * (u ^ 2 + Complex.I * u) + (Complex.I * u * ρ * ν - κ) * D + (1 / 2 : ℂ) * ν ^ 2 * D ^ 2",
@@ -325,7 +325,7 @@
     },
     {
       "file": "Challenge.lean",
-      "line": 351,
+      "line": 363,
       "kind": "division_operator",
       "declaration": "OptionPricingMSARJ.ietAmplification",
       "snippet": "((Real.exp (-z) : ℂ) + ζ * ((phi1 z - phi2 z : ℝ) : ℂ)) / (1 - ζ * ((phi2 z : ℝ) : ℂ))",
@@ -340,7 +340,7 @@
     },
     {
       "file": "Challenge.lean",
-      "line": 326,
+      "line": 338,
       "kind": "division_operator",
       "declaration": "OptionPricingMSARJ.ietStep",
       "snippet": "let wNext : ℂ := (2 * cRhs) / (qLin + disc)",
@@ -356,7 +356,7 @@
     },
     {
       "file": "Challenge.lean",
-      "line": 323,
+      "line": 335,
       "kind": "nat_truncating_sub",
       "declaration": "OptionPricingMSARJ.ietStep",
       "snippet": "let qLin : ℂ := 1 - g * α1",
@@ -367,7 +367,7 @@
     },
     {
       "file": "Challenge.lean",
-      "line": 442,
+      "line": 461,
       "kind": "nat_truncating_sub",
       "declaration": "OptionPricingMSARJ.ietStep_satisfies_quadratic",
       "snippet": "(1 - (ietGamma c lam dt : ℂ) * alpha1 ρ ν κ u) +",
@@ -378,7 +378,7 @@
     },
     {
       "file": "Challenge.lean",
-      "line": 463,
+      "line": 482,
       "kind": "nat_truncating_sub",
       "declaration": "OptionPricingMSARJ.iet_step_martingale_denom_ne_zero",
       "snippet": "(hq : 0 < (1 - (ietGamma c lam dt : ℂ) * (ρ * ν - κ)).re) :",
@@ -389,7 +389,7 @@
     },
     {
       "file": "Challenge.lean",
-      "line": 265,
+      "line": 277,
       "kind": "division_operator",
       "declaration": "OptionPricingMSARJ.itoDriftResidual",
       "snippet": "+ (1 / 2 : ℂ) * ν ^ 2 * W ^ 2 * Vrough",
@@ -404,7 +404,7 @@
     },
     {
       "file": "Challenge.lean",
-      "line": 259,
+      "line": 271,
       "kind": "nat_truncating_sub",
       "declaration": "OptionPricingMSARJ.itoDriftResidual",
       "snippet": "(-dphi",
@@ -415,7 +415,7 @@
     },
     {
       "file": "Challenge.lean",
-      "line": 280,
+      "line": 292,
       "kind": "division_operator",
       "declaration": "OptionPricingMSARJ.itoDriftResidualDE",
       "snippet": "+ (1 / 2 : ℂ) * ν ^ 2 * W ^ 2 * Vrough",
@@ -430,7 +430,7 @@
     },
     {
       "file": "Challenge.lean",
-      "line": 274,
+      "line": 286,
       "kind": "nat_truncating_sub",
       "declaration": "OptionPricingMSARJ.itoDriftResidualDE",
       "snippet": "(-dphi",
@@ -441,7 +441,7 @@
     },
     {
       "file": "Challenge.lean",
-      "line": 185,
+      "line": 190,
       "kind": "division_operator",
       "declaration": "OptionPricingMSARJ.kappaDown",
       "snippet": "-μJ / (1 + μJ)",
@@ -456,7 +456,7 @@
     },
     {
       "file": "Challenge.lean",
-      "line": 194,
+      "line": 202,
       "kind": "division_operator",
       "declaration": "OptionPricingMSARJ.kappaUp",
       "snippet": "μJUp / (1 - μJUp)",
@@ -471,7 +471,7 @@
     },
     {
       "file": "Challenge.lean",
-      "line": 99,
+      "line": 101,
       "kind": "division_operator",
       "declaration": "OptionPricingMSARJ.kernelLift_pos",
       "snippet": "(hh : 0 < h) (hH0 : 0 < H) (hH1 : H < 1 / 2) (t : ℝ) :",
@@ -486,7 +486,7 @@
     },
     {
       "file": "Challenge.lean",
-      "line": 133,
+      "line": 135,
       "kind": "division_operator",
       "declaration": "OptionPricingMSARJ.kernel_lift_completely_monotone",
       "snippet": "(hh : 0 < h) (hH0 : 0 < H) (hH1 : H < 1 / 2) (m : ℕ) (t : ℝ) :",
@@ -501,7 +501,7 @@
     },
     {
       "file": "Challenge.lean",
-      "line": 171,
+      "line": 173,
       "kind": "division_operator",
       "declaration": "OptionPricingMSARJ.kernel_lift_l1_three_way_closed_head",
       "snippet": "(hh : 0 < h) (hH0 : 0 < H) (hH1 : H < 1 / 2)",
@@ -529,7 +529,7 @@
     },
     {
       "file": "Challenge.lean",
-      "line": 173,
+      "line": 175,
       "kind": "nat_truncating_sub",
       "declaration": "OptionPricingMSARJ.kernel_lift_l1_three_way_closed_head",
       "snippet": "∫ t in (0 : ℝ)..1, |kernelLift K s0 h H t - exactKernel H t| ≤",
@@ -540,7 +540,7 @@
     },
     {
       "file": "Challenge.lean",
-      "line": 152,
+      "line": 154,
       "kind": "division_operator",
       "declaration": "OptionPricingMSARJ.kernel_lift_limit_half",
       "snippet": "Tendsto (fun H : ℝ => kernelLift K s0 h H t) (𝓝[<] (1 / 2 : ℝ)) (𝓝 (1 : ℝ))",
@@ -555,7 +555,7 @@
     },
     {
       "file": "Challenge.lean",
-      "line": 159,
+      "line": 161,
       "kind": "division_operator",
       "declaration": "OptionPricingMSARJ.kernel_lift_uniform_limit_half",
       "snippet": "(𝓝[<] (1 / 2 : ℝ)) (Set.Icc 0 T)",
@@ -570,7 +570,7 @@
     },
     {
       "file": "Challenge.lean",
-      "line": 73,
+      "line": 75,
       "kind": "division_operator",
       "declaration": "OptionPricingMSARJ.liftRate",
       "snippet": "Real.exp s0 * ((1 - Real.exp (-β * h)) / (1 - Real.exp (-(β + 1) * h)))",
@@ -585,7 +585,7 @@
     },
     {
       "file": "Challenge.lean",
-      "line": 73,
+      "line": 75,
       "kind": "nat_truncating_sub",
       "declaration": "OptionPricingMSARJ.liftRate",
       "snippet": "Real.exp s0 * ((1 - Real.exp (-β * h)) / (1 - Real.exp (-(β + 1) * h)))",
@@ -596,7 +596,7 @@
     },
     {
       "file": "Challenge.lean",
-      "line": 89,
+      "line": 91,
       "kind": "division_operator",
       "declaration": "OptionPricingMSARJ.liftRate_pos",
       "snippet": "theorem liftRate_pos (s0 : ℝ) {h H : ℝ} (hh : 0 < h) (hH1 : H < 1 / 2) (j : ℕ) :",
@@ -611,7 +611,7 @@
     },
     {
       "file": "Challenge.lean",
-      "line": 93,
+      "line": 95,
       "kind": "division_operator",
       "declaration": "OptionPricingMSARJ.liftRate_strictMono",
       "snippet": "theorem liftRate_strictMono (s0 : ℝ) {h H : ℝ} (hh : 0 < h) (hH1 : H < 1 / 2) :",
@@ -626,7 +626,7 @@
     },
     {
       "file": "Challenge.lean",
-      "line": 142,
+      "line": 144,
       "kind": "division_operator",
       "declaration": "OptionPricingMSARJ.liftRate_zero_tendsto_zero",
       "snippet": "Tendsto (fun H : ℝ => liftRate s0 h H 0) (𝓝[<] (1 / 2 : ℝ)) (𝓝 (0 : ℝ))",
@@ -641,7 +641,7 @@
     },
     {
       "file": "Challenge.lean",
-      "line": 65,
+      "line": 67,
       "kind": "division_operator",
       "declaration": "OptionPricingMSARJ.liftWeight",
       "snippet": "(Real.sin (Real.pi * β) / Real.pi) * (h * Real.exp (β * s0) / (1 - Real.exp (-β * h)))",
@@ -656,7 +656,7 @@
     },
     {
       "file": "Challenge.lean",
-      "line": 65,
+      "line": 67,
       "kind": "nat_truncating_sub",
       "declaration": "OptionPricingMSARJ.liftWeight",
       "snippet": "(Real.sin (Real.pi * β) / Real.pi) * (h * Real.exp (β * s0) / (1 - Real.exp (-β * h)))",
@@ -667,7 +667,7 @@
     },
     {
       "file": "Challenge.lean",
-      "line": 113,
+      "line": 115,
       "kind": "division_operator",
       "declaration": "OptionPricingMSARJ.liftWeight_mul_rate_zero_hasSum",
       "snippet": "theorem liftWeight_mul_rate_zero_hasSum (s0 : ℝ) {h H : ℝ} (hh : 0 < h) (hH1 : H < 1 / 2) :",
@@ -682,7 +682,7 @@
     },
     {
       "file": "Challenge.lean",
-      "line": 117,
+      "line": 119,
       "kind": "nat_truncating_sub",
       "declaration": "OptionPricingMSARJ.liftWeight_mul_rate_zero_hasSum",
       "snippet": "Real.exp (betaOfH H * (s0 - (n : ℝ) * h))) *",
@@ -693,7 +693,7 @@
     },
     {
       "file": "Challenge.lean",
-      "line": 84,
+      "line": 86,
       "kind": "division_operator",
       "declaration": "OptionPricingMSARJ.liftWeight_pos",
       "snippet": "theorem liftWeight_pos (s0 : ℝ) {h H : ℝ} (hh : 0 < h) (hH0 : 0 < H) (hH1 : H < 1 / 2)",
@@ -708,7 +708,7 @@
     },
     {
       "file": "Challenge.lean",
-      "line": 146,
+      "line": 148,
       "kind": "division_operator",
       "declaration": "OptionPricingMSARJ.liftWeight_succ_tendsto_zero",
       "snippet": "Tendsto (fun H : ℝ => liftWeight s0 h H (j + 1)) (𝓝[<] (1 / 2 : ℝ)) (𝓝 (0 : ℝ))",
@@ -723,7 +723,7 @@
     },
     {
       "file": "Challenge.lean",
-      "line": 104,
+      "line": 106,
       "kind": "division_operator",
       "declaration": "OptionPricingMSARJ.liftWeight_zero_hasSum",
       "snippet": "theorem liftWeight_zero_hasSum (s0 : ℝ) {h H : ℝ} (hh : 0 < h) (hH1 : H < 1 / 2) :",
@@ -738,7 +738,7 @@
     },
     {
       "file": "Challenge.lean",
-      "line": 108,
+      "line": 110,
       "kind": "nat_truncating_sub",
       "declaration": "OptionPricingMSARJ.liftWeight_zero_hasSum",
       "snippet": "Real.exp (betaOfH H * (s0 - (n : ℝ) * h)))",
@@ -749,7 +749,7 @@
     },
     {
       "file": "Challenge.lean",
-      "line": 138,
+      "line": 140,
       "kind": "division_operator",
       "declaration": "OptionPricingMSARJ.liftWeight_zero_tendsto_one",
       "snippet": "Tendsto (fun H : ℝ => liftWeight s0 h H 0) (𝓝[<] (1 / 2 : ℝ)) (𝓝 (1 : ℝ))",
@@ -764,7 +764,7 @@
     },
     {
       "file": "Challenge.lean",
-      "line": 819,
+      "line": 846,
       "kind": "division_operator",
       "declaration": "OptionPricingMSARJ.martingale_all_six_static_no_arbitrage_laws",
       "snippet": "-1 ≤ (callPrice μ F₂ K₂ - callPrice μ F₂ K₁) / (K₂ - K₁) ∧",
@@ -792,7 +792,7 @@
     },
     {
       "file": "Challenge.lean",
-      "line": 834,
+      "line": 861,
       "kind": "division_operator",
       "declaration": "OptionPricingMSARJ.martingale_normalized_calendar_monotonicity",
       "snippet": "callPrice μ (fun ω => F₁ * M₁ ω) (m * F₁) / F₁ ≤",
@@ -807,7 +807,7 @@
     },
     {
       "file": "Challenge.lean",
-      "line": 571,
+      "line": 592,
       "kind": "division_operator",
       "declaration": "OptionPricingMSARJ.mvDeltaConstIntensity",
       "snippet": "(CF * F ^ 2 * V + ρ * ν * F * V * vegaRough + F * lam0 * EjC) /",
@@ -822,7 +822,7 @@
     },
     {
       "file": "Challenge.lean",
-      "line": 564,
+      "line": 585,
       "kind": "division_operator",
       "declaration": "OptionPricingMSARJ.mvDeltaFast",
       "snippet": "(CF + (ρ * ν / F) * vegaFast + (lamV / F) * EjC) / (1 + lamV * Ej2)",
@@ -837,7 +837,7 @@
     },
     {
       "file": "Challenge.lean",
-      "line": 553,
+      "line": 574,
       "kind": "division_operator",
       "declaration": "OptionPricingMSARJ.mvDeltaRaw",
       "snippet": "quadCovCF F Vrough Vfast CF vegaRough vegaFast ρ ν lamV EjC /",
@@ -852,7 +852,7 @@
     },
     {
       "file": "Challenge.lean",
-      "line": 561,
+      "line": 582,
       "kind": "division_operator",
       "declaration": "OptionPricingMSARJ.mvDeltaRough",
       "snippet": "(CF + (ρ * ν / F) * vegaRough + (lamV / F) * EjC) / (1 + lamV * Ej2)",
@@ -867,7 +867,7 @@
     },
     {
       "file": "Challenge.lean",
-      "line": 634,
+      "line": 657,
       "kind": "division_operator",
       "declaration": "OptionPricingMSARJ.mv_delta_constant_intensity_deriv_V",
       "snippet": "((lam0 * ((CF * F + ρ * ν * vegaRough) * Ej2 - EjC)) / (F * (V + lam0 * Ej2) ^ 2)) V",
@@ -882,7 +882,7 @@
     },
     {
       "file": "Challenge.lean",
-      "line": 624,
+      "line": 647,
       "kind": "division_operator",
       "declaration": "OptionPricingMSARJ.mv_delta_single_scale_heston_limit",
       "snippet": "mvDeltaRough F CF vegaRough ρ ν 0 EjC Ej2 = CF + (ρ * ν / F) * vegaRough",
@@ -897,7 +897,7 @@
     },
     {
       "file": "Challenge.lean",
-      "line": 619,
+      "line": 642,
       "kind": "division_operator",
       "declaration": "OptionPricingMSARJ.mv_delta_single_scale_residual_form",
       "snippet": "CF + ((ρ * ν / F) * vegaRough + (lamV / F) * (EjC - CF * F * Ej2)) / (1 + lamV * Ej2)",
@@ -912,7 +912,7 @@
     },
     {
       "file": "Challenge.lean",
-      "line": 682,
+      "line": 709,
       "kind": "division_operator",
       "declaration": "OptionPricingMSARJ.mv_delta_two_scale_deriv_Vrough",
       "snippet": "((ρ * ν / (F * (1 + lamV * Ej2))) * (Vfast / (Vrough + Vfast) ^ 2) * (vegaRough - vegaFast))",
@@ -927,7 +927,7 @@
     },
     {
       "file": "Challenge.lean",
-      "line": 690,
+      "line": 717,
       "kind": "division_operator",
       "declaration": "OptionPricingMSARJ.mv_delta_two_scale_deriv_Vrough_ne_zero",
       "snippet": "(ρ * ν / (F * (1 + lamV * Ej2))) * (Vfast / (Vrough + Vfast) ^ 2) *",
@@ -942,7 +942,7 @@
     },
     {
       "file": "Challenge.lean",
-      "line": 670,
+      "line": 695,
       "kind": "division_operator",
       "declaration": "OptionPricingMSARJ.mv_delta_two_scale_naive_bias",
       "snippet": "(((ρ * ν / F) * (vegaFast - vegaRough)) / (1 + lamV * Ej2))",
@@ -957,7 +957,7 @@
     },
     {
       "file": "Challenge.lean",
-      "line": 585,
+      "line": 606,
       "kind": "division_operator",
       "declaration": "OptionPricingMSARJ.ntbHalfWidth",
       "snippet": "cNtb * (κTc * (F * Γ) ^ 2) ^ ((1 : ℝ) / 3)",
@@ -972,7 +972,7 @@
     },
     {
       "file": "Challenge.lean",
-      "line": 754,
+      "line": 781,
       "kind": "division_operator",
       "declaration": "OptionPricingMSARJ.ntbHalfWidth_scale_invariant",
       "snippet": "ntbHalfWidth cNtb κTc (α * F) (Γ / α) = ntbHalfWidth cNtb κTc F Γ",
@@ -987,7 +987,7 @@
     },
     {
       "file": "Challenge.lean",
-      "line": 44,
+      "line": 46,
       "kind": "division_operator",
       "declaration": "OptionPricingMSARJ.phi1",
       "snippet": "if z = 0 then 1 else (1 - Real.exp (-z)) / z",
@@ -1002,7 +1002,7 @@
     },
     {
       "file": "Challenge.lean",
-      "line": 48,
+      "line": 50,
       "kind": "division_operator",
       "declaration": "OptionPricingMSARJ.phi2",
       "snippet": "if z = 0 then 1 / 2 else (z - 1 + Real.exp (-z)) / z ^ 2",
@@ -1017,7 +1017,7 @@
     },
     {
       "file": "Challenge.lean",
-      "line": 53,
+      "line": 55,
       "kind": "division_operator",
       "declaration": "OptionPricingMSARJ.principalSqrtPosRe",
       "snippet": "let a := Real.sqrt ((r + z.re) / 2)",
@@ -1032,7 +1032,7 @@
     },
     {
       "file": "Challenge.lean",
-      "line": 53,
+      "line": 55,
       "kind": "junk_value_api",
       "declaration": "OptionPricingMSARJ.principalSqrtPosRe",
       "api": "Real.sqrt",
@@ -1047,7 +1047,7 @@
     },
     {
       "file": "Challenge.lean",
-      "line": 189,
+      "line": 197,
       "kind": "division_operator",
       "declaration": "OptionPricingMSARJ.psiJumpDown",
       "snippet": "1 / (1 + Complex.I * u * μJ) - 1 - Complex.I * u * kappaDown μJ",
@@ -1062,7 +1062,7 @@
     },
     {
       "file": "Challenge.lean",
-      "line": 198,
+      "line": 210,
       "kind": "division_operator",
       "declaration": "OptionPricingMSARJ.psiJumpUp",
       "snippet": "1 / (1 - Complex.I * u * μJUp) - 1 - Complex.I * u * kappaUp μJUp",
@@ -1090,7 +1090,7 @@
     },
     {
       "file": "Challenge.lean",
-      "line": 410,
+      "line": 429,
       "kind": "nat_truncating_sub",
       "declaration": "OptionPricingMSARJ.riccati_martingale_fixed_point_DE",
       "snippet": "(hμ : 1 + μJ ≠ 0) (hμUp : 1 - μJUp ≠ 0) :",
@@ -1101,7 +1101,7 @@
     },
     {
       "file": "Challenge.lean",
-      "line": 804,
+      "line": 831,
       "kind": "division_operator",
       "declaration": "OptionPricingMSARJ.ssviDurrlemanG",
       "snippet": "(1 - (1 / 2) * k * wp / w) ^ 2 - (1 / 4) * wp ^ 2 * (1 / w + 1 / 4) + (1 / 2) * wpp",
@@ -1116,7 +1116,7 @@
     },
     {
       "file": "Challenge.lean",
-      "line": 781,
+      "line": 808,
       "kind": "junk_value_api",
       "declaration": "OptionPricingMSARJ.ssviRad",
       "api": "Real.sqrt",
@@ -1131,7 +1131,7 @@
     },
     {
       "file": "Challenge.lean",
-      "line": 785,
+      "line": 812,
       "kind": "division_operator",
       "declaration": "OptionPricingMSARJ.ssviTotalVar",
       "snippet": "(1 / 2) * θ * (1 + ρ * (φ * k) + ssviRad k φ ρ)",
@@ -1146,7 +1146,7 @@
     },
     {
       "file": "Challenge.lean",
-      "line": 788,
+      "line": 815,
       "kind": "division_operator",
       "declaration": "OptionPricingMSARJ.ssviTotalVarDeriv",
       "snippet": "(1 / 2) * θ * φ * (ρ + (φ * k + ρ) / ssviRad k φ ρ)",
@@ -1161,7 +1161,7 @@
     },
     {
       "file": "Challenge.lean",
-      "line": 791,
+      "line": 818,
       "kind": "division_operator",
       "declaration": "OptionPricingMSARJ.ssviTotalVarSecondDeriv",
       "snippet": "(1 / 2) * θ * φ ^ 2 * (1 - ρ ^ 2) / (ssviRad k φ ρ) ^ 3",
@@ -1176,7 +1176,7 @@
     },
     {
       "file": "Challenge.lean",
-      "line": 796,
+      "line": 823,
       "kind": "division_operator",
       "declaration": "OptionPricingMSARJ.ssviTotalVarThetaDeriv",
       "snippet": "(1 / 2) * (1 + ρ * (φ * k) + ssviRad k φ ρ) +",
@@ -1191,7 +1191,7 @@
     },
     {
       "file": "Challenge.lean",
-      "line": 855,
+      "line": 884,
       "kind": "division_operator",
       "declaration": "OptionPricingMSARJ.ssvi_thm41_calendar_hasDerivAt_nonneg",
       "snippet": "(hr0 : 0 ≤ (φ θ + θ * φ') / φ θ)",
@@ -1206,7 +1206,7 @@
     },
     {
       "file": "Challenge.lean",
-      "line": 856,
+      "line": 885,
       "kind": "junk_value_api",
       "declaration": "OptionPricingMSARJ.ssvi_thm41_calendar_hasDerivAt_nonneg",
       "api": "Real.sqrt",
@@ -1221,7 +1221,7 @@
     },
     {
       "file": "Challenge.lean",
-      "line": 567,
+      "line": 588,
       "kind": "division_operator",
       "declaration": "OptionPricingMSARJ.varShare",
       "snippet": "Vrough / (Vrough + Vfast)",
@@ -1280,7 +1280,7 @@
         "claim_id": "E5",
         "fidelity": "unformalized",
         "outside_lean_class": "external_compute_scale",
-        "outside_lean_barrier": "Four-level Romberg Riccati characteristic-function sweeps give Heston 3.75e-15, Bates-VP 3.85e-15, and 1.09e-12 at the smooth K = 5, H -> (1/2)^- boundary, all < 1.1e-12. The separate Black–Scholes–Merton check measures the absolute call-price residual at strikes 75, 90, 100, 110, and 130 with T = 0.5, 192 COS terms, and a single 16-step solve. Its outward-rounded display is 2.67e-14. Both checks use floating-point computation. C30–C33 supply exact model identities."
+        "outside_lean_barrier": "Four-level Romberg Riccati characteristic-function sweeps give Heston 3.75e-15, Bates-VP 3.85e-15, and 1.09e-12 at the smooth K = 5, H -> (1/2)^- boundary, all < 1.1e-12. The separate Black–Scholes–Merton check measures the absolute call-price residual at strikes 75, 90, 100, 110, and 130 with T = 0.5, 192 COS terms, and a single 16-step solve. Its outward-rounded display is 3.38e-14. Both checks use floating-point computation. C30–C33 supply exact model identities."
       },
       {
         "claim_id": "E6",
