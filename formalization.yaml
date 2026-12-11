@@ -83,7 +83,7 @@ sources:
     location: "Review of Financial Studies 6(2) (1993), 327-343"
     relationship: background
     author_endorsement: not-contacted
-    note: "Classical single-factor stochastic-volatility Riccati ODE recovered as an exact nested limit."
+    note: "Classical single-factor stochastic-volatility Riccati ODE recovered as a nested limit (heston_riccati_exact_limit yields the variance ODE and phi' = vBase * D' + kappa * theta * D in standardized Y-coordinates, so A := phi - vBase * D obeys A' = kappa * theta * D; heston_riccati_exact_limit_via_rate recovers the variance equation alone)."
   - title: "The Pricing of Options and Corporate Liabilities"
     authors:
       - "Fischer Black"
@@ -120,7 +120,17 @@ sources:
     location: "Review of Financial Studies 9(1) (1996), 69-107"
     relationship: background
     author_endorsement: not-contacted
-    note: "Classical constant-intensity Gaussian-jump stochastic-volatility benchmark cited as background (priced separately in Table 4); Lemma 2.18 (bates_vp_riccati_exact_limit) instead recovers the variance-proportional exponential-mark (Bates-SVJ-VP) Riccati ODEs as an exact nested limit, which differs from Bates (1996) in both state-dependent intensity and jump-mark law."
+    note: "Classical constant-intensity Gaussian-jump stochastic-volatility benchmark cited as background (priced separately in Table 4); Lemma 2.18 (bates_vp_riccati_exact_limit) instead recovers the variance-proportional exponential-mark (Bates-SVJ-VP) variance Riccati ODE together with phi' = vBase * D' + kappa * theta * D in standardized Y-coordinates (so A := phi - vBase * D obeys A' = kappa * theta * D), differing from Bates (1996) in both state-dependent intensity and jump-mark law."
+  - title: "The Characteristic Function of Rough Heston Models"
+    authors:
+      - "Omar El Euch"
+      - "Mathieu Rosenbaum"
+    id: "https://doi.org/10.1111/mafi.12173"
+    type: paper
+    location: "Mathematical Finance 29(1) (2019), 3-38"
+    relationship: background
+    author_endorsement: not-contacted
+    note: "Abstract and bibliographic metadata verified; full text not read. Direct rough-Heston Riccati antecedent establishing the fractional Riccati representation of the rough Heston characteristic function that motivates Markovian exponential-sum lifts of the rough block; MS-ARJ extends this rough-Heston baseline by combining an explicit finite-K geometric-tail Markovian lift with a decoupled fast CIR shock factor and variance-proportional price jumps."
   - title: "Multifactor Approximation of Rough Volatility Models"
     authors:
       - "Eduardo Abi Jaber"
@@ -130,7 +140,7 @@ sources:
     location: "SIAM Journal on Financial Mathematics 10(2) (2019), 309-349"
     relationship: background
     author_endorsement: not-contacted
-    note: "Markovian multifactor approximation and lifted Volterra SDE existence cited for outside-Lean Proposition 2.6."
+    note: "Abstract and bibliographic metadata verified; full text not read. Direct Markovian multifactor Riccati antecedent constructing finite-K exponential-sum Markovian approximations and lifted Riccati ODE systems for rough Heston (preceding our rough-factor Riccati block) as well as lifted Volterra SDE non-negativity/existence (Theorem 3.1, cited for outside-Lean Proposition 2.6); MS-ARJ specializes the kernel quadrature via McLean's one-node geometric-tail compression and adds the decoupled fast CIR shock factor, variance-proportional price jumps, and pure-kernel Lean 4 formalization."
   - title: "Weak Markovian Approximations of Rough Heston"
     authors:
       - "Christian Bayer"
@@ -275,13 +285,13 @@ alignment:
     - name: "iet_trapezoidal_A_stability"
       informal: "At z = 0, for all complex zeta with Re(zeta) < 0, the IET trapezoidal denominator is non-zero and |R_IET(0, zeta)| < 1."
     - name: "heston_riccati_exact_limit"
-      informal: "Setting K = 1, c_0 = 1, lambda_0 = 0, lambda_v = 0 recovers the exact Heston (1993) Riccati ODEs."
+      informal: "Setting K = 1, c_0 = 1, lambda_0 = 0, lambda_v = 0 yields the Heston (1993) variance-factor Riccati ODE and, in standardized Y-coordinates, phi' = vBase * D' + kappa * theta * D (under A := phi - vBase * D, the conventional constant exponent satisfies A' = kappa * theta * D)."
     - name: "heston_riccati_exact_limit_via_rate"
-      informal: "Setting K = 1, c_0 = 1, lambda_0 = kappa, kappa_model = 0, lambda_v = 0 recovers the exact Heston (1993) Riccati ODE."
+      informal: "Variance-equation identity alone: setting K = 1, c_0 = 1, lambda_0 = kappa, kappa_model = 0, lambda_v = 0 recovers the Heston (1993) variance-factor Riccati ODE psi_0' = hestonRiccatiRHS(rho, nu, kappa, u, D)."
     - name: "bsm_exact_char_exponent"
       informal: "Under nu = 0, lambda_v = 0, and (kappa = 0 or theta = v_0), the exact Black-Scholes-Merton (1973) characteristic exponent solves the constant-term phi-ODE (a constant-term identity only, not recovery of the complete affine characteristic function)."
     - name: "bates_vp_riccati_exact_limit"
-      informal: "Setting K = 1, c_0 = 1, lambda_0 = 0 recovers the exact variance-proportional exponential-mark Bates-SVJ-VP Riccati ODEs (distinct from the constant-intensity Gaussian-jump Bates (1996) benchmark)."
+      informal: "Setting K = 1, c_0 = 1, lambda_0 = 0 yields the variance-proportional exponential-mark Bates-SVJ-VP variance-factor Riccati ODE and, in standardized Y-coordinates, phi' = vBase * D' + kappa * theta * D (so A := phi - vBase * D obeys A' = kappa * theta * D; distinct from the constant-intensity Gaussian-jump Bates (1996) benchmark)."
     - name: "mv_delta_single_scale_vt_independent"
       informal: "On the single-scale submodel (V_fast = 0, V != 0), holding the Greeks and jump moments (C_F, vega_rough, vega_fast, E_{JC}, E_{J^2}) fixed (repricing an option while varying state variance also alters these Greeks implicitly), the explicit instantaneous-variance factor V cancels identically from mvDeltaRaw."
     - name: "mv_delta_single_scale_Y_vt_independent"

@@ -544,9 +544,11 @@ theorem iet_run_preserves_martingale {K : ℕ} (c lam : Fin K → ℝ)
 
 /-! ### Exact Nested Limits (Heston 1993, BSM 1973, Bates-SVJ-VP) -/
 
-/-- **Exact Heston (1993) Limit (`heston_riccati_exact_limit`):**
-Setting $K = 1, c_0 = 1, \lambda_0 = 0, \lambda_v = 0, \Delta v_0 = 0$ recovers the exact
-Heston (1993) Riccati ODE for both $\dot{\psi}_0$ and $\dot{\phi}$. -/
+/-- **Exact Heston (1993) Limit (`heston_riccati_exact_limit`, Standardized $Y$-Coordinates):**
+Setting $K = 1, c_0 = 1, \lambda_0 = 0, \lambda_v = 0$ yields the Heston (1993) variance-factor
+Riccati ODE $\dot{\psi}_0 = \mathrm{hestonRiccatiRHS}(\rho, \nu, \kappa, u, D)$ and, in the
+$Y$-coordinates, $\dot{\phi} = v_{\mathrm{base}} \dot{D} + \kappa \theta D$; under the coordinate
+change $A := \phi - v_{\mathrm{base}} D$, the conventional constant exponent satisfies $\dot{A} = \kappa \theta D$. -/
 theorem heston_riccati_exact_limit (vBase μJ ρ ν κ θ u D : ℂ) :
     let c : Fin 1 → ℂ := fun _ => 1
     let lam : Fin 1 → ℂ := fun _ => 0
@@ -557,9 +559,10 @@ theorem heston_riccati_exact_limit (vBase μJ ρ ν κ θ u D : ℂ) :
   simp [riccatiRHS_rough, riccatiRHS_phi, riccatiF, weightedSum, alpha0, alpha1, alpha2,
     hestonRiccatiRHS]
 
-/-- **Exact Heston (1993) Limit via Kernel Rate $\lambda_0 = \kappa$:**
-Equivalently, setting $K = 1, c_0 = 1, \lambda_0 = \kappa, \kappa_{\mathrm{model}} = 0, \lambda_v = 0$
-recovers the exact Heston (1993) Riccati ODE $\dot{\psi}_0 = \mathrm{hestonRiccatiRHS}(\rho, \nu, \kappa, u, D)$. -/
+/-- **Heston (1993) Variance-Equation Identity via Kernel Rate $\lambda_0 = \kappa$:**
+Setting $K = 1, c_0 = 1, \lambda_0 = \kappa, \kappa_{\mathrm{model}} = 0, \lambda_v = 0$
+recovers the Heston (1993) variance-factor Riccati ODE $\dot{\psi}_0 = \mathrm{hestonRiccatiRHS}(\rho, \nu, \kappa, u, D)$
+alone (without asserting a constant-term $\phi$-equation). -/
 theorem heston_riccati_exact_limit_via_rate (μJ ρ ν κ u D : ℂ) :
     let c : Fin 1 → ℂ := fun _ => 1
     let lam : Fin 1 → ℂ := fun _ => κ
@@ -598,9 +601,11 @@ theorem bsm_exact_char_exponent {K : ℕ} (c : Fin K → ℂ)
   rw [mul_one] at hd
   exact hd
 
-/-- **Exact Bates-SVJ-VP Limit (`bates_vp_riccati_exact_limit`):**
-Setting $K = 1, c_0 = 1, \lambda_0 = 0, \Delta v_0 = 0$ with $\lambda_v > 0$ recovers the exact
-Bates-SVJ-VP Riccati ODE for both $\dot{\psi}_0$ and $\dot{\phi}$. -/
+/-- **Exact Bates-SVJ-VP Limit (`bates_vp_riccati_exact_limit`, Standardized $Y$-Coordinates):**
+Setting $K = 1, c_0 = 1, \lambda_0 = 0$ yields the variance-proportional exponential-mark
+Bates-SVJ-VP variance-factor Riccati ODE $\dot{\psi}_0 = \mathrm{batesVPRiccatiRHS}(\lambda_v, \mu_J, \rho, \nu, \kappa, u, D)$
+and, in $Y$-coordinates, $\dot{\phi} = v_{\mathrm{base}} \dot{D} + \kappa \theta D$; setting
+$A := \phi - v_{\mathrm{base}} D$ recovers the conventional constant-exponent ODE $\dot{A} = \kappa \theta D$. -/
 theorem bates_vp_riccati_exact_limit (vBase lamV μJ ρ ν κ θ u D : ℂ) :
     let c : Fin 1 → ℂ := fun _ => 1
     let lam : Fin 1 → ℂ := fun _ => 0

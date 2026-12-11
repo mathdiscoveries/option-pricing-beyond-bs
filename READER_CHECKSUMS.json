@@ -4,10 +4,10 @@
   "files": [
     {
       "path": "Challenge.lean",
-      "source_sha256": "c7097041f6b68f1f220d88493b501504ee17d19090c60992a71b22c5d539dd61",
-      "source_lines": 979,
-      "reader_sha256": "c7097041f6b68f1f220d88493b501504ee17d19090c60992a71b22c5d539dd61",
-      "reader_lines": 979,
+      "source_sha256": "e9951714c5ef06d63672597a47a5b54fc39c8bff743a8bb71b88c720d75e3e9d",
+      "source_lines": 984,
+      "reader_sha256": "e9951714c5ef06d63672597a47a5b54fc39c8bff743a8bb71b88c720d75e3e9d",
+      "reader_lines": 984,
       "summary": "Comments edited after the companion dossier was built; Lean code unchanged.",
       "dossier_sha256": "f80598815aeeda1fc9e8f667194a9fff2f32863c6ff71a2ccaa19f86149bd3b2"
     },
@@ -31,10 +31,10 @@
     },
     {
       "path": "OptionPricingMSARJ/RiccatiMartingale.lean",
-      "source_sha256": "d0390501990017555dc53aba7d73348ac837bcabf4d20b360542a50824bd57c3",
-      "source_lines": 696,
-      "reader_sha256": "d0390501990017555dc53aba7d73348ac837bcabf4d20b360542a50824bd57c3",
-      "reader_lines": 696,
+      "source_sha256": "ff3e4d945b2386852e3e61a4d36232968e4c44eb3e76e71cad692dc1d55e5c9b",
+      "source_lines": 701,
+      "reader_sha256": "ff3e4d945b2386852e3e61a4d36232968e4c44eb3e76e71cad692dc1d55e5c9b",
+      "reader_lines": 701,
       "summary": "Comments edited after the companion dossier was built; Lean code unchanged.",
       "dossier_sha256": "d7d3bd2e6533b238ffb72db6cf10bce0a021f571bacd0f9e6569c3835965f5b4"
     },
@@ -66,34 +66,34 @@
     },
     {
       "path": "OptionPricingMSARJ/fidelity.json",
-      "source_sha256": "3a49508ad317dc23fabf3cdb0028f33a35cf7c5a34379db1205440bc1acd6544",
-      "source_lines": 2532,
-      "reader_sha256": "fb40daa538ac269d7838e0424fcdf434d8d661ed2ea4b154e4d97c27476d9747",
+      "source_sha256": "d37db4177d6d1038eebd62f28f1bed21c4bfb23caee2914590fed387ffbd9487",
+      "source_lines": 2541,
+      "reader_sha256": "dcc824702f4fa38367bf1c368618f1184bc9933d13535c48b7033bcedc43427c",
       "reader_lines": 2237,
       "summary": "standalone reader metadata export"
     },
     {
       "path": "OptionPricingMSARJ/receipt.json",
-      "source_sha256": "74b769abcf09373cf6c0ff44ab0928459e3096f0c252c809625348d9db2eb704",
-      "source_lines": 7997,
-      "reader_sha256": "16e328da9b6f8ca913d2c186b36bf26d893d31224fc521531ae040fc897d0421",
+      "source_sha256": "c1e5a0c4ed931f44dca0d647696a634d8a1b59775560da91fa9f0c96386b9748",
+      "source_lines": 7996,
+      "reader_sha256": "416aad0510859a244aae2c0ab8e994534e520653344fdfc0b54d8c150403f7b3",
       "reader_lines": 7057,
       "summary": "standalone reader metadata export"
     },
     {
       "path": "README.md",
-      "source_sha256": "e6a83a04d53e1600ddbe6fd61d798004ef2d1e4610e964d2c9a18d23ee175b34",
-      "source_lines": 62,
-      "reader_sha256": "59490931fe187e6e6396ad8f81560982fce3c5b858cd45e431bba9bc2a358ddc",
-      "reader_lines": 64,
+      "source_sha256": "5ada7de66acb5f81f26e872f6b9706fce43dd8f0d02c056f387cf5c8b0b5a049",
+      "source_lines": 63,
+      "reader_sha256": "2045c774768972af65af5c37d365e06eee9b578e44738688687d9f9686d5aa84",
+      "reader_lines": 65,
       "summary": "reader checksum note added"
     },
     {
       "path": "formalization.yaml",
-      "source_sha256": "2fc1a15b20cd8ed826cc80237e1b3634f0e29e8434d79e83f7dc23469aa9e9ef",
-      "source_lines": 351,
-      "reader_sha256": "146d363b6d013313a2ddc4de3e652757de684692eba2145a736e90973223eaa6",
-      "reader_lines": 348,
+      "source_sha256": "de4697f269e86dd0591e23960478a1a13046919a9ba34bec30e4f259c9c3378b",
+      "source_lines": 361,
+      "reader_sha256": "b4be0ae228f2b743c96e0e487ba88e85dc2ee9696b246e0ad88edb62bceb9c02",
+      "reader_lines": 358,
       "summary": "standalone reader metadata export"
     }
   ]

@@ -71,6 +71,11 @@
       "resource_type": "publication-article"
     },
     {
+      "identifier": "https://doi.org/10.1111/mafi.12173",
+      "relation": "references",
+      "resource_type": "publication-article"
+    },
+    {
       "identifier": "https://doi.org/10.1137/18M1170236",
       "relation": "references",
       "resource_type": "publication-article"
