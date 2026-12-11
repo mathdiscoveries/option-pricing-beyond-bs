@@ -19,23 +19,11 @@ public import Mathlib.MeasureTheory.Function.ConditionalExpectation.Basic
 public import Mathlib.Probability.ProbabilityMassFunction.Basic
 /-!
 # Palomar Challenge: Multi-Scale Affine Rough-Jump (`MS-ARJ`) Option Pricing and Minimum-Variance Hedging
-Standalone challenge specification declaring the 63 primary specification definitions/structures
-and all 65 compared theorems of `OptionPricingMSARJ` across four pillars (auxiliary library
-definitions outside `Defs.lean`, such as `LiftGridSpec`, `specK3`, `kernelLiftSpec`, and
-`discCallPrice`, live in their respective proof modules):
-1. Theorem 1.1: Geometric-tail-summed log-trapezoid rough kernel lift (positivity, strict rate
-   monotonicity, left-tail `HasSum` moments, strict complete monotonicity, pointwise and uniform
-   $H \to (1/2)^-$ Heston limit, Euler reflection pole cancellation, and 3-way $L^1([0,1])$ split).
-2. Theorem 1.2: Two-scale affine `MS-ARJ` and `MS-ARJ-DE` Riccati ODEs, exact $Y$-basis Itô drift
-   cancellation, martingale fixed points, closed-form CIR fast factor, Citardauq scalar-quadratic
-   IET integrator conservation, unconditional A-stability for the split scalar linear test equation, and exact nested limits (Heston 1993,
-   Black–Scholes–Merton 1973, Bates-SVJ-VP).
-3. Theorem 1.3: risk-neutral Q-GKW minimum-variance delta (single-scale $V_t$-cancellation,
-   constant-intensity contrast, two-scale variance-share convex combination, degree-0 homogeneity,
-   bias law, variance-share derivative), Lebesgue exponential jump moments, single-solve affine
-   characteristic-function factor derivatives, and scale-invariant cube-root no-trade band.
-4. Measure-theoretic 6-law martingale static no-arbitrage over arbitrary probability spaces and
-   Gatheral–Jacquier (2014) SSVI Theorems 4.1 and 4.2.
+Standalone challenge specification declaring the 63 primary specification definitions/structures and all 65 compared theorems of `OptionPricingMSARJ` across four pillars (auxiliary library definitions outside `Defs.lean`, such as `LiftGridSpec`, `specK3`, `kernelLiftSpec`, and `discCallPrice`, live in their respective proof modules):
+1. Theorem 1.1: Geometric-tail-summed log-trapezoid rough kernel lift (positivity, strict rate monotonicity, left-tail `HasSum` moments, strict complete monotonicity, pointwise and uniform $H \to (1/2)^-$ Heston limit, Euler reflection pole cancellation, and 3-way $L^1([0,1])$ split).
+2. Theorem 1.2: Two-scale affine `MS-ARJ` and `MS-ARJ-DE` Riccati ODEs, exact algebraic $Y$-basis drift-residual cancellation (stochastic Itô interpretation applies separately on the convergent strip), martingale fixed points, closed-form CIR fast factor, Citardauq scalar-quadratic IET integrator conservation, unconditional A-stability for the split scalar linear test equation, and exact nested limits/identities (Heston 1993, Black–Scholes–Merton 1973 constant-term φ-ODE identity, Bates-SVJ-VP).
+3. Theorem 1.3: risk-neutral Q-GKW minimum-variance delta (single-scale $V_t$-cancellation, constant-intensity contrast, two-scale variance-share affine combination under $F \ne 0$, $V_{\mathrm{rough}} + V_{\mathrm{fast}} \ne 0$, and $1 + \lambda_v E_{J^2} \ne 0$ — convex for nonnegative variances with positive sum, degree-0 homogeneity, bias law, fixed-Greeks partial derivative with respect to rough variance at fixed fast variance and conditional non-vanishing of its coefficient), Lebesgue exponential jump moments, single-solve affine characteristic-function factor derivatives, and scale-invariant cube-root no-trade band.
+4. Measure-theoretic 6-law martingale static no-arbitrage over arbitrary probability spaces and the pointwise $\theta$-derivative non-negativity, uniform wing-slope, and pointwise Durrleman density-positivity components of Gatheral–Jacquier (2014) SSVI Theorems 4.1 and 4.2 (calendar monotonicity across maturities additionally requires non-decreasing $\theta(T)$, and full absence of butterfly arbitrage additionally requires the right-tail limit $d_+ \to -\infty$).
 Generated and checked by AI systems. No human mathematician has yet refereed the proof.
 -/
 @[expose] public section
@@ -261,9 +249,10 @@ noncomputable def cirFastD (lamV μJ ρ ν γFast u τ : ℂ) : ℂ :=
   let gf := (bf - df) / (bf + df)
   let e := Complex.exp (-df * τ)
   ((bf - df) / ν ^ 2) * ((1 - e) / (1 - gf * e))
-/-- Instantaneous Kolmogorov/Itô drift residual of $M_t / M_{t^-}$ for the exponential-affine
-ansatz $M_t = \exp(i u X_t + \phi(\tau) + \sum_{j=0}^{K-1} c_j \psi_j(\tau) Y_t^{(j)} + D_{\mathrm{fast}}(\tau) V_t^{\mathrm{fast}})$
-in the standardized $Y$-basis. -/
+/-- Algebraic $Y$-basis drift-residual expression in `ℂ` (under the separately assumed stochastic
+model on the convergent analytic strip, this represents the instantaneous Kolmogorov/Itô drift
+coefficient of the normalized differential $dM_t / M_{t^-}$ for the exponential-affine ansatz
+$M_t = \exp(i u X_t + \phi(\tau) + \sum_{j=0}^{K-1} c_j \psi_j(\tau) Y_t^{(j)} + D_{\mathrm{fast}}(\tau) V_t^{\mathrm{fast}})$). -/
 noncomputable def itoDriftResidual {K : ℕ} (c lam Y ψ dψ : Fin K → ℂ)
     (vBase Vfast Dfast dDfast dphi lamV μJ ρ ν κ θ γFast u : ℂ) : ℂ :=
   let Vrough := vBase + ∑ j : Fin K, c j * Y j
@@ -278,7 +267,9 @@ noncomputable def itoDriftResidual {K : ℕ} (c lam Y ψ dψ : Fin K → ℂ)
     + Dfast * (-γFast * Vfast)
     + Complex.I * u * ρ * ν * Dfast * Vfast
     + (1 / 2 : ℂ) * ν ^ 2 * Dfast ^ 2 * Vfast)
-/-- Instantaneous Itô drift residual for the double-exponential `MS-ARJ-DE` extension. -/
+/-- Algebraic $Y$-basis drift-residual expression in `ℂ` for the double-exponential `MS-ARJ-DE`
+extension (representing the instantaneous Itô drift coefficient of $dM_t / M_{t^-}$ under the
+separately assumed stochastic model on the convergent analytic strip). -/
 noncomputable def itoDriftResidualDE {K : ℕ} (c lam Y ψ dψ : Fin K → ℂ)
     (vBase Vfast Dfast dDfast dphi lamV μJ lamVUp μJUp ρ ν κ θ γFast u : ℂ) : ℂ :=
   let Vrough := vBase + ∑ j : Fin K, c j * Y j
@@ -666,8 +657,11 @@ theorem varShare_mem_Icc {Vrough Vfast : ℝ} (hVr : 0 ≤ Vrough) (hVf : 0 ≤ 
     (hVtot : 0 < Vrough + Vfast) :
     varShare Vrough Vfast ∈ Set.Icc (0 : ℝ) 1 := by
   sorry
-/-- **Theorem 1.3(b) — Exact Two-Scale Variance-Share Convex Combination:**
-Holding the Greeks and jump moments $(C_F, \mathcal{V}^{\mathrm{rough}}, \mathcal{V}^{\mathrm{fast}}, E_{JC}, E_{J^2})$ fixed,
+/-- **Theorem 1.3(b) — Exact Two-Scale Variance-Share Affine Combination:**
+Holding the Greeks and jump moments $(C_F, \mathcal{V}^{\mathrm{rough}}, \mathcal{V}^{\mathrm{fast}}, E_{JC}, E_{J^2})$ fixed
+on the full Lean domain $F \ne 0$, $V^{\mathrm{rough}} + V^{\mathrm{fast}} \ne 0$, and $1 + \lambda_v E_{J^2} \ne 0$
+(becoming a convex combination when $V^{\mathrm{rough}}, V^{\mathrm{fast}} \ge 0$ and $V^{\mathrm{rough}} + V^{\mathrm{fast}} > 0$
+via `varShare_mem_Icc`),
 $$\Delta_t^{\mathrm{MV}}(V^{\mathrm{rough}}, V^{\mathrm{fast}})
   = w_t\,\Delta^{\mathrm{MV,rough}} + (1 - w_t)\,\Delta^{\mathrm{MV,fast}},
   \qquad w_t = \frac{V^{\mathrm{rough}}}{V^{\mathrm{rough}} + V^{\mathrm{fast}}}.$$ -/
@@ -713,8 +707,11 @@ theorem mv_delta_two_scale_deriv_Vrough {F Vrough Vfast : ℝ}
       ((ρ * ν / (F * (1 + lamV * Ej2))) * (Vfast / (Vrough + Vfast) ^ 2) * (vegaRough - vegaFast))
       Vrough := by
   sorry
-/-- Non-vanishing of the variance-share sensitivity whenever $\rho \ne 0$, $\nu \ne 0$,
-$V^{\mathrm{fast}} > 0$, and $\mathcal{V}^{\mathrm{rough}} \ne \mathcal{V}^{\mathrm{fast}}$. -/
+/-- Conditional non-vanishing of the fixed-Greeks rough-variance partial derivative coefficient
+(at fixed fast variance) whenever
+$F \ne 0$, $V^{\mathrm{rough}} + V^{\mathrm{fast}} \ne 0$, $V^{\mathrm{fast}} \ne 0$,
+$1 + \lambda_v E_{J^2} \ne 0$, $\rho \ne 0$, $\nu \ne 0$, and
+$\mathcal{V}^{\mathrm{rough}} \ne \mathcal{V}^{\mathrm{fast}}$. -/
 theorem mv_delta_two_scale_deriv_Vrough_ne_zero {F Vrough Vfast ρ ν vegaRough vegaFast lamV Ej2 : ℝ}
     (hF : F ≠ 0) (hVtot : Vrough + Vfast ≠ 0) (hVf : Vfast ≠ 0)
     (hρ : ρ ≠ 0) (hν : ν ≠ 0) (hvg : vegaRough ≠ vegaFast) (hden : 1 + lamV * Ej2 ≠ 0) :
@@ -814,15 +811,20 @@ noncomputable def ssviRad (k φ ρ : ℝ) : ℝ :=
 $w(k; \theta, \varphi, \rho) = \frac{\theta}{2}\bigl(1 + \rho\varphi k + \sqrt{(\varphi k + \rho)^2 + 1 - \rho^2}\bigr)$. -/
 noncomputable def ssviTotalVar (k θ φ ρ : ℝ) : ℝ :=
   (1 / 2) * θ * (1 + ρ * (φ * k) + ssviRad k φ ρ)
-/-- Analytical first log-moneyness derivative $w'(k) = \frac{\theta\varphi}{2}(\rho + \frac{\varphi k + \rho}{\mathrm{rad}})$. -/
+/-- Analytical first log-moneyness derivative expression
+$w'(k) = \frac{\theta\varphi}{2}(\rho + \frac{\varphi k + \rho}{\mathrm{rad}})$
+(equals the classical $k$-derivative of `ssviTotalVar` on the smooth slice $|\rho| < 1$). -/
 noncomputable def ssviTotalVarDeriv (k θ φ ρ : ℝ) : ℝ :=
   (1 / 2) * θ * φ * (ρ + (φ * k + ρ) / ssviRad k φ ρ)
-/-- Analytical second log-moneyness derivative $w''(k) = \frac{\theta\varphi^2 (1 - \rho^2)}{2\,\mathrm{rad}^3}$. -/
+/-- Analytical second log-moneyness derivative expression
+$w''(k) = \frac{\theta\varphi^2 (1 - \rho^2)}{2\,\mathrm{rad}^3}$
+(equals the classical second $k$-derivative of `ssviTotalVar` on the smooth slice $|\rho| < 1$). -/
 noncomputable def ssviTotalVarSecondDeriv (k θ φ ρ : ℝ) : ℝ :=
   (1 / 2) * θ * φ ^ 2 * (1 - ρ ^ 2) / (ssviRad k φ ρ) ^ 3
-/-- Analytical $\theta$-derivative of Gatheral–Jacquier (2014) SSVI total implied variance
-$w(k, \theta) = \frac{\theta}{2}(1 + \rho\varphi(\theta) k + \mathrm{rad}(k; \varphi(\theta), \rho))$
-at $\varphi = \varphi(\theta)$ with derivative $\varphi' = \varphi'(\theta)$. -/
+/-- Analytical $\theta$-derivative expression for Gatheral–Jacquier (2014) SSVI total implied
+variance $w(k, \theta) = \frac{\theta}{2}(1 + \rho\varphi(\theta) k + \mathrm{rad}(k; \varphi(\theta), \rho))$
+at $\varphi = \varphi(\theta)$ with derivative $\varphi' = \varphi'(\theta)$
+(equals the classical $\theta$-derivative on the smooth slice $|\rho| < 1$ when `HasDerivAt φ φ' θ`). -/
 noncomputable def ssviTotalVarThetaDeriv (k θ φ φ' ρ : ℝ) : ℝ :=
   (1 / 2) * (1 + ρ * (φ * k) + ssviRad k φ ρ) +
     (1 / 2) * θ * (ρ * (φ' * k) + (φ * k + ρ) * (φ' * k) / ssviRad k φ ρ)
@@ -870,19 +872,22 @@ theorem ssviTotalVar_hasDerivAt (k θ φ ρ : ℝ) (hρ : |ρ| < 1) :
     HasDerivAt (fun x : ℝ => ssviTotalVar x θ φ ρ) (ssviTotalVarDeriv k θ φ ρ) k := by
   sorry
 /-- Exact closed-form second derivative identity for SSVI total implied variance w.r.t.
-log-moneyness $k$ for $|\rho| < 1$ (strict convexity $w''(k) > 0$ additionally requires
-$\theta > 0$ and $\varphi > 0$, proved separately in the library theorem
-`ssviTotalVarSecondDeriv_pos`, which is not selected in `comparator.json`). -/
+log-moneyness $k$ for $|\rho| < 1$ (strict convexity $w''(k) > 0$ is proved under the sufficient
+conditions $\theta > 0$ and $\varphi > 0$ in the library theorem `ssviTotalVarSecondDeriv_pos`,
+which is not selected in `comparator.json`; on $|\rho| < 1$, positivity holds whenever
+$\theta > 0$ and $\varphi \ne 0$). -/
 theorem ssviTotalVarDeriv_hasDerivAt (k θ φ ρ : ℝ) (hρ : |ρ| < 1) :
     HasDerivAt (fun x : ℝ => ssviTotalVarDeriv x θ φ ρ) (ssviTotalVarSecondDeriv k θ φ ρ) k := by
   sorry
-/-- **Gatheral–Jacquier (2014) Theorem 4.1 (Full Calculus Calendar-Spread Sufficiency):**
+/-- **Gatheral–Jacquier (2014) Theorem 4.1 (Pointwise $\theta$-Derivative Non-Negativity Component):**
 For any differentiable $\varphi : \mathbb{R} \to \mathbb{R}$ with derivative $\varphi'$ at $\theta$,
 positive value $\varphi(\theta) > 0$, $|\rho| < 1$, and log-elasticity
 $r = (\varphi(\theta) + \theta \varphi') / \varphi(\theta)$ satisfying $0 \le r$ and
 $\rho^2 r \le 1 + \sqrt{1 - \rho^2}$, the exact $\theta$-derivative of the SSVI total implied
 variance $t \mapsto w(k, t, \varphi(t), \rho)$ equals `ssviTotalVarThetaDeriv k θ (φ θ) φ' ρ`
-and satisfies $\partial_\theta w(k, \theta) \ge 0$ unconditionally for every $k \in \mathbb{R}$. -/
+and satisfies $\partial_\theta w(k, \theta) \ge 0$ for every $k \in \mathbb{R}$ (full
+surface-level calendar monotonicity across maturities additionally requires $\theta(T)$
+non-decreasing in maturity $T$). -/
 theorem ssvi_thm41_calendar_hasDerivAt_nonneg (k θ : ℝ) {φ : ℝ → ℝ} {φ' ρ : ℝ}
     (hφ : HasDerivAt φ φ' θ) (hφ_pos : 0 < φ θ) (hρ : |ρ| < 1)
     (hr0 : 0 ≤ (φ θ + θ * φ') / φ θ)
@@ -891,7 +896,8 @@ theorem ssvi_thm41_calendar_hasDerivAt_nonneg (k θ : ℝ) {φ : ℝ → ℝ} {�
         (ssviTotalVarThetaDeriv k θ (φ θ) φ' ρ) θ ∧
       0 ≤ ssviTotalVarThetaDeriv k θ (φ θ) φ' ρ := by
   sorry
-/-- SSVI-specific uniform wing-slope bound: under the strict Gatheral–Jacquier (2014) Theorem 4.2
+/-- SSVI-specific uniform wing-slope bound: under the smooth positive-slice domain
+$\theta > 0$, $\varphi > 0$, $|\rho| < 1$ and the strict Gatheral–Jacquier (2014) Theorem 4.2
 condition $\theta \varphi (1 + |\rho|) < 4$, we have $|w'(k)| < 2$ for every $k \in \mathbb{R}$.
 
 This model-specific derivative inequality is distinct from Roger Lee's (2004) general asymptotic

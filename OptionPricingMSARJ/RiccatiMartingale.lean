@@ -25,11 +25,17 @@ and IET integrator properties for the Multi-Scale Affine Rough-Jump (`MS-ARJ`) f
    $K$-dimensional lifted rough Riccati RHS `riccatiRHS_rough`, the fast-shock CIR RHS
    `riccatiRHS_fast` with closed-form solution `cirFastD` (`cirFastD_hasDerivAt`), and the
    constant-term ODE `riccatiRHS_phi`.
-2. **Exact Algebraic $Y$-Basis Itô Drift Cancellation:**
+2. **Exact Algebraic $Y$-Basis Drift-Residual Cancellation:**
    Proves over `ℂ` for every $K \in \mathbb{N}$ (`y_basis_ito_drift_zero`,
-   `y_basis_ito_drift_zero_DE`) that the exponential-affine ansatz
+   `y_basis_ito_drift_zero_DE`) exact algebraic cancellation of the defined drift-residual
+   expressions (`itoDriftResidual`, `itoDriftResidualDE`) whenever the Riccati
+   RHS relations hold. The stochastic interpretation as zero instantaneous Kolmogorov/Itô
+   drift of the exponential-affine process
    $M_t = \exp(i u X_t + \phi(\tau) + \sum_{j=0}^{K-1} c_j \psi_j(\tau) Y_t^{(j)} + D_{\mathrm{fast}}(\tau) V_t^{\mathrm{fast}})$
-   has identically zero instantaneous Kolmogorov/Itô drift whenever the Riccati ODEs hold.
+   applies separately to the assumed stochastic model on the convergent analytic strip where
+   the jump-mark expectation converges (outside that strip, e.g., downward exponential jumps
+   with $\mu_J = 1$ at $u = i$, the jump expectation diverges even though the totalized
+   rational Riccati expressions remain defined in Lean).
 3. **Conditional Martingale Conservation & Discrete IET Step Preservation (`u = -i`):**
    (i) Under `hμ : 1 + μJ ≠ 0` (`riccati_martingale_fixed_point`, plus `1 - μJUp ≠ 0` in `_DE`),
    $\alpha_0(-i) = 0$, $F(-i, 0) = 0$, and all Riccati RHS vanish at $\psi \equiv 0, D_{\mathrm{fast}} \equiv 0$;

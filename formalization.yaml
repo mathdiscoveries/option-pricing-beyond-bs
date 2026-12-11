@@ -3,7 +3,7 @@ version: "v0.4"
 
 project:
   name: "Multi-Scale Affine Rough-Jump Option Pricing and Minimum-Variance Hedging"
-  description: "This Lean 4 + Mathlib package formalizes 65 structural theorems of the Multi-Scale Affine Rough-Jump (MS-ARJ) option-pricing and minimum-variance hedging framework. Across four pillars, it proves: (1) positivity, rate monotonicity, geometric left-tail Laplace moments, complete monotonicity, uniform convergence to 1 on [0, T] as H -> (1/2)^-, Euler reflection cancellation, and a closed-head three-way L^1([0, 1]) split for a log-trapezoid rough kernel lift; (2) standardized Y-basis Ito drift cancellation, CIR fast-shock Riccati solutions, martingale fixed points, implicit exponential-trapezoidal (IET) zero-state conservation, split scalar-linear complex A-stability, and Heston, BSM, and Bates-SVJ-VP limits; (3) Q-GKW minimum-variance single-scale variance cancellation, two-scale variance-share combination and bias laws, Lebesgue exponential jump moments, single-solve affine factor derivatives, finite COS-sum differentiated accumulators, and scale-invariant cube-root no-trade-band algebra; and (4) six measure-theoretic martingale static no-arbitrage laws plus the pointwise theta-derivative non-negativity, wing-slope, and Durrleman density-positivity components of Gatheral-Jacquier SSVI Theorems 4.1 and 4.2. Pathwise SDE existence, singular-control asymptotics, interval bounds, and empirical benchmarks stay outside Lean. Companion page: https://mathdiscoveries.org/results/option-pricing-beyond-bs"
+  description: "This Lean 4 + Mathlib package formalizes 65 structural theorems of the Multi-Scale Affine Rough-Jump (MS-ARJ) option-pricing and minimum-variance hedging framework. Across four pillars, it proves: (1) positivity, rate monotonicity, geometric left-tail Laplace moments, complete monotonicity, uniform convergence to 1 on [0, T] as H -> (1/2)^-, Euler reflection cancellation, and a closed-head three-way L^1([0, 1]) split for a log-trapezoid rough kernel lift; (2) standardized Y-basis algebraic drift-residual cancellation, CIR fast-shock Riccati solutions, martingale fixed points, implicit exponential-trapezoidal (IET) zero-state conservation, split scalar-linear complex A-stability, Heston and Bates-SVJ-VP limits, and the Black-Scholes-Merton (1973) constant-term phi-ODE identity; (3) Q-GKW minimum-variance single-scale variance cancellation, two-scale variance-share combination, bias, and derivative laws, Lebesgue exponential jump moments, single-solve affine factor derivatives, finite COS-sum differentiated accumulators, and scale-invariant cube-root no-trade-band algebra; and (4) six measure-theoretic martingale static no-arbitrage laws plus the pointwise theta-derivative non-negativity, wing-slope, and Durrleman density-positivity components of Gatheral-Jacquier SSVI Theorems 4.1 and 4.2. Pathwise SDE existence, singular-control asymptotics, interval bounds, and empirical benchmarks stay outside Lean. Companion page: https://mathdiscoveries.org/results/option-pricing-beyond-bs"
   authors:
     - "Tyler B. Hughes"
   license: "Apache-2.0"
@@ -52,7 +52,7 @@ sources:
     location: "Quantitative Finance 14(1) (2014), 59-71 (Theorem 4.1, Theorem 4.2)"
     relationship: independently-proves
     author_endorsement: not-contacted
-    note: "This formalization independently proves in Lean 4 the pointwise theta-derivative non-negativity component of Gatheral and Jacquier's (2014) Theorem 4.1 (full surface-level calendar monotonicity over maturity additionally requires theta(T) non-decreasing in maturity T), the uniform wing-slope bound |w'(k)| < 2 under the hypothesis theta * phi * (1 + |rho|) < 4 (ssvi_wing_slope_bound), and pointwise Durrleman density positivity g(k) > 0 under Theorem 4.2's weak parameter inequalities (ssvi_thm42_durrleman_pos; full absence of butterfly arbitrage additionally requires the separate option-price right-tail limit d_+ -> -infty, for which Gatheral and Jacquier's Theorem 4.2 assumes the sufficient strict condition theta * phi * (1 + |rho|) < 4)."
+    note: "This formalization independently proves in Lean 4 the pointwise theta-derivative non-negativity component of Gatheral and Jacquier's (2014) Theorem 4.1 (full surface-level calendar monotonicity over maturity additionally requires theta(T) non-decreasing in maturity T), the uniform wing-slope bound |w'(k)| < 2 under theta > 0, phi > 0, |rho| < 1, and theta * phi * (1 + |rho|) < 4 (ssvi_wing_slope_bound), and pointwise Durrleman density positivity g(k) > 0 under Theorem 4.2's weak parameter inequalities (ssvi_thm42_durrleman_pos; full absence of butterfly arbitrage additionally requires the separate option-price right-tail limit d_+ -> -infty, for which Gatheral and Jacquier's Theorem 4.2 assumes the sufficient strict condition theta * phi * (1 + |rho|) < 4)."
   - title: "A Closed-Form Solution for Options with Stochastic Volatility with Applications to Bond and Currency Options"
     authors:
       - "Steven L. Heston"
@@ -71,7 +71,7 @@ sources:
     location: "Journal of Political Economy 81(3) (1973), 637-654"
     relationship: background
     author_endorsement: not-contacted
-    note: "Constant-volatility benchmark: its characteristic exponent solves the constant-term phi-ODE in the nu = 0, lambda_v = 0 specialization (an algebraic component identity, not recovery of the complete affine characteristic function)."
+    note: "Constant-volatility benchmark: its characteristic exponent solves the constant-term phi-ODE in the specialization nu = 0, lambda_v = 0 with kappa = 0 or theta = v0 (an algebraic component identity, not recovery of the complete affine characteristic function)."
   - title: "Theory of Rational Option Pricing"
     authors:
       - "Robert C. Merton"
@@ -109,6 +109,16 @@ sources:
     relationship: background
     author_endorsement: not-contacted
     note: "Markovian multifactor approximation and lifted Volterra SDE existence cited for outside-Lean Proposition 2.6."
+  - title: "Weak Markovian Approximations of Rough Heston"
+    authors:
+      - "Christian Bayer"
+      - "Simon Breneis"
+    id: "https://arxiv.org/abs/2309.07023"
+    type: paper
+    location: "arXiv:2309.07023 (2023)"
+    relationship: background
+    author_endorsement: not-contacted
+    note: "Weak European option pricing error bounds in terms of L^1([0, T]) kernel error and super-polynomial convergence of weak Markovian quadrature lifts for rough Heston, motivating the 3-way L^1([0, 1]) kernel-error split."
   - title: "An Asymptotic Analysis of an Optimal Hedging Model for Option Pricing with Transaction Costs"
     authors:
       - "A. E. Whalley"
@@ -163,14 +173,14 @@ automation:
     - method: agent
       models: []
       framework: "AI systems"
-      tool_setup: "Human-directed automated research and Lean 4 formalization workflow using AI systems paired with local Lean 4 kernel checking (lake build, OptionPricingMSARJ/Verify.lean, OptionPricingMSARJ/Sanity.lean) and Comparator configuration for Palomar submission; individual AI model versions and session logs are unrecorded in this archive."
+      tool_setup: "Human-directed automated research and Lean 4 formalization workflow using AI systems paired with local Lean 4 kernel checking (lake build, OptionPricingMSARJ/Verify.lean, OptionPricingMSARJ/Sanity.lean) and Comparator configuration for Palomar submission; proof-generation model versions, prompt transcripts, and session logs are omitted from standalone public reader exports (recorded in internal repository metadata only)."
       cost:
         wall_time: "not tracked"
         spend_usd: "not tracked"
         hardware: "not tracked"
       prompting_notes: "The human author selected the problem scope, built and operated the automated workflow, and curated the repository; automated AI systems carried out mathematical discovery, proof drafting, Lean 4 formalization, and statement-fidelity checks, while local mechanical proof checking was performed by the Lean 4 kernel and Palomar Comparator verification takes place in the Palomar submission pipeline."
   spend_usd: "not tracked"
-  notes: "Generated and checked by AI systems. Role split: the human author defined the problem scope, operated the automated workflow, and curated the repository without manually authoring or refereeing the proofs; automated AI systems handled mathematical discovery, Lean 4 formalization, and statement-fidelity checks, while the Lean 4 kernel (lake build, OptionPricingMSARJ/Verify.lean axiom checks, and OptionPricingMSARJ/Sanity.lean witness checks) performed local mechanical proof checking; Palomar Comparator verification takes place upon submission to the Palomar Registry (no completed Palomar mechanical report is pinned in this repository). Specific AI model names, versions, and prompt transcripts are unrecorded in this repository (models: []). No human mathematician has yet refereed the proof."
+  notes: "Generated and checked by AI systems. Role split: the human author defined the problem scope, operated the automated workflow, and curated the repository without manually authoring or refereeing the proofs; automated AI systems handled mathematical discovery, Lean 4 formalization, and statement-fidelity checks, while the Lean 4 kernel (lake build, OptionPricingMSARJ/Verify.lean axiom checks, and OptionPricingMSARJ/Sanity.lean witness checks) performed local mechanical proof checking; Palomar Comparator verification takes place upon submission to the Palomar Registry (no completed Palomar mechanical report is pinned in this repository). Proof-generation model identities, prompt transcripts, and session logs are omitted from standalone public reader exports (models: []; recorded in internal repository metadata only). No human mathematician has yet refereed the proof."
 
 fidelity:
   divergences: "65 of 72 tracked atomic statements in Table 8 of the companion preprint (including Section 3.3 finite COS-sum accumulator differentiation C65 / Lemma 3.37) are formalized at exact mathematical fidelity in pure-kernel Lean 4. Seven companion-paper propositions (E1-E7 in Table 8) remain outside Lean: pathwise Volterra/CIR SDE existence and Feynman-Kac representation (Proposition 2.6, written proof citing Abi Jaber & El Euch 2019), singular-control kappa_tc^(1/3) no-trade-band asymptotics (Proposition 3.42, written motivation citing Whalley & Wilmott 1997 / Kallsen & Muhle-Karbe 2015), outward-rounded 2D mpmath.iv kernel error bounds (Proposition 3.16), and numerical COS/Romberg/Gauss-Laguerre/Monte Carlo empirical benchmarks (Propositions 3.23, 3.24, 3.43, 4.1); the external Python computations for E3-E7 are reported in the companion materials, whose scripts and receipts are absent from this standalone package and cannot be independently confirmed from this record."
@@ -219,9 +229,9 @@ alignment:
     - name: "cirFastD_hasDerivAt"
       informal: "Under non-vanishing denominators, cirFastD satisfies the exact complex CIR fast-shock Riccati ODE."
     - name: "y_basis_ito_drift_zero"
-      informal: "Exact standardized Y-basis Kolmogorov/Ito drift cancellation over C for MS-ARJ for every mode count K in N."
+      informal: "Exact algebraic cancellation over C of the standardized Y-basis drift-residual expression itoDriftResidual for MS-ARJ for every mode count K in N upon substituting the three Riccati RHS relations for dpsi, dDfast, and dphi (the stochastic Ito interpretation applies separately on the convergent analytic strip)."
     - name: "y_basis_ito_drift_zero_DE"
-      informal: "Exact standardized Y-basis Kolmogorov/Ito drift cancellation over C for double-exponential MS-ARJ-DE for every K in N."
+      informal: "Exact algebraic cancellation over C of the standardized Y-basis drift-residual expression itoDriftResidualDE for double-exponential MS-ARJ-DE for every K in N upon substituting the three Riccati RHS relations for dpsi, dDfast, and dphi (the stochastic Ito interpretation applies separately on the convergent analytic strip)."
     - name: "riccati_martingale_fixed_point"
       informal: "At u = -i with 1 + mu_J != 0, the MS-ARJ generator and all three Riccati ODE right-hand sides vanish at zero."
     - name: "riccati_martingale_fixed_point_DE"
@@ -265,13 +275,13 @@ alignment:
     - name: "varShare_mem_Icc"
       informal: "The dimensionless rough-variance share w_t = V_rough / (V_rough + V_fast) lies in [0, 1] when V_rough, V_fast >= 0 and V_rough + V_fast > 0."
     - name: "mv_delta_two_scale_convex_combination"
-      informal: "Holding the Greeks and jump moments (C_F, vega_rough, vega_fast, E_{JC}, E_{J^2}) fixed, two-scale MV delta equals the exact variance-share affine combination w_t * mvDeltaRough + (1 - w_t) * mvDeltaFast (convex when V_rough, V_fast >= 0 by varShare_mem_Icc)."
+      informal: "Holding the Greeks and jump moments (C_F, vega_rough, vega_fast, E_{JC}, E_{J^2}) fixed, under F != 0, V_rough + V_fast != 0, and 1 + lambda_v * E_{J^2} != 0, two-scale MV delta equals the exact variance-share affine combination w_t * mvDeltaRough + (1 - w_t) * mvDeltaFast (convex when V_rough, V_fast >= 0 with V_rough + V_fast > 0 by varShare_mem_Icc)."
     - name: "mv_delta_two_scale_homogeneous_deg_zero"
       informal: "Two-scale MV delta is strictly degree-0 homogeneous under (V_rough, V_fast) -> (alpha * V_rough, alpha * V_fast) for alpha != 0, holding the Greeks and jump moments (C_F, vega_rough, vega_fast, E_{JC}, E_{J^2}) fixed (repricing an option while varying state variance also alters these Greeks implicitly)."
     - name: "mv_delta_two_scale_naive_bias"
       informal: "Holding the Greeks and jump moments (C_F, vega_rough, vega_fast, E_{JC}, E_{J^2}) fixed, exact closed-form bias of applying the single-scale MV formula to the two-scale model."
     - name: "mv_delta_two_scale_deriv_Vrough"
-      informal: "Exact partial derivative of two-scale mvDeltaRaw with respect to V_rough, holding the Greeks and jump moments (C_F, vega_rough, vega_fast, E_{JC}, E_{J^2}) fixed (repricing an option while varying state variance also alters these Greeks implicitly)."
+      informal: "Exact partial derivative of two-scale mvDeltaRaw with respect to V_rough under F != 0, V_rough + V_fast != 0, and 1 + lambda_v * E_{J^2} != 0, holding the Greeks and jump moments (C_F, vega_rough, vega_fast, E_{JC}, E_{J^2}) fixed (repricing an option while varying state variance also alters these Greeks implicitly)."
     - name: "mv_delta_two_scale_deriv_Vrough_ne_zero"
       informal: "Strict non-vanishing of the rough-variance derivative whenever F, V_rough + V_fast, V_fast, rho, nu, 1 + lambda_v * E_{J^2} are non-zero and vegaRough != vegaFast."
     - name: "exp_jump_char_func"
@@ -285,11 +295,11 @@ alignment:
     - name: "exp_up_jump_second_moment"
       informal: "Exact Lebesgue second moment E[(exp(J_up) - 1)^2] = 2 mu^2 / ((1 - mu)(1 - 2 mu)) for upward exponential jumps (0 < mu < 1/2)."
     - name: "affineCharFunc_hasDerivAt_Y"
-      informal: "Exact complex partial derivative of affineCharFunc with respect to factor state Y_k equals c_k * psi_k * phi."
+      informal: "Exact complex partial derivative of affineCharFunc with respect to factor state Y_k equals c_k * psi_k * affineCharFunc(phi, D_fast, c, psi, Y, V_fast)."
     - name: "affineCharFunc_sum_Y_deriv"
-      informal: "Sum of rough-factor derivatives equals (sum_k c_k psi_k) * phi, enabling single-Riccati-solve factor vegas."
+      informal: "Sum of rough-factor derivatives equals (sum_k c_k psi_k) * affineCharFunc(phi, D_fast, c, psi, Y, V_fast), enabling single-Riccati-solve factor vegas."
     - name: "affineCharFunc_hasDerivAt_Vfast"
-      informal: "Exact complex partial derivative of affineCharFunc with respect to V_fast equals D_fast * phi."
+      informal: "Exact complex partial derivative of affineCharFunc with respect to V_fast equals D_fast * affineCharFunc(phi, D_fast, c, psi, Y, V_fast)."
     - name: "ntbHalfWidth_nonneg"
       informal: "The cube-root no-trade-band half-width ntbHalfWidth is non-negative whenever c_ntb >= 0 and kappa_tc >= 0."
     - name: "ntbHalfWidth_scale_invariant"
@@ -307,9 +317,9 @@ alignment:
     - name: "ssviTotalVarDeriv_hasDerivAt"
       informal: "Exact second log-moneyness derivative of Gatheral-Jacquier SSVI total implied variance for |rho| < 1."
     - name: "ssvi_thm41_calendar_hasDerivAt_nonneg"
-      informal: "Gatheral-Jacquier (2014) Theorem 4.1 (pointwise theta-derivative component): exact theta-derivative of SSVI total implied variance w(k, theta) is non-negative for all k in R under the log-elasticity sufficiency bounds (full surface-level calendar monotonicity over maturity additionally requires theta(T) non-decreasing in maturity T)."
+      informal: "Gatheral-Jacquier (2014) Theorem 4.1 (pointwise theta-derivative component): under HasDerivAt phi phi' theta, 0 < phi theta, |rho| < 1, and the log-elasticity sufficiency bounds, the exact theta-derivative of SSVI total implied variance w(k, theta) is non-negative for all k in R (full surface-level calendar monotonicity over maturity additionally requires theta(T) non-decreasing in maturity T)."
     - name: "ssvi_wing_slope_bound"
-      informal: "SSVI-specific uniform derivative bound |w'(k)| < 2 for every k in R under the strict Gatheral-Jacquier Theorem 4.2 hypothesis theta * phi * (1 + |rho|) < 4 (a model-specific inequality, distinct from Lee's (2004) general asymptotic moment-formula bound)."
+      informal: "SSVI-specific uniform derivative bound |w'(k)| < 2 for every k in R under theta > 0, phi > 0, |rho| < 1, and theta * phi * (1 + |rho|) < 4 (a model-specific inequality, distinct from Lee's (2004) general asymptotic moment-formula bound)."
     - name: "ssvi_thm42_durrleman_pos"
       informal: "Gatheral-Jacquier (2014) Theorem 4.2 (pointwise Durrleman density positivity): strict positivity g(k) > 0 of the Durrleman density for all k in R when theta > 0, phi > 0, |rho| < 1, theta * phi * (1 + |rho|) <= 4, and theta * phi^2 * (1 + |rho|) <= 4 (does not formalize the separate option-price right-tail limit d_+ -> -infty needed for full absence of butterfly arbitrage, for which Gatheral-Jacquier Theorem 4.2 assumes the sufficient strict condition theta * phi * (1 + |rho|) < 4, used as a hypothesis in ssvi_wing_slope_bound)."
     - name: "cosSumPrice_single_solve_accumulators"

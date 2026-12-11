@@ -194,9 +194,10 @@ noncomputable def cirFastD (lamV μJ ρ ν γFast u τ : ℂ) : ℂ :=
   let e := Complex.exp (-df * τ)
   ((bf - df) / ν ^ 2) * ((1 - e) / (1 - gf * e))
 
-/-- Instantaneous Kolmogorov/Itô drift residual of $M_t / M_{t^-}$ for the exponential-affine
-ansatz $M_t = \exp(i u X_t + \phi(\tau) + \sum_{j=0}^{K-1} c_j \psi_j(\tau) Y_t^{(j)} + D_{\mathrm{fast}}(\tau) V_t^{\mathrm{fast}})$
-in the standardized $Y$-basis. -/
+/-- Algebraic $Y$-basis drift-residual expression in `ℂ` (under the separately assumed stochastic
+model on the convergent analytic strip, this represents the instantaneous Kolmogorov/Itô drift
+coefficient of the normalized differential $dM_t / M_{t^-}$ for the exponential-affine ansatz
+$M_t = \exp(i u X_t + \phi(\tau) + \sum_{j=0}^{K-1} c_j \psi_j(\tau) Y_t^{(j)} + D_{\mathrm{fast}}(\tau) V_t^{\mathrm{fast}})$). -/
 noncomputable def itoDriftResidual {K : ℕ} (c lam Y ψ dψ : Fin K → ℂ)
     (vBase Vfast Dfast dDfast dphi lamV μJ ρ ν κ θ γFast u : ℂ) : ℂ :=
   let Vrough := vBase + ∑ j : Fin K, c j * Y j
@@ -212,7 +213,9 @@ noncomputable def itoDriftResidual {K : ℕ} (c lam Y ψ dψ : Fin K → ℂ)
     + Complex.I * u * ρ * ν * Dfast * Vfast
     + (1 / 2 : ℂ) * ν ^ 2 * Dfast ^ 2 * Vfast)
 
-/-- Instantaneous Itô drift residual for the double-exponential `MS-ARJ-DE` extension. -/
+/-- Algebraic $Y$-basis drift-residual expression in `ℂ` for the double-exponential `MS-ARJ-DE`
+extension (representing the instantaneous Itô drift coefficient of $dM_t / M_{t^-}$ under the
+separately assumed stochastic model on the convergent analytic strip). -/
 noncomputable def itoDriftResidualDE {K : ℕ} (c lam Y ψ dψ : Fin K → ℂ)
     (vBase Vfast Dfast dDfast dphi lamV μJ lamVUp μJUp ρ ν κ θ γFast u : ℂ) : ℂ :=
   let Vrough := vBase + ∑ j : Fin K, c j * Y j
@@ -410,17 +413,22 @@ $w(k; \theta, \varphi, \rho) = \frac{\theta}{2}\bigl(1 + \rho\varphi k + \sqrt{(
 noncomputable def ssviTotalVar (k θ φ ρ : ℝ) : ℝ :=
   (1 / 2) * θ * (1 + ρ * (φ * k) + ssviRad k φ ρ)
 
-/-- Analytical first log-moneyness derivative $w'(k) = \frac{\theta\varphi}{2}(\rho + \frac{\varphi k + \rho}{\mathrm{rad}})$. -/
+/-- Analytical first log-moneyness derivative expression
+$w'(k) = \frac{\theta\varphi}{2}(\rho + \frac{\varphi k + \rho}{\mathrm{rad}})$
+(equals the classical $k$-derivative of `ssviTotalVar` on the smooth slice $|\rho| < 1$). -/
 noncomputable def ssviTotalVarDeriv (k θ φ ρ : ℝ) : ℝ :=
   (1 / 2) * θ * φ * (ρ + (φ * k + ρ) / ssviRad k φ ρ)
 
-/-- Analytical second log-moneyness derivative $w''(k) = \frac{\theta\varphi^2 (1 - \rho^2)}{2\,\mathrm{rad}^3}$. -/
+/-- Analytical second log-moneyness derivative expression
+$w''(k) = \frac{\theta\varphi^2 (1 - \rho^2)}{2\,\mathrm{rad}^3}$
+(equals the classical second $k$-derivative of `ssviTotalVar` on the smooth slice $|\rho| < 1$). -/
 noncomputable def ssviTotalVarSecondDeriv (k θ φ ρ : ℝ) : ℝ :=
   (1 / 2) * θ * φ ^ 2 * (1 - ρ ^ 2) / (ssviRad k φ ρ) ^ 3
 
-/-- Analytical $\theta$-derivative of Gatheral–Jacquier (2014) SSVI total implied variance
-$w(k, \theta) = \frac{\theta}{2}(1 + \rho\varphi(\theta) k + \mathrm{rad}(k; \varphi(\theta), \rho))$
-at $\varphi = \varphi(\theta)$ with derivative $\varphi' = \varphi'(\theta)$. -/
+/-- Analytical $\theta$-derivative expression for Gatheral–Jacquier (2014) SSVI total implied
+variance $w(k, \theta) = \frac{\theta}{2}(1 + \rho\varphi(\theta) k + \mathrm{rad}(k; \varphi(\theta), \rho))$
+at $\varphi = \varphi(\theta)$ with derivative $\varphi' = \varphi'(\theta)$
+(equals the classical $\theta$-derivative on the smooth slice $|\rho| < 1$ when `HasDerivAt φ φ' θ`). -/
 noncomputable def ssviTotalVarThetaDeriv (k θ φ φ' ρ : ℝ) : ℝ :=
   (1 / 2) * (1 + ρ * (φ * k) + ssviRad k φ ρ) +
     (1 / 2) * θ * (ρ * (φ' * k) + (φ * k + ρ) * (φ' * k) / ssviRad k φ ρ)

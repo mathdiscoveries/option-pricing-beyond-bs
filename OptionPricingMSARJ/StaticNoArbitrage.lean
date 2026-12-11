@@ -17,7 +17,7 @@ import Mathlib.Analysis.SpecialFunctions.Sqrt
 import Mathlib.Tactic
 
 /-!
-# Exact Martingale Static No-Arbitrage Laws & Gatheral–Jacquier (2014) SSVI Sufficiency
+# Exact Martingale Static No-Arbitrage Laws & Gatheral–Jacquier (2014) SSVI Pointwise Components
 
 Pure-kernel Lean 4 formalization of:
 
@@ -44,12 +44,14 @@ Pure-kernel Lean 4 formalization of:
 2. **Gatheral–Jacquier (2014) SSVI Derivative, Wing-Slope, and Durrleman Density Components over `ℝ`:**
    - Exact first and second log-moneyness derivatives of $w(k; \theta, \varphi, \rho)$
      (`ssviTotalVar_hasDerivAt`, `ssviTotalVarDeriv_hasDerivAt`, plus library strict-convexity
-     theorem `ssviTotalVarSecondDeriv_pos` under $\theta > 0, \varphi > 0$),
+     theorem `ssviTotalVarSecondDeriv_pos` under $\theta > 0, \varphi > 0, |\rho| < 1$),
    - **Theorem 4.1 (Pointwise $\theta$-Derivative Non-Negativity Component,
      `ssvi_thm41_calendar_deriv_nonneg`, `ssvi_thm41_calendar_hasDerivAt_nonneg`):**
-     Under $|\rho| < 1$ and $0 \le r$ with $\rho^2 r \le 1 + \sqrt{1 - \rho^2}$,
-     $\partial_\theta w(k, \theta) \ge 0$ for all $k \in \mathbb{R}$ (full surface-level calendar
-     monotonicity over maturity additionally requires $\theta(T)$ non-decreasing in maturity $T$),
+     Under $|\rho| < 1$ and $0 \le r$ with $\rho^2 r \le 1 + \sqrt{1 - \rho^2}$ (and, for the
+     actual $\theta$-derivative `ssvi_thm41_calendar_hasDerivAt_nonneg`, additionally
+     `HasDerivAt φ φ' θ` and `0 < φ θ`), $\partial_\theta w(k, \theta) \ge 0$ for all
+     $k \in \mathbb{R}$ (full surface-level calendar monotonicity over maturity additionally
+     requires $\theta(T)$ non-decreasing in maturity $T$),
    - **Theorem 4.2 (Wing-Slope Bound & Pointwise Durrleman Density Positivity,
      `ssvi_wing_slope_bound`, `ssvi_thm42_durrleman_pos`):**
      Under $\theta > 0, \varphi > 0, |\rho| < 1$, the hypothesis $\theta\varphi(1 + |\rho|) < 4$
@@ -379,7 +381,7 @@ theorem martingale_all_six_static_no_arbitrage_laws
    fun _ _ _ h12 h23 => martingale_butterfly_convexity hF₂ h12 h23,
    fun K => martingale_calendar_monotonicity hm μ hF₂ hmart K⟩
 
-/-! ### Part 3: Gatheral–Jacquier (2014) SSVI Static-Arbitrage Sufficiency Inequalities (SSVI definitions in `Defs.lean`) -/
+/-! ### Part 3: Gatheral–Jacquier (2014) SSVI Derivative, Wing-Slope, and Pointwise Durrleman Density Components (SSVI definitions in `Defs.lean`) -/
 
 theorem ssviRad_sq (k φ ρ : ℝ) {hρ : |ρ| < 1} :
     (ssviRad k φ ρ) ^ 2 = (φ * k + ρ) ^ 2 + (1 - ρ ^ 2) := by
@@ -453,9 +455,10 @@ theorem ssviTotalVar_hasDerivAt (k θ φ ρ : ℝ) (hρ : |ρ| < 1) :
   exact hfull
 
 /-- Exact closed-form second derivative identity for SSVI total implied variance w.r.t.
-log-moneyness $k$ for $|\rho| < 1$ (strict convexity $w''(k) > 0$ additionally requires
-$\theta > 0$ and $\varphi > 0$, proved separately in `ssviTotalVarSecondDeriv_pos`, which is not
-selected in `comparator.json`). -/
+log-moneyness $k$ for $|\rho| < 1$ (strict convexity $w''(k) > 0$ is proved under the sufficient
+conditions $\theta > 0$ and $\varphi > 0$ in `ssviTotalVarSecondDeriv_pos`, which is not
+selected in `comparator.json`; on $|\rho| < 1$, positivity holds whenever $\theta > 0$ and
+$\varphi \ne 0$). -/
 theorem ssviTotalVarDeriv_hasDerivAt (k θ φ ρ : ℝ) (hρ : |ρ| < 1) :
     HasDerivAt (fun x : ℝ => ssviTotalVarDeriv x θ φ ρ) (ssviTotalVarSecondDeriv k θ φ ρ) k := by
   have hrad_pos : 0 < ssviRad k φ ρ := ssviRad_pos k φ ρ hρ
@@ -499,7 +502,7 @@ theorem ssviTotalVarSecondDeriv_pos (k : ℝ) {θ φ ρ : ℝ}
   have hrad : 0 < ssviRad k φ ρ := ssviRad_pos k φ ρ hρ
   positivity
 
-/-- **Gatheral–Jacquier (2014) Theorem 4.1 (Exact Calendar-Spread Sufficiency Inequality):**
+/-- **Gatheral–Jacquier (2014) Theorem 4.1 (Pointwise $\theta$-Derivative Numerator Inequality):**
 In dimensionless coordinate $x = \varphi(\theta) k$ and log-elasticity
 $r = \theta \frac{\partial_\theta(\theta \varphi(\theta))}{\theta \varphi(\theta)}$
 (equal to $1 - \gamma$ for power-law $\varphi(\theta) = \eta \theta^{-\gamma}$),
@@ -601,13 +604,15 @@ theorem ssvi_thm41_calendar_deriv_nonneg {ρ r x : ℝ}
         linarith [hid1]
       nlinarith
 
-/-- **Gatheral–Jacquier (2014) Theorem 4.1 (Full Calculus Calendar-Spread Sufficiency):**
+/-- **Gatheral–Jacquier (2014) Theorem 4.1 (Pointwise $\theta$-Derivative Non-Negativity Component):**
 For any differentiable $\varphi : \mathbb{R} \to \mathbb{R}$ with derivative $\varphi'$ at $\theta$,
 positive value $\varphi(\theta) > 0$, $|\rho| < 1$, and log-elasticity
 $r = (\varphi(\theta) + \theta \varphi') / \varphi(\theta)$ satisfying $0 \le r$ and
 $\rho^2 r \le 1 + \sqrt{1 - \rho^2}$, the exact $\theta$-derivative of the SSVI total implied
 variance $t \mapsto w(k, t, \varphi(t), \rho)$ equals `ssviTotalVarThetaDeriv k θ (φ θ) φ' ρ`
-and satisfies $\partial_\theta w(k, \theta) \ge 0$ unconditionally for every $k \in \mathbb{R}$. -/
+and satisfies $\partial_\theta w(k, \theta) \ge 0$ for every $k \in \mathbb{R}$ (full
+surface-level calendar monotonicity across maturities additionally requires $\theta(T)$
+non-decreasing in maturity $T$). -/
 theorem ssvi_thm41_calendar_hasDerivAt_nonneg (k θ : ℝ) {φ : ℝ → ℝ} {φ' ρ : ℝ}
     (hφ : HasDerivAt φ φ' θ) (hφ_pos : 0 < φ θ) (hρ : |ρ| < 1)
     (hr0 : 0 ≤ (φ θ + θ * φ') / φ θ)
@@ -690,7 +695,8 @@ theorem ssvi_thm41_calendar_hasDerivAt_nonneg (k θ : ℝ) {φ : ℝ → ℝ} {�
   have h2rad_pos : 0 < 2 * rad := by positivity
   exact nonneg_of_mul_nonneg_right (by linarith [hid, hnum_nn]) h2rad_pos
 
-/-- SSVI-specific uniform wing-slope bound: under the strict Gatheral–Jacquier (2014) Theorem 4.2
+/-- SSVI-specific uniform wing-slope bound: under the smooth positive-slice domain
+$\theta > 0$, $\varphi > 0$, $|\rho| < 1$ and the strict Gatheral–Jacquier (2014) Theorem 4.2
 condition $\theta \varphi (1 + |\rho|) < 4$, we have $|w'(k)| < 2$ for every $k \in \mathbb{R}$.
 
 This model-specific derivative inequality is distinct from Roger Lee's (2004) general asymptotic

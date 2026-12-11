@@ -32,20 +32,31 @@ exponential jump moments, affine factor vegas, and cube-root no-trade band for `
    - `mv_delta_single_scale_residual_form`: equivalence to the residual-jump form;
    - `mv_delta_single_scale_heston_limit`: no-jump ($\lambda_v = 0$) hedge-ratio identity in
      Heston form (algebraic, at fixed Greeks);
-   - `mv_delta_constant_intensity_deriv_V`: exact contrast showing that constant jump intensity
-     $\lambda_t \equiv \lambda_0$ breaks $V_t$-cancellation whenever the jump/diffusion hedge terms differ.
-3. **Exact Two-Scale Variance-Share Convex Combination, Scaling, & Bias Law:**
+   - `mv_delta_constant_intensity_deriv_V`: exact contrast showing that on its domain
+     ($F \ne 0$, $V + \lambda_0 E_{J^2} \ne 0$) constant jump intensity $\lambda_t \equiv \lambda_0$
+     breaks $V_t$-cancellation whenever $\lambda_0 \ne 0$ and the jump/diffusion hedge terms differ.
+3. **Exact Two-Scale Variance-Share Affine Combination, Scaling, & Bias Law:**
    For fixed $(F, C_F, \mathcal{V}^{\mathrm{rough}}, \mathcal{V}^{\mathrm{fast}}, \rho, \nu, \lambda_v, E_{JC}, E_{J^2})$ and rough-variance share
    $w_t = V^{\mathrm{rough}} / (V^{\mathrm{rough}} + V^{\mathrm{fast}})$ ($V^{\mathrm{rough}} + V^{\mathrm{fast}} \ne 0$):
-   - `mv_delta_two_scale_convex_combination`: $\mathrm{mvDeltaRaw} = w_t \Delta^{\mathrm{MV,rough}} + (1 - w_t) \Delta^{\mathrm{MV,fast}}$;
+   - `mv_delta_two_scale_convex_combination`: $\mathrm{mvDeltaRaw} = w_t \Delta^{\mathrm{MV,rough}} + (1 - w_t) \Delta^{\mathrm{MV,fast}}$
+     (an exact affine combination on the full Lean domain $F \ne 0$, $V^{\mathrm{rough}} + V^{\mathrm{fast}} \ne 0$,
+     and $1 + \lambda_v E_{J^2} \ne 0$, which becomes a convex combination when $V^{\mathrm{rough}}, V^{\mathrm{fast}} \ge 0$
+     and $V^{\mathrm{rough}} + V^{\mathrm{fast}} > 0$ by `varShare_mem_Icc`);
    - `mv_delta_two_scale_homogeneous_deg_zero` ($\alpha \ne 0$) & `mv_delta_two_scale_deriv_scale_zero` ($\alpha > 0$):
      degree-0 invariance under $(V^{\mathrm{rough}}, V^{\mathrm{fast}}) \mapsto (\alpha V^{\mathrm{rough}}, \alpha V^{\mathrm{fast}})$ at fixed Greeks;
    - `mv_delta_two_scale_reduces_to_single_scale`: exact reduction to single-scale at $V^{\mathrm{fast}} = 0$ ($w_t = 1$);
    - `mv_delta_two_scale_naive_bias` & `mv_delta_two_scale_naive_bias_unit_spot`: exact closed-form bias
      $(1 - w_t) \frac{(\rho\nu / F)(\mathcal{V}^{\mathrm{fast}} - \mathcal{V}^{\mathrm{rough}})}{1 + \lambda_v \mathbb{E}[(e^J - 1)^2]}$
      of applying the single-scale formula to the two-scale model;
-   - `mv_delta_two_scale_deriv_Vrough` & `mv_delta_two_scale_deriv_Vrough_ne_zero`: exact non-zero
-     variance-share derivative $\frac{\partial \Delta^{\mathrm{MV}}}{\partial V^{\mathrm{rough}}}$.
+   - `mv_delta_two_scale_deriv_Vrough`: exact fixed-Greeks partial derivative formula
+     $\frac{\partial \Delta^{\mathrm{MV}}}{\partial V^{\mathrm{rough}}} = \frac{\rho\nu}{F(1 + \lambda_v E_{J^2})} \cdot \frac{V^{\mathrm{fast}}}{(V^{\mathrm{rough}} + V^{\mathrm{fast}})^2} \cdot (\mathcal{V}^{\mathrm{rough}} - \mathcal{V}^{\mathrm{fast}})$
+     for $F \ne 0$, $V^{\mathrm{rough}} + V^{\mathrm{fast}} \ne 0$, and $1 + \lambda_v E_{J^2} \ne 0$
+     (which vanishes whenever $\rho = 0$, $\nu = 0$, $V^{\mathrm{fast}} = 0$, or
+     $\mathcal{V}^{\mathrm{rough}} = \mathcal{V}^{\mathrm{fast}}$);
+   - `mv_delta_two_scale_deriv_Vrough_ne_zero`: conditional non-vanishing of that derivative
+     when $F \ne 0$, $V^{\mathrm{rough}} + V^{\mathrm{fast}} \ne 0$, $V^{\mathrm{fast}} \ne 0$,
+     $1 + \lambda_v E_{J^2} \ne 0$, $\rho \ne 0$, $\nu \ne 0$, and
+     $\mathcal{V}^{\mathrm{rough}} \ne \mathcal{V}^{\mathrm{fast}}$.
 4. **Exact Exponential Jump-Expectation Moment Formulas (Lebesgue Integrals):**
    Proves directly via Mathlib Lebesgue integrals on `Set.Ioi (0 : ℝ)` for $J \sim -\mathrm{Exp}(1/\mu_J)$
    ($\mu_J > 0$):
@@ -153,7 +164,7 @@ theorem mv_delta_constant_intensity_deriv_V {F V : ℝ} (hF : F ≠ 0)
   · field_simp [hF, hden, hden2]
     ring
 
-/-! ### Two-Scale Variance-Share Convex Combination, Homogeneity, & Bias -/
+/-! ### Two-Scale Variance-Share Affine Combination (Convex Case), Homogeneity, & Bias -/
 
 /-- The dimensionless rough-variance share satisfies $w_t \in [0, 1]$ whenever
 $V^{\mathrm{rough}} \ge 0$, $V^{\mathrm{fast}} \ge 0$, and $V^{\mathrm{rough}} + V^{\mathrm{fast}} > 0$. -/
@@ -165,7 +176,10 @@ theorem varShare_mem_Icc {Vrough Vfast : ℝ} (hVr : 0 ≤ Vrough) (hVf : 0 ≤ 
   rw [div_le_one hVtot]
   linarith
 
-/-- **Exact Two-Scale Variance-Share Convex Combination (`mv_delta_two_scale_convex_combination`):**
+/-- **Exact Two-Scale Variance-Share Affine Combination (`mv_delta_two_scale_convex_combination`):**
+On the full Lean domain $F \ne 0$, $V^{\mathrm{rough}} + V^{\mathrm{fast}} \ne 0$, and
+$1 + \lambda_v E_{J^2} \ne 0$ (becoming a convex combination when $V^{\mathrm{rough}}, V^{\mathrm{fast}} \ge 0$
+and $V^{\mathrm{rough}} + V^{\mathrm{fast}} > 0$ via `varShare_mem_Icc`),
 $$\Delta_t^{\mathrm{MV}}(V^{\mathrm{rough}}, V^{\mathrm{fast}})
   = w_t\,\Delta^{\mathrm{MV,rough}} + (1 - w_t)\,\Delta^{\mathrm{MV,fast}},
   \qquad w_t = \frac{V^{\mathrm{rough}}}{V^{\mathrm{rough}} + V^{\mathrm{fast}}}.$$ -/
@@ -297,8 +311,11 @@ theorem mv_delta_two_scale_deriv_Vrough {F Vrough Vfast : ℝ}
   filter_upwards [hopen.mem_nhds hVtot] with Vr hVr
   exact mv_delta_two_scale_convex_combination hF hVr CF vegaRough vegaFast ρ ν lamV EjC Ej2 hden
 
-/-- Non-vanishing of the variance-share sensitivity whenever $\rho \ne 0$, $\nu \ne 0$,
-$V^{\mathrm{fast}} > 0$, and $\mathcal{V}^{\mathrm{rough}} \ne \mathcal{V}^{\mathrm{fast}}$. -/
+/-- Conditional non-vanishing of the fixed-Greeks rough-variance partial derivative coefficient
+(at fixed fast variance) whenever
+$F \ne 0$, $V^{\mathrm{rough}} + V^{\mathrm{fast}} \ne 0$, $V^{\mathrm{fast}} \ne 0$,
+$1 + \lambda_v E_{J^2} \ne 0$, $\rho \ne 0$, $\nu \ne 0$, and
+$\mathcal{V}^{\mathrm{rough}} \ne \mathcal{V}^{\mathrm{fast}}$. -/
 theorem mv_delta_two_scale_deriv_Vrough_ne_zero {F Vrough Vfast ρ ν vegaRough vegaFast lamV Ej2 : ℝ}
     (hF : F ≠ 0) (hVtot : Vrough + Vfast ≠ 0) (hVf : Vfast ≠ 0)
     (hρ : ρ ≠ 0) (hν : ν ≠ 0) (hvg : vegaRough ≠ vegaFast) (hden : 1 + lamV * Ej2 ≠ 0) :

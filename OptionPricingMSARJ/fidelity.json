@@ -2,7 +2,7 @@
   "schema_version": 2,
   "target": "OptionPricingMSARJ",
   "spec_module": "Challenge",
-  "sources_sha256": "763c2a48a83e6b7496324ae43fc7d4c6e2cbc8e3fe46bd2a311e1d1f3e0cbc4b",
+  "sources_sha256": "f7782b27435b44923e2120ab062f3fb701e4ce43d42047ec8ecc09d6cff73f33",
   "external_hypotheses": [],
   "claims": [
     {
@@ -1167,7 +1167,7 @@
     {
       "kind": "junk_value_api",
       "declaration": "OptionPricingMSARJ.ssviRad",
-      "justification": "In ssviTotalVar_at_zero (StaticNoArbitrage.lean:392), θ, φ, ρ are arbitrary reals. At k = 0 the radicand is ρ² + (1 − ρ²) = 1, so the square root equals 1 for every ρ. At arbitrary k the hypothesis |ρ| < 1 gives (φk + ρ)² + (1 − ρ²) ≥ 1 − ρ² > 0. This guard occurs in ssviRad_sq, ssviRad_pos, ssviTotalVar_pos, ssviTotalVar_hasDerivAt, ssviTotalVarDeriv_hasDerivAt, ssviTotalVarSecondDeriv_pos, ssvi_thm41_calendar_hasDerivAt_nonneg, ssvi_wing_slope_bound and ssvi_thm42_durrleman_pos. The algebraic helper ssvi_thm41_calendar_deriv_nonneg also has this guard on its explicit square root."
+      "justification": "In ssviTotalVar_at_zero (StaticNoArbitrage.lean:401), θ, φ, ρ are arbitrary reals. At k = 0 the radicand is ρ² + (1 − ρ²) = 1, so the square root equals 1 for every ρ. At arbitrary k the hypothesis |ρ| < 1 gives (φk + ρ)² + (1 − ρ²) ≥ 1 − ρ² > 0. This guard occurs in ssviRad_sq, ssviRad_pos, ssviTotalVar_pos, ssviTotalVar_hasDerivAt, ssviTotalVarDeriv_hasDerivAt, ssviTotalVarSecondDeriv_pos, ssvi_thm41_calendar_hasDerivAt_nonneg, ssvi_wing_slope_bound and ssvi_thm42_durrleman_pos. The algebraic helper ssvi_thm41_calendar_deriv_nonneg also has this guard on its explicit square root."
     },
     {
       "kind": "junk_value_api",
@@ -2139,11 +2139,11 @@
       "discipline": "econ-finance",
       "canonical_reference": "Gatheral–Jacquier SSVI total variance at log-moneyness k, manuscript.tex §2.3, Lemmas 2.24–2.25 and Theorems 2.26, 2.28.",
       "restrictions": [
-        "The smooth-slice derivative is compared on |ρ|<1, where the divisor is positive. At a kink the divided formula does not supply classical differentiability."
+        "The smooth-slice derivative is compared on |ρ| < 1, where the divisor is positive. At |ρ| = 1 with θφ ≠ 0, total variance has a kink at k = -ρ/φ. When θφ = 0 the slice is constant in k."
       ],
       "restriction_excerpts": [
         "Smooth-slice log-moneyness derivatives are evaluated on $|\\rho| < 1$ where the radical divisor `ssviRad` is strictly positive",
-        "at $|\\rho| = 1$ there is a kink and the divided formula does not supply classical differentiability"
+        "at $|\\rho| = 1$ with $\\theta\\varphi \\ne 0$, there is a boundary kink at $k = -\\rho/\\varphi$ where the radical vanishes and the divided formula does not supply classical differentiability"
       ],
       "stated_in": [
         "README.md"
@@ -2172,11 +2172,11 @@
       "discipline": "econ-finance",
       "canonical_reference": "Gatheral–Jacquier SSVI total variance at log-moneyness k, manuscript.tex §2.3, Lemmas 2.24–2.25 and Theorems 2.26, 2.28.",
       "restrictions": [
-        "The smooth-slice derivative is compared on |ρ|<1, where the divisor is positive. At a kink the divided formula does not supply classical differentiability."
+        "The smooth-slice derivative is compared on |ρ| < 1, where the divisor is positive. At |ρ| = 1 with θφ ≠ 0, total variance has a kink at k = -ρ/φ. When θφ = 0 the slice is constant in k."
       ],
       "restriction_excerpts": [
         "Smooth-slice log-moneyness derivatives are evaluated on $|\\rho| < 1$ where the radical divisor `ssviRad` is strictly positive",
-        "at $|\\rho| = 1$ there is a kink and the divided formula does not supply classical differentiability"
+        "at $|\\rho| = 1$ with $\\theta\\varphi \\ne 0$, there is a boundary kink at $k = -\\rho/\\varphi$ where the radical vanishes and the divided formula does not supply classical differentiability"
       ],
       "stated_in": [
         "README.md"
@@ -2233,6 +2233,5 @@
       ],
       "fidelity": "qualified"
     }
-  ],
-  "shipped_source_files": 9
+  ]
 }
