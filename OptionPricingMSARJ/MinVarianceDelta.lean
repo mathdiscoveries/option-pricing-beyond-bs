@@ -193,9 +193,8 @@ theorem mv_delta_two_scale_convex_combination {F Vrough Vfast : ℝ}
   field_simp [hF, hVtot, hden]
   ring
 
-/-- **Strict Degree-0 Homogeneity (Scale Invariance at Fixed Greeks):**
-Under uniform variance scaling $(V^{\mathrm{rough}}, V^{\mathrm{fast}}) \mapsto (\alpha V^{\mathrm{rough}}, \alpha V^{\mathrm{fast}})$
-for any $\alpha \ne 0$ with $(F, C_F, \mathcal{V}^{\mathrm{rough}}, \mathcal{V}^{\mathrm{fast}}, \rho, \nu, \lambda_v, E_{JC}, E_{J^2})$ fixed, `mvDeltaRaw` is invariant. -/
+/-- **Degree-0 Scaling Identity for the Totalized Quotient `mvDeltaRaw` (Fixed Greeks):**
+For any $\alpha \ne 0$ with $(F, C_F, \mathcal{V}^{\mathrm{rough}}, \mathcal{V}^{\mathrm{fast}}, \rho, \nu, \lambda_v, E_{JC}, E_{J^2})$ fixed, `mvDeltaRaw` is invariant under $(V^{\mathrm{rough}}, V^{\mathrm{fast}}) \mapsto (\alpha V^{\mathrm{rough}}, \alpha V^{\mathrm{fast}})$. Its ordinary bracket-ratio interpretation requires a nonzero forward bracket ($F \ne 0$, $V^{\mathrm{rough}} + V^{\mathrm{fast}} \ne 0$, $1 + \lambda_v E_{J^2} \ne 0$; at zero total variance the limit can depend on the approach when the rough and fast component hedges differ, so Lean's totalized value $0$ gives no continuous extension in general), and scaling nonnegative variances uses $\alpha > 0$. -/
 theorem mv_delta_two_scale_homogeneous_deg_zero {F Vrough Vfast α : ℝ}
     (hα : α ≠ 0) (CF vegaRough vegaFast ρ ν lamV EjC Ej2 : ℝ) :
     mvDeltaRaw F (α * Vrough) (α * Vfast) CF vegaRough vegaFast ρ ν lamV EjC Ej2 =

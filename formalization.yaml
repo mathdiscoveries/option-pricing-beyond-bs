@@ -52,7 +52,29 @@ sources:
     location: "Quantitative Finance 14(1) (2014), 59-71 (Theorem 4.1, Theorem 4.2)"
     relationship: independently-proves
     author_endorsement: not-contacted
-    note: "This formalization independently proves in Lean 4 the pointwise theta-derivative non-negativity component of Gatheral and Jacquier's (2014) Theorem 4.1 (full surface-level calendar monotonicity over maturity additionally requires theta(T) non-decreasing in maturity T), the uniform wing-slope bound |w'(k)| < 2 under theta > 0, phi > 0, |rho| < 1, and theta * phi * (1 + |rho|) < 4 (ssvi_wing_slope_bound), and pointwise Durrleman density positivity g(k) > 0 under Theorem 4.2's weak parameter inequalities (ssvi_thm42_durrleman_pos; full absence of butterfly arbitrage additionally requires the separate option-price right-tail limit d_+ -> -infty, for which Gatheral and Jacquier's Theorem 4.2 assumes the sufficient strict condition theta * phi * (1 + |rho|) < 4)."
+    note: "This formalization independently proves in Lean 4 the pointwise theta-derivative non-negativity component of Gatheral and Jacquier's (2014) Theorem 4.1 (full surface-level calendar monotonicity over maturity additionally requires theta(T) non-decreasing in maturity T), the uniform wing-slope bound |w'(k)| < 2 under theta > 0, phi > 0, |rho| < 1, and theta * phi * (1 + |rho|) < 4 (ssvi_wing_slope_bound), and a pointwise weak-cap extension of Theorem 4.2 establishing Durrleman density positivity g(k) > 0 under theta * phi * (1 + |rho|) <= 4 and theta * phi^2 * (1 + |rho|) <= 4 (ssvi_thm42_durrleman_pos; Gatheral and Jacquier's published butterfly-arbitrage Theorem 4.2 uses a strict first cap theta * phi * (1 + |rho|) < 4 together with the separate option-price right-tail limit d_+ -> -infty, which remains an additional requirement for full absence of butterfly arbitrage)."
+  - title: "The Little Heston Trap"
+    authors:
+      - "Hansjörg Albrecher"
+      - "Philipp Mayer"
+      - "Wim Schoutens"
+      - "Jurgen Tistaert"
+    id: "Wilmott Magazine (January 2007), 83-92"
+    type: paper
+    location: "Wilmott Magazine (January 2007), 83-92"
+    relationship: background
+    author_endorsement: not-contacted
+    note: "Abstract and bibliographic metadata verified; full text not read. Branch-continuous Little Heston Trap formulation of the CIR/Heston Riccati closed form used in cirFastD. This package's formal contribution is the guarded complex Riccati ODE verification (cirFastD_hasDerivAt, C17) and algebraic initial/martingale identities (C16, C23) for cirFastD."
+  - title: "A Novel Pricing Method for European Options Based on Fourier-Cosine Series Expansions"
+    authors:
+      - "Fang Fang"
+      - "Cornelis W. Oosterlee"
+    id: "https://doi.org/10.1137/080718061"
+    type: paper
+    location: "SIAM Journal on Scientific Computing 31(2) (2008), 826-848"
+    relationship: background
+    author_endorsement: not-contacted
+    note: "Abstract and bibliographic metadata verified; full text not read. Fourier-cosine series option pricing expansion underlying the finite N-term sum cosSumPrice. This package's formal contribution is the exact fixed-input factor differentiation of the finite COS sum (cosSumPrice_single_solve_accumulators, C65), not truncation error bounds for the infinite series."
   - title: "A Closed-Form Solution for Options with Stochastic Volatility with Applications to Bond and Currency Options"
     authors:
       - "Steven L. Heston"
@@ -163,7 +185,7 @@ sources:
 related_formalizations: []
 
 status:
-  scope: "Lean 4 + Mathlib formalization whose Solution.lean and supporting OptionPricingMSARJ proof library prove all 65 compared structural theorems (65 of 72 tracked atomic statements; 226 declarations explicitly listed in OptionPricingMSARJ/Verify.lean) with zero sorry, zero native_decide, and standard axioms only. Comparator checks Solution.lean against Challenge.lean (which intentionally holds 65 sorry specification placeholders) per comparator.json; Palomar submission is pending. Pathwise Volterra/CIR SDE existence, singular-control asymptotics, outward-rounded interval error bounds, and numerical/empirical benchmarks are outside Lean."
+  scope: "Lean 4 + Mathlib formalization whose Solution.lean and supporting OptionPricingMSARJ proof library prove all 65 compared structural theorems (65 of 72 tracked atomic statements; 226 declarations explicitly listed in OptionPricingMSARJ/Verify.lean) with zero sorry, zero native_decide, and standard axioms only. Challenge.lean intentionally holds 65 sorry specification placeholders paired with Solution.lean in comparator.json; local Lean 4 kernel and specification checks are recorded in the shipped receipt (OptionPricingMSARJ/receipt.json), while independent Palomar Comparator replay is pending submission. Pathwise Volterra/CIR SDE existence, singular-control asymptotics, outward-rounded interval error bounds, and numerical/empirical benchmarks are outside Lean."
   sorry_count: 0
   sorry_in_definitions: 0
   axioms: ["propext", "Quot.sound", "Classical.choice"]
@@ -180,7 +202,7 @@ automation:
         hardware: "not tracked"
       prompting_notes: "The human author selected the problem scope, built and operated the automated workflow, and curated the repository; automated AI systems carried out mathematical discovery, proof drafting, Lean 4 formalization, and statement-fidelity checks, while local mechanical proof checking was performed by the Lean 4 kernel and Palomar Comparator verification takes place in the Palomar submission pipeline."
   spend_usd: "not tracked"
-  notes: "Generated and checked by AI systems. Role split: the human author defined the problem scope, operated the automated workflow, and curated the repository without manually authoring or refereeing the proofs; automated AI systems handled mathematical discovery, Lean 4 formalization, and statement-fidelity checks, while the Lean 4 kernel (lake build, OptionPricingMSARJ/Verify.lean axiom checks, and OptionPricingMSARJ/Sanity.lean witness checks) performed local mechanical proof checking; Palomar Comparator verification takes place upon submission to the Palomar Registry (no completed Palomar mechanical report is pinned in this repository). Proof-generation model identities, prompt transcripts, and session logs are omitted from standalone public reader exports (models: []; recorded in internal repository metadata only). No human mathematician has yet refereed the proof."
+  notes: "Generated and checked by AI systems. Role split: the human author defined the problem scope, operated the automated workflow, and curated the repository without manually authoring or refereeing the proofs; automated AI systems handled mathematical discovery, Lean 4 formalization, and statement-fidelity checks, while local Lean 4 kernel and specification checks (lake build, OptionPricingMSARJ/Verify.lean axiom checks, and OptionPricingMSARJ/Sanity.lean witness checks) are recorded in OptionPricingMSARJ/receipt.json; independent Palomar Comparator replay is pending submission (no completed Palomar mechanical report is pinned in this repository). Prompt transcripts, session logs, and internal audit records are omitted from standalone public reader exports (tracked in internal repository metadata only). No human mathematician has yet refereed the proof."
 
 fidelity:
   divergences: "65 of 72 tracked atomic statements in Table 8 of the companion preprint (including Section 3.3 finite COS-sum accumulator differentiation C65 / Lemma 3.37) are formalized at exact mathematical fidelity in pure-kernel Lean 4. Seven companion-paper propositions (E1-E7 in Table 8) remain outside Lean: pathwise Volterra/CIR SDE existence and Feynman-Kac representation (Proposition 2.6, written proof citing Abi Jaber & El Euch 2019), singular-control kappa_tc^(1/3) no-trade-band asymptotics (Proposition 3.42, written motivation citing Whalley & Wilmott 1997 / Kallsen & Muhle-Karbe 2015), outward-rounded 2D mpmath.iv kernel error bounds (Proposition 3.16), and numerical COS/Romberg/Gauss-Laguerre/Monte Carlo empirical benchmarks (Propositions 3.23, 3.24, 3.43, 4.1); the external Python computations for E3-E7 are reported in the companion materials, whose scripts and receipts are absent from this standalone package and cannot be independently confirmed from this record."
@@ -225,9 +247,9 @@ alignment:
     - name: "kernel_lift_l1_three_way_closed_head"
       informal: "Three-way L^1([0, 1]) splitting inequality with closed-form singularity and lifted-kernel head caps for 0 <= eps <= t_0 <= 1."
     - name: "cirFastD_zero_tau"
-      informal: "The closed-form CIR fast-shock Riccati function cirFastD vanishes at tau = 0."
+      informal: "Algebraic identity cirFastD ... 0 = 0 over C (including via Lean's totalized division at singular parameters such as nu = 0; classical Little Heston Trap evaluation requires the three nonzero CIR denominators and, for active jumps, the convergent jump strip)."
     - name: "cirFastD_hasDerivAt"
-      informal: "Under non-vanishing denominators, cirFastD satisfies the exact complex CIR fast-shock Riccati ODE."
+      informal: "Under the three nonzero CIR denominator guards (nu != 0, bf + df != 0, and 1 - gf * exp(-df * tau) != 0), cirFastD satisfies the exact complex CIR fast-shock Riccati ODE (interpreting active jump terms lamV != 0 as exponential jump expectations additionally requires the convergence strip avoiding the jump-transform pole 1 + i u mu_J = 0)."
     - name: "y_basis_ito_drift_zero"
       informal: "Exact algebraic cancellation over C of the standardized Y-basis drift-residual expression itoDriftResidual for MS-ARJ for every mode count K in N upon substituting the three Riccati RHS relations for dpsi, dDfast, and dphi (the stochastic Ito interpretation applies separately on the convergent analytic strip)."
     - name: "y_basis_ito_drift_zero_DE"
@@ -239,7 +261,7 @@ alignment:
     - name: "riccati_normalization_zero"
       informal: "At u = 0, the MS-ARJ generator and all three Riccati ODE right-hand sides vanish at zero."
     - name: "cirFastD_neg_I"
-      informal: "At u = -i with 1 + mu_J != 0 and Re(gamma_fast - rho * nu) > 0, cirFastD vanishes identically for all tau."
+      informal: "At u = -i with 1 + mu_J != 0 and Re(gamma_fast - rho * nu) > 0, cirFastD vanishes identically over C (including via totalized division at singular parameters such as nu = 0; classical trap evaluation requires the nonzero CIR denominators)."
     - name: "ietGamma_pos"
       informal: "The aggregate scalar implicit IET weight gamma_n is strictly positive for K >= 1, c_j > 0, lambda_j >= 0, and dt > 0."
     - name: "ietStep_satisfies_quadratic"
@@ -277,7 +299,7 @@ alignment:
     - name: "mv_delta_two_scale_convex_combination"
       informal: "Holding the Greeks and jump moments (C_F, vega_rough, vega_fast, E_{JC}, E_{J^2}) fixed, under F != 0, V_rough + V_fast != 0, and 1 + lambda_v * E_{J^2} != 0, two-scale MV delta equals the exact variance-share affine combination w_t * mvDeltaRough + (1 - w_t) * mvDeltaFast (convex when V_rough, V_fast >= 0 with V_rough + V_fast > 0 by varShare_mem_Icc)."
     - name: "mv_delta_two_scale_homogeneous_deg_zero"
-      informal: "Two-scale MV delta is strictly degree-0 homogeneous under (V_rough, V_fast) -> (alpha * V_rough, alpha * V_fast) for alpha != 0, holding the Greeks and jump moments (C_F, vega_rough, vega_fast, E_{JC}, E_{J^2}) fixed (repricing an option while varying state variance also alters these Greeks implicitly)."
+      informal: "Degree-0 scaling identity for the totalized Lean quotient mvDeltaRaw under (V_rough, V_fast) -> (alpha * V_rough, alpha * V_fast) for alpha != 0 at fixed Greeks and jump moments (its ordinary bracket-ratio hedge interpretation requires a nonzero forward bracket F != 0, V_rough + V_fast != 0, 1 + lambda_v * E_{J^2} != 0, since at zero total variance the limit can depend on the approach when the rough and fast component hedges differ, so Lean's totalized value 0 gives no continuous extension in general; scaling nonnegative variances uses alpha > 0)."
     - name: "mv_delta_two_scale_naive_bias"
       informal: "Holding the Greeks and jump moments (C_F, vega_rough, vega_fast, E_{JC}, E_{J^2}) fixed, exact closed-form bias of applying the single-scale MV formula to the two-scale model."
     - name: "mv_delta_two_scale_deriv_Vrough"
@@ -321,6 +343,6 @@ alignment:
     - name: "ssvi_wing_slope_bound"
       informal: "SSVI-specific uniform derivative bound |w'(k)| < 2 for every k in R under theta > 0, phi > 0, |rho| < 1, and theta * phi * (1 + |rho|) < 4 (a model-specific inequality, distinct from Lee's (2004) general asymptotic moment-formula bound)."
     - name: "ssvi_thm42_durrleman_pos"
-      informal: "Gatheral-Jacquier (2014) Theorem 4.2 (pointwise Durrleman density positivity): strict positivity g(k) > 0 of the Durrleman density for all k in R when theta > 0, phi > 0, |rho| < 1, theta * phi * (1 + |rho|) <= 4, and theta * phi^2 * (1 + |rho|) <= 4 (does not formalize the separate option-price right-tail limit d_+ -> -infty needed for full absence of butterfly arbitrage, for which Gatheral-Jacquier Theorem 4.2 assumes the sufficient strict condition theta * phi * (1 + |rho|) < 4, used as a hypothesis in ssvi_wing_slope_bound)."
+      informal: "Pointwise weak-cap extension of Gatheral-Jacquier (2014) Theorem 4.2: strict positivity g(k) > 0 of the Durrleman density for all k in R when theta > 0, phi > 0, |rho| < 1, theta * phi * (1 + |rho|) <= 4, and theta * phi^2 * (1 + |rho|) <= 4 (Gatheral-Jacquier's published butterfly-arbitrage Theorem 4.2 uses the strict first cap theta * phi * (1 + |rho|) < 4 alongside the separate option-price right-tail limit d_+ -> -infty, which remains an additional requirement for full absence of butterfly arbitrage)."
     - name: "cosSumPrice_single_solve_accumulators"
       informal: "Exact finite COS-sum factor differentiation: termwise Y_k partial derivatives of cosSumPrice sum over k to the single rough-factor W_m accumulator, and the V_fast partial derivative equals the single fast-factor D_fast accumulator."

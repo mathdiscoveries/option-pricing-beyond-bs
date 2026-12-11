@@ -242,7 +242,7 @@ noncomputable def riccatiRHS_fast_DE (lamV μJ lamVUp μJUp ρ ν γFast u Dfast
 noncomputable def riccatiRHS_phi_DE {K : ℕ} (c : Fin K → ℂ)
     (vBase lamV μJ lamVUp μJUp ρ ν κ θ u : ℂ) (ψ : Fin K → ℂ) : ℂ :=
   vBase * riccatiFDE lamV μJ lamVUp μJUp ρ ν κ u (weightedSum c ψ) + κ * θ * weightedSum c ψ
-/-- Closed-form Little Heston Trap / CIR Riccati solution $D_{\mathrm{fast}}(\tau; u)$. -/
+/-- Albrecher–Mayer–Schoutens–Tistaert (2007) Little Heston Trap CIR fast-shock formula $D_{\mathrm{fast}}(\tau; u)$ on the non-singular domain ($\nu \ne 0$, $b_f + d_f \ne 0$, $1 - g_f e^{-d_f \tau} \ne 0$, and convergent jump strip avoiding $1 + i u \mu_J = 0$ when $\lambda_v \ne 0$); under Lean's totalized division ($\cdot/0 = 0$), evaluates to $0$ at singular parameters such as $\nu = 0$. -/
 noncomputable def cirFastD (lamV μJ ρ ν γFast u τ : ℂ) : ℂ :=
   let bf := γFast - Complex.I * u * ρ * ν
   let df := principalSqrtPosRe (bf ^ 2 - 2 * ν ^ 2 * alpha0 lamV μJ u)
@@ -352,11 +352,11 @@ for the split linear test equation $\dot{y} = -\lambda y + \alpha y$ ($z = \lamb
 $\zeta = \alpha \Delta t$). -/
 noncomputable def ietAmplification (z : ℝ) (ζ : ℂ) : ℂ :=
   ((Real.exp (-z) : ℂ) + ζ * ((phi1 z - phi2 z : ℝ) : ℂ)) / (1 - ζ * ((phi2 z : ℝ) : ℂ))
+-- Algebraic initial-value identity `cirFastD ... 0 = 0` over all of `ℂ` (including via totalized division at singular parameters; classical trap evaluation requires the three nonzero CIR denominators and, for active jumps, the convergent jump strip).
 theorem cirFastD_zero_tau (lamV μJ ρ ν γFast u : ℂ) :
     cirFastD lamV μJ ρ ν γFast u 0 = 0 := by
   sorry
-/-- The closed-form CIR fast-shock formula `cirFastD` satisfies the exact Riccati ODE
-$\frac{d}{d\tau} D_{\mathrm{fast}}(\tau; u) = \mathrm{riccatiRHS\_fast}(D_{\mathrm{fast}}(\tau; u))$. -/
+/-- Under the three nonzero CIR denominator guards ($\nu \ne 0$, $b_f + d_f \ne 0$, $1 - g_f e^{-d_f \tau} \ne 0$), `cirFastD` satisfies the exact Riccati ODE $\frac{d}{d\tau} D_{\mathrm{fast}}(\tau; u) = \mathrm{riccatiRHS\_fast}(D_{\mathrm{fast}}(\tau; u))$; interpreting active jump terms ($\lambda_v \ne 0$) as exponential jump expectations additionally requires the convergence strip avoiding the jump-transform pole $1 + i u \mu_J = 0$. -/
 theorem cirFastD_hasDerivAt (lamV μJ ρ ν γFast u τ : ℂ)
     (hν : ν ≠ 0)
     (hsum : (γFast - Complex.I * u * ρ * ν) +
@@ -431,8 +431,7 @@ theorem riccati_normalization_zero {K : ℕ} (c lam : Fin K → ℂ)
     riccatiRHS_fast lamV μJ ρ ν γFast 0 0 = 0 ∧
     riccatiRHS_phi c vBase lamV μJ ρ ν κ θ 0 0 = 0 := by
   sorry
-/-- Closed-form fast-shock CIR component vanishes identically at $u = -i$ whenever
-$\operatorname{Re}(\gamma_{\mathrm{fast}} - \rho\nu) > 0$, giving $\varphi_{\mathrm{fast}}(-i; \tau) = 1$. -/
+/-- Algebraic martingale zero identity at $u = -i$ under $1 + \mu_J \ne 0$ and $\operatorname{Re}(\gamma_{\mathrm{fast}} - \rho\nu) > 0$, giving `cirFastD ... (-i) τ = 0` over `ℂ` (including via totalized division at singular parameters such as $\nu = 0$; classical trap evaluation requires the nonzero CIR denominators). -/
 theorem cirFastD_neg_I (lamV ρ ν γFast τ : ℂ) {μJ : ℂ}
     (hμ : 1 + μJ ≠ 0) (hb : 0 < (γFast - ρ * ν).re) :
     cirFastD lamV μJ ρ ν γFast (-Complex.I) τ = 0 := by
@@ -672,9 +671,7 @@ theorem mv_delta_two_scale_convex_combination {F Vrough Vfast : ℝ}
       varShare Vrough Vfast * mvDeltaRough F CF vegaRough ρ ν lamV EjC Ej2 +
         (1 - varShare Vrough Vfast) * mvDeltaFast F CF vegaFast ρ ν lamV EjC Ej2 := by
   sorry
-/-- **Theorem 1.3(b) — Strict Degree-0 Homogeneity (Scale Invariance):**
-Under uniform variance scaling $(V^{\mathrm{rough}}, V^{\mathrm{fast}}) \mapsto (\alpha V^{\mathrm{rough}}, \alpha V^{\mathrm{fast}})$
-for any $\alpha \ne 0$, holding the Greeks and jump moments $(C_F, \mathcal{V}^{\mathrm{rough}}, \mathcal{V}^{\mathrm{fast}}, E_{JC}, E_{J^2})$ fixed (repricing an option while varying state variance also alters these Greeks implicitly), $\Delta_t^{\mathrm{MV}}$ is strictly invariant. -/
+/-- **Theorem 1.3(b) — Degree-0 Scaling Identity for the Totalized Quotient `mvDeltaRaw`:** For any $\alpha \ne 0$ at fixed Greeks and jump moments, `mvDeltaRaw` is invariant under $(V^{\mathrm{rough}}, V^{\mathrm{fast}}) \mapsto (\alpha V^{\mathrm{rough}}, \alpha V^{\mathrm{fast}})$. Its ordinary bracket-ratio hedge interpretation requires a nonzero forward bracket ($F \ne 0$, $V^{\mathrm{rough}} + V^{\mathrm{fast}} \ne 0$, $1 + \lambda_v E_{J^2} \ne 0$; at zero total variance the limit can depend on the approach when the rough and fast component hedges differ, so Lean's totalized value $0$ gives no continuous extension in general), and scaling nonnegative variances uses $\alpha > 0$. -/
 theorem mv_delta_two_scale_homogeneous_deg_zero {F Vrough Vfast α : ℝ}
     (hα : α ≠ 0) (CF vegaRough vegaFast ρ ν lamV EjC Ej2 : ℝ) :
     mvDeltaRaw F (α * Vrough) (α * Vfast) CF vegaRough vegaFast ρ ν lamV EjC Ej2 =
@@ -907,7 +904,7 @@ theorem ssvi_wing_slope_bound (k : ℝ) {θ φ ρ : ℝ}
     (hθ : 0 < θ) (hφ : 0 < φ) (hρ : |ρ| < 1) (hlin : θ * φ * (1 + |ρ|) < 4) :
     |ssviTotalVarDeriv k θ φ ρ| < 2 := by
   sorry
-/-- **Gatheral–Jacquier (2014) Theorem 4.2 (Pointwise Durrleman Density Positivity):**
+/-- **Pointwise Durrleman Density Positivity (Weak-Cap Extension of Gatheral–Jacquier 2014 Theorem 4.2):**
 Under $\theta > 0$, $\varphi > 0$, $|\rho| < 1$, $\theta \varphi (1 + |\rho|) \le 4$, and
 $\theta \varphi^2 (1 + |\rho|) \le 4$, the Durrleman density function is strictly positive
 (`0 < ssviDurrlemanG k θ φ ρ`) for **every** log-moneyness $k \in \mathbb{R}$. Note that this

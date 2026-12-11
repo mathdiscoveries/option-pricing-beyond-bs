@@ -1,8 +1,7 @@
 {
   "status": "PASS",
   "verify_file": "OptionPricingMSARJ/Verify.lean",
-  "declarations_verified": 226,
-  "axioms_stdout_sha256": "1ade50a55fae329c8acf1732f97d4ec7f2051e5279ad82da73c33d6bafb8bea1",
+  "print_axioms_statements": 226,
   "kernel_bound": true,
   "spec_footguns": [
     {
@@ -67,7 +66,7 @@
     },
     {
       "file": "Challenge.lean",
-      "line": 532,
+      "line": 531,
       "kind": "division_operator",
       "declaration": "OptionPricingMSARJ.bsm_exact_char_exponent",
       "snippet": "HasDerivAt (fun t : ℂ => -(1 / 2 : ℂ) * v0 * (u ^ 2 + Complex.I * u) * t)",
@@ -140,7 +139,7 @@
     },
     {
       "file": "Challenge.lean",
-      "line": 590,
+      "line": 589,
       "kind": "division_operator",
       "declaration": "OptionPricingMSARJ.expJumpDensity",
       "snippet": "(1 / μ) * Real.exp (-(1 / μ) * x)",
@@ -155,7 +154,7 @@
     },
     {
       "file": "Challenge.lean",
-      "line": 724,
+      "line": 721,
       "kind": "division_operator",
       "declaration": "OptionPricingMSARJ.exp_jump_char_func",
       "snippet": "theorem exp_jump_char_func {μ : ℝ} (hμ : 0 < μ) {u : ℂ} (hu : u.im < 1 / μ) :",
@@ -184,7 +183,7 @@
     },
     {
       "file": "Challenge.lean",
-      "line": 733,
+      "line": 730,
       "kind": "division_operator",
       "declaration": "OptionPricingMSARJ.exp_jump_first_moment",
       "snippet": "∫ x in Set.Ioi (0 : ℝ), (Real.exp (-x) - 1) * expJumpDensity μ x = -μ / (1 + μ)",
@@ -212,7 +211,7 @@
     },
     {
       "file": "Challenge.lean",
-      "line": 741,
+      "line": 738,
       "kind": "division_operator",
       "declaration": "OptionPricingMSARJ.exp_jump_second_moment",
       "snippet": "2 * μ ^ 2 / ((1 + μ) * (1 + 2 * μ))",
@@ -240,7 +239,7 @@
     },
     {
       "file": "Challenge.lean",
-      "line": 747,
+      "line": 744,
       "kind": "division_operator",
       "declaration": "OptionPricingMSARJ.exp_up_jump_first_moment",
       "snippet": "∫ x in Set.Ioi (0 : ℝ), (Real.exp x - 1) * expJumpDensity μ x = μ / (1 - μ)",
@@ -268,7 +267,7 @@
     },
     {
       "file": "Challenge.lean",
-      "line": 752,
+      "line": 749,
       "kind": "division_operator",
       "declaration": "OptionPricingMSARJ.exp_up_jump_second_moment",
       "snippet": "theorem exp_up_jump_second_moment {μ : ℝ} (hμ0 : 0 < μ) (hμ_half : μ < 1 / 2) :",
@@ -368,7 +367,7 @@
     },
     {
       "file": "Challenge.lean",
-      "line": 452,
+      "line": 451,
       "kind": "nat_truncating_sub",
       "declaration": "OptionPricingMSARJ.ietStep_satisfies_quadratic",
       "snippet": "(1 - (ietGamma c lam dt : ℂ) * alpha1 ρ ν κ u) +",
@@ -379,7 +378,7 @@
     },
     {
       "file": "Challenge.lean",
-      "line": 473,
+      "line": 472,
       "kind": "nat_truncating_sub",
       "declaration": "OptionPricingMSARJ.iet_step_martingale_denom_ne_zero",
       "snippet": "(hq : 0 < (1 - (ietGamma c lam dt : ℂ) * (ρ * ν - κ)).re) :",
@@ -765,7 +764,7 @@
     },
     {
       "file": "Challenge.lean",
-      "line": 852,
+      "line": 849,
       "kind": "division_operator",
       "declaration": "OptionPricingMSARJ.martingale_all_six_static_no_arbitrage_laws",
       "snippet": "-1 ≤ (callPrice μ F₂ K₂ - callPrice μ F₂ K₁) / (K₂ - K₁) ∧",
@@ -793,7 +792,7 @@
     },
     {
       "file": "Challenge.lean",
-      "line": 867,
+      "line": 864,
       "kind": "division_operator",
       "declaration": "OptionPricingMSARJ.martingale_normalized_calendar_monotonicity",
       "snippet": "callPrice μ (fun ω => F₁ * M₁ ω) (m * F₁) / F₁ ≤",
@@ -808,7 +807,7 @@
     },
     {
       "file": "Challenge.lean",
-      "line": 585,
+      "line": 584,
       "kind": "division_operator",
       "declaration": "OptionPricingMSARJ.mvDeltaConstIntensity",
       "snippet": "(CF * F ^ 2 * V + ρ * ν * F * V * vegaRough + F * lam0 * EjC) /",
@@ -823,7 +822,7 @@
     },
     {
       "file": "Challenge.lean",
-      "line": 578,
+      "line": 577,
       "kind": "division_operator",
       "declaration": "OptionPricingMSARJ.mvDeltaFast",
       "snippet": "(CF + (ρ * ν / F) * vegaFast + (lamV / F) * EjC) / (1 + lamV * Ej2)",
@@ -838,7 +837,7 @@
     },
     {
       "file": "Challenge.lean",
-      "line": 567,
+      "line": 566,
       "kind": "division_operator",
       "declaration": "OptionPricingMSARJ.mvDeltaRaw",
       "snippet": "quadCovCF F Vrough Vfast CF vegaRough vegaFast ρ ν lamV EjC /",
@@ -853,7 +852,7 @@
     },
     {
       "file": "Challenge.lean",
-      "line": 575,
+      "line": 574,
       "kind": "division_operator",
       "declaration": "OptionPricingMSARJ.mvDeltaRough",
       "snippet": "(CF + (ρ * ν / F) * vegaRough + (lamV / F) * EjC) / (1 + lamV * Ej2)",
@@ -868,7 +867,7 @@
     },
     {
       "file": "Challenge.lean",
-      "line": 652,
+      "line": 651,
       "kind": "division_operator",
       "declaration": "OptionPricingMSARJ.mv_delta_constant_intensity_deriv_V",
       "snippet": "((lam0 * ((CF * F + ρ * ν * vegaRough) * Ej2 - EjC)) / (F * (V + lam0 * Ej2) ^ 2)) V",
@@ -883,7 +882,7 @@
     },
     {
       "file": "Challenge.lean",
-      "line": 642,
+      "line": 641,
       "kind": "division_operator",
       "declaration": "OptionPricingMSARJ.mv_delta_single_scale_heston_limit",
       "snippet": "mvDeltaRough F CF vegaRough ρ ν 0 EjC Ej2 = CF + (ρ * ν / F) * vegaRough",
@@ -898,7 +897,7 @@
     },
     {
       "file": "Challenge.lean",
-      "line": 635,
+      "line": 634,
       "kind": "division_operator",
       "declaration": "OptionPricingMSARJ.mv_delta_single_scale_residual_form",
       "snippet": "CF + ((ρ * ν / F) * vegaRough + (lamV / F) * (EjC - CF * F * Ej2)) / (1 + lamV * Ej2)",
@@ -913,7 +912,7 @@
     },
     {
       "file": "Challenge.lean",
-      "line": 707,
+      "line": 704,
       "kind": "division_operator",
       "declaration": "OptionPricingMSARJ.mv_delta_two_scale_deriv_Vrough",
       "snippet": "((ρ * ν / (F * (1 + lamV * Ej2))) * (Vfast / (Vrough + Vfast) ^ 2) * (vegaRough - vegaFast))",
@@ -928,7 +927,7 @@
     },
     {
       "file": "Challenge.lean",
-      "line": 718,
+      "line": 715,
       "kind": "division_operator",
       "declaration": "OptionPricingMSARJ.mv_delta_two_scale_deriv_Vrough_ne_zero",
       "snippet": "(ρ * ν / (F * (1 + lamV * Ej2))) * (Vfast / (Vrough + Vfast) ^ 2) *",
@@ -943,7 +942,7 @@
     },
     {
       "file": "Challenge.lean",
-      "line": 693,
+      "line": 690,
       "kind": "division_operator",
       "declaration": "OptionPricingMSARJ.mv_delta_two_scale_naive_bias",
       "snippet": "(((ρ * ν / F) * (vegaFast - vegaRough)) / (1 + lamV * Ej2))",
@@ -958,7 +957,7 @@
     },
     {
       "file": "Challenge.lean",
-      "line": 599,
+      "line": 598,
       "kind": "division_operator",
       "declaration": "OptionPricingMSARJ.ntbHalfWidth",
       "snippet": "cNtb * (κTc * (F * Γ) ^ 2) ^ ((1 : ℝ) / 3)",
@@ -973,7 +972,7 @@
     },
     {
       "file": "Challenge.lean",
-      "line": 782,
+      "line": 779,
       "kind": "division_operator",
       "declaration": "OptionPricingMSARJ.ntbHalfWidth_scale_invariant",
       "snippet": "ntbHalfWidth cNtb κTc (α * F) (Γ / α) = ntbHalfWidth cNtb κTc F Γ",
@@ -1102,7 +1101,7 @@
     },
     {
       "file": "Challenge.lean",
-      "line": 837,
+      "line": 834,
       "kind": "division_operator",
       "declaration": "OptionPricingMSARJ.ssviDurrlemanG",
       "snippet": "(1 - (1 / 2) * k * wp / w) ^ 2 - (1 / 4) * wp ^ 2 * (1 / w + 1 / 4) + (1 / 2) * wpp",
@@ -1117,7 +1116,7 @@
     },
     {
       "file": "Challenge.lean",
-      "line": 809,
+      "line": 806,
       "kind": "junk_value_api",
       "declaration": "OptionPricingMSARJ.ssviRad",
       "api": "Real.sqrt",
@@ -1132,7 +1131,7 @@
     },
     {
       "file": "Challenge.lean",
-      "line": 813,
+      "line": 810,
       "kind": "division_operator",
       "declaration": "OptionPricingMSARJ.ssviTotalVar",
       "snippet": "(1 / 2) * θ * (1 + ρ * (φ * k) + ssviRad k φ ρ)",
@@ -1147,7 +1146,7 @@
     },
     {
       "file": "Challenge.lean",
-      "line": 818,
+      "line": 815,
       "kind": "division_operator",
       "declaration": "OptionPricingMSARJ.ssviTotalVarDeriv",
       "snippet": "(1 / 2) * θ * φ * (ρ + (φ * k + ρ) / ssviRad k φ ρ)",
@@ -1162,7 +1161,7 @@
     },
     {
       "file": "Challenge.lean",
-      "line": 823,
+      "line": 820,
       "kind": "division_operator",
       "declaration": "OptionPricingMSARJ.ssviTotalVarSecondDeriv",
       "snippet": "(1 / 2) * θ * φ ^ 2 * (1 - ρ ^ 2) / (ssviRad k φ ρ) ^ 3",
@@ -1177,7 +1176,7 @@
     },
     {
       "file": "Challenge.lean",
-      "line": 829,
+      "line": 826,
       "kind": "division_operator",
       "declaration": "OptionPricingMSARJ.ssviTotalVarThetaDeriv",
       "snippet": "(1 / 2) * (1 + ρ * (φ * k) + ssviRad k φ ρ) +",
@@ -1192,7 +1191,7 @@
     },
     {
       "file": "Challenge.lean",
-      "line": 893,
+      "line": 890,
       "kind": "division_operator",
       "declaration": "OptionPricingMSARJ.ssvi_thm41_calendar_hasDerivAt_nonneg",
       "snippet": "(hr0 : 0 ≤ (φ θ + θ * φ') / φ θ)",
@@ -1207,7 +1206,7 @@
     },
     {
       "file": "Challenge.lean",
-      "line": 894,
+      "line": 891,
       "kind": "junk_value_api",
       "declaration": "OptionPricingMSARJ.ssvi_thm41_calendar_hasDerivAt_nonneg",
       "api": "Real.sqrt",
@@ -1222,7 +1221,7 @@
     },
     {
       "file": "Challenge.lean",
-      "line": 581,
+      "line": 580,
       "kind": "division_operator",
       "declaration": "OptionPricingMSARJ.varShare",
       "snippet": "Vrough / (Vrough + Vfast)",
@@ -1297,6 +1296,1364 @@
       }
     ]
   },
+  "target": "OptionPricingMSARJ",
+  "spec_file": "Challenge.lean",
+  "sanity_file": "OptionPricingMSARJ/Sanity.lean",
+  "source_files": 9,
+  "sources_sha256": "2a896c1311e33479065e0c8390742dfa4a3d4c53f1b08b9b582186e636780cab",
+  "per_file_sha256": {
+    "OptionPricingMSARJ.lean": "40689ec4f08c19f8f7467b0c1d12ec0519aab1d062135e7cba8009b427d5c294",
+    "OptionPricingMSARJ/Basic.lean": "3ed9f012bc1e22311962f05515ae6e1f215ed8d13e244b7a8e8db85bdf5b90e6",
+    "OptionPricingMSARJ/Defs.lean": "5524d356dd8b4de021839800abb65c9c08c053c111aad6be171659ee1cd0092c",
+    "OptionPricingMSARJ/KernelLift.lean": "079b5e309493b93ebb9731d791fd7a6934eadc041cf32b856779c7ef95c1ef86",
+    "OptionPricingMSARJ/MinVarianceDelta.lean": "392f911a37cc25bb85bda74e27514ebc253a8bed7e200a09338e3207415dee24",
+    "OptionPricingMSARJ/RiccatiMartingale.lean": "d0390501990017555dc53aba7d73348ac837bcabf4d20b360542a50824bd57c3",
+    "OptionPricingMSARJ/Sanity.lean": "9eb88147a181096a21a367feb8ceeb2a2ecc15e966980497353e967e91237e08",
+    "OptionPricingMSARJ/StaticNoArbitrage.lean": "2ffe00a2ec5cdf4cb5276775f19f2c90050bfdbe65626a4432b5e591d4082a9b",
+    "OptionPricingMSARJ/Verify.lean": "571a66de5f17f30906f5d20e64db88e53bb478f74903f6ac7e8361e71b7ec3d0"
+  },
+  "inputs_sha256": {
+    "OptionPricingMSARJ/Verify.lean": "571a66de5f17f30906f5d20e64db88e53bb478f74903f6ac7e8361e71b7ec3d0",
+    "OptionPricingMSARJ.lean": "40689ec4f08c19f8f7467b0c1d12ec0519aab1d062135e7cba8009b427d5c294",
+    "OptionPricingMSARJ/Basic.lean": "3ed9f012bc1e22311962f05515ae6e1f215ed8d13e244b7a8e8db85bdf5b90e6",
+    "OptionPricingMSARJ/Defs.lean": "5524d356dd8b4de021839800abb65c9c08c053c111aad6be171659ee1cd0092c",
+    "OptionPricingMSARJ/KernelLift.lean": "079b5e309493b93ebb9731d791fd7a6934eadc041cf32b856779c7ef95c1ef86",
+    "OptionPricingMSARJ/MinVarianceDelta.lean": "392f911a37cc25bb85bda74e27514ebc253a8bed7e200a09338e3207415dee24",
+    "OptionPricingMSARJ/RiccatiMartingale.lean": "d0390501990017555dc53aba7d73348ac837bcabf4d20b360542a50824bd57c3",
+    "OptionPricingMSARJ/StaticNoArbitrage.lean": "2ffe00a2ec5cdf4cb5276775f19f2c90050bfdbe65626a4432b5e591d4082a9b",
+    "lean-toolchain": "ca5f1f601d34c49079e38d7e7041eb0f2a9c227fbc1df0f404820069a052330c",
+    "lake-manifest.json": "8c80d4af54c1048006bc8837c4f7a9f804cc1fccd7b0b1a24b5821848eb7306e"
+  },
+  "per_file_code_signatures": {
+    "OptionPricingMSARJ.lean": {
+      "code_sha256": "537bb6336cbfbc9cecc7bb2d660eea563238bf88611e669d761c81a12496db01",
+      "code_lines": 7,
+      "doc_slots": [],
+      "has_guard_msgs": false,
+      "unclosed_comment": false,
+      "unclosed_string": false
+    },
+    "OptionPricingMSARJ/Basic.lean": {
+      "code_sha256": "8f12ca332b064e6d7268768796398b0351fbc759457f15615e52066103b66066",
+      "code_lines": 225,
+      "doc_slots": [
+        [
+          7,
+          false,
+          "mod_doc"
+        ],
+        [
+          9,
+          false,
+          "mod_doc"
+        ],
+        [
+          87,
+          false,
+          "mod_doc"
+        ],
+        [
+          141,
+          false,
+          "mod_doc"
+        ],
+        [
+          190,
+          false,
+          "mod_doc"
+        ],
+        [
+          190,
+          false,
+          "decl_doc"
+        ],
+        [
+          196,
+          false,
+          "decl_doc"
+        ],
+        [
+          206,
+          false,
+          "decl_doc"
+        ],
+        [
+          212,
+          false,
+          "decl_doc"
+        ],
+        [
+          218,
+          false,
+          "decl_doc"
+        ]
+      ],
+      "has_guard_msgs": false,
+      "unclosed_comment": false,
+      "unclosed_string": false
+    },
+    "OptionPricingMSARJ/Defs.lean": {
+      "code_sha256": "f6ed0d25783575638506532145a755860ac731fb1c7dc729555dc5e1c41f858c",
+      "code_lines": 247,
+      "doc_slots": [
+        [
+          14,
+          false,
+          "mod_doc"
+        ],
+        [
+          17,
+          false,
+          "decl_doc"
+        ],
+        [
+          19,
+          false,
+          "decl_doc"
+        ],
+        [
+          21,
+          false,
+          "decl_doc"
+        ],
+        [
+          29,
+          false,
+          "decl_doc"
+        ],
+        [
+          30,
+          false,
+          "decl_doc"
+        ],
+        [
+          37,
+          false,
+          "decl_doc"
+        ],
+        [
+          43,
+          false,
+          "decl_doc"
+        ],
+        [
+          45,
+          false,
+          "decl_doc"
+        ],
+        [
+          50,
+          false,
+          "decl_doc"
+        ],
+        [
+          52,
+          false,
+          "decl_doc"
+        ],
+        [
+          54,
+          false,
+          "decl_doc"
+        ],
+        [
+          56,
+          false,
+          "decl_doc"
+        ],
+        [
+          58,
+          false,
+          "decl_doc"
+        ],
+        [
+          60,
+          false,
+          "decl_doc"
+        ],
+        [
+          62,
+          false,
+          "decl_doc"
+        ],
+        [
+          64,
+          false,
+          "decl_doc"
+        ],
+        [
+          66,
+          false,
+          "decl_doc"
+        ],
+        [
+          68,
+          false,
+          "decl_doc"
+        ],
+        [
+          70,
+          false,
+          "decl_doc"
+        ],
+        [
+          72,
+          false,
+          "decl_doc"
+        ],
+        [
+          75,
+          false,
+          "decl_doc"
+        ],
+        [
+          77,
+          false,
+          "decl_doc"
+        ],
+        [
+          80,
+          false,
+          "decl_doc"
+        ],
+        [
+          83,
+          false,
+          "decl_doc"
+        ],
+        [
+          85,
+          false,
+          "decl_doc"
+        ],
+        [
+          88,
+          false,
+          "decl_doc"
+        ],
+        [
+          94,
+          false,
+          "decl_doc"
+        ],
+        [
+          108,
+          false,
+          "decl_doc"
+        ],
+        [
+          122,
+          false,
+          "decl_doc"
+        ],
+        [
+          124,
+          false,
+          "decl_doc"
+        ],
+        [
+          126,
+          false,
+          "decl_doc"
+        ],
+        [
+          128,
+          false,
+          "decl_doc"
+        ],
+        [
+          133,
+          false,
+          "decl_doc"
+        ],
+        [
+          138,
+          false,
+          "decl_doc"
+        ],
+        [
+          143,
+          false,
+          "decl_doc"
+        ],
+        [
+          165,
+          false,
+          "decl_doc"
+        ],
+        [
+          169,
+          false,
+          "decl_doc"
+        ],
+        [
+          171,
+          false,
+          "decl_doc"
+        ],
+        [
+          174,
+          false,
+          "decl_doc"
+        ],
+        [
+          179,
+          false,
+          "decl_doc"
+        ],
+        [
+          181,
+          false,
+          "decl_doc"
+        ],
+        [
+          183,
+          false,
+          "decl_doc"
+        ],
+        [
+          187,
+          false,
+          "decl_doc"
+        ],
+        [
+          190,
+          false,
+          "decl_doc"
+        ],
+        [
+          193,
+          false,
+          "decl_doc"
+        ],
+        [
+          195,
+          false,
+          "decl_doc"
+        ],
+        [
+          197,
+          false,
+          "decl_doc"
+        ],
+        [
+          199,
+          false,
+          "decl_doc"
+        ],
+        [
+          202,
+          false,
+          "decl_doc"
+        ],
+        [
+          204,
+          false,
+          "decl_doc"
+        ],
+        [
+          207,
+          false,
+          "decl_doc"
+        ],
+        [
+          209,
+          false,
+          "decl_doc"
+        ],
+        [
+          214,
+          false,
+          "decl_doc"
+        ],
+        [
+          215,
+          false,
+          "decl_doc"
+        ],
+        [
+          216,
+          false,
+          "decl_doc"
+        ],
+        [
+          219,
+          false,
+          "decl_doc"
+        ],
+        [
+          222,
+          false,
+          "decl_doc"
+        ],
+        [
+          224,
+          false,
+          "decl_doc"
+        ],
+        [
+          226,
+          false,
+          "decl_doc"
+        ],
+        [
+          228,
+          false,
+          "decl_doc"
+        ],
+        [
+          230,
+          false,
+          "decl_doc"
+        ],
+        [
+          233,
+          false,
+          "decl_doc"
+        ],
+        [
+          241,
+          false,
+          "decl_doc"
+        ]
+      ],
+      "has_guard_msgs": false,
+      "unclosed_comment": false,
+      "unclosed_string": false
+    },
+    "OptionPricingMSARJ/KernelLift.lean": {
+      "code_sha256": "c7788a817c61ba720f2fada1faf3baa148f26226356b1bf830ffc29059b69051",
+      "code_lines": 685,
+      "doc_slots": [
+        [
+          9,
+          false,
+          "mod_doc"
+        ],
+        [
+          12,
+          false,
+          "mod_doc"
+        ],
+        [
+          12,
+          false,
+          "decl_doc"
+        ],
+        [
+          14,
+          false,
+          "mod_doc"
+        ],
+        [
+          26,
+          false,
+          "decl_doc"
+        ],
+        [
+          43,
+          false,
+          "decl_doc"
+        ],
+        [
+          61,
+          false,
+          "decl_doc"
+        ],
+        [
+          76,
+          false,
+          "decl_doc"
+        ],
+        [
+          93,
+          false,
+          "decl_doc"
+        ],
+        [
+          102,
+          false,
+          "decl_doc"
+        ],
+        [
+          105,
+          false,
+          "decl_doc"
+        ],
+        [
+          118,
+          false,
+          "mod_doc"
+        ],
+        [
+          118,
+          false,
+          "decl_doc"
+        ],
+        [
+          150,
+          false,
+          "decl_doc"
+        ],
+        [
+          201,
+          false,
+          "mod_doc"
+        ],
+        [
+          201,
+          false,
+          "decl_doc"
+        ],
+        [
+          229,
+          false,
+          "decl_doc"
+        ],
+        [
+          241,
+          false,
+          "decl_doc"
+        ],
+        [
+          260,
+          false,
+          "decl_doc"
+        ],
+        [
+          269,
+          false,
+          "decl_doc"
+        ],
+        [
+          273,
+          false,
+          "mod_doc"
+        ],
+        [
+          326,
+          false,
+          "decl_doc"
+        ],
+        [
+          357,
+          false,
+          "decl_doc"
+        ],
+        [
+          382,
+          false,
+          "decl_doc"
+        ],
+        [
+          400,
+          false,
+          "decl_doc"
+        ],
+        [
+          434,
+          false,
+          "decl_doc"
+        ],
+        [
+          497,
+          false,
+          "decl_doc"
+        ],
+        [
+          537,
+          false,
+          "mod_doc"
+        ],
+        [
+          549,
+          false,
+          "decl_doc"
+        ],
+        [
+          577,
+          false,
+          "decl_doc"
+        ],
+        [
+          592,
+          false,
+          "decl_doc"
+        ],
+        [
+          622,
+          false,
+          "decl_doc"
+        ],
+        [
+          634,
+          false,
+          "decl_doc"
+        ],
+        [
+          672,
+          false,
+          "decl_doc"
+        ]
+      ],
+      "has_guard_msgs": false,
+      "unclosed_comment": false,
+      "unclosed_string": false
+    },
+    "OptionPricingMSARJ/MinVarianceDelta.lean": {
+      "code_sha256": "e5cbd10a6028b316f8b50c61d20709740c1dc72faca15e5984fc9d1627c03c09",
+      "code_lines": 597,
+      "doc_slots": [
+        [
+          5,
+          false,
+          "mod_doc"
+        ],
+        [
+          8,
+          false,
+          "mod_doc"
+        ],
+        [
+          8,
+          false,
+          "decl_doc"
+        ],
+        [
+          15,
+          false,
+          "decl_doc"
+        ],
+        [
+          23,
+          false,
+          "decl_doc"
+        ],
+        [
+          31,
+          false,
+          "decl_doc"
+        ],
+        [
+          38,
+          false,
+          "decl_doc"
+        ],
+        [
+          41,
+          false,
+          "decl_doc"
+        ],
+        [
+          65,
+          false,
+          "mod_doc"
+        ],
+        [
+          65,
+          false,
+          "decl_doc"
+        ],
+        [
+          72,
+          false,
+          "decl_doc"
+        ],
+        [
+          81,
+          false,
+          "decl_doc"
+        ],
+        [
+          97,
+          false,
+          "decl_doc"
+        ],
+        [
+          108,
+          false,
+          "decl_doc"
+        ],
+        [
+          116,
+          false,
+          "decl_doc"
+        ],
+        [
+          127,
+          false,
+          "decl_doc"
+        ],
+        [
+          135,
+          false,
+          "decl_doc"
+        ],
+        [
+          177,
+          false,
+          "decl_doc"
+        ],
+        [
+          188,
+          false,
+          "mod_doc"
+        ],
+        [
+          188,
+          false,
+          "decl_doc"
+        ],
+        [
+          198,
+          false,
+          "decl_doc"
+        ],
+        [
+          220,
+          false,
+          "decl_doc"
+        ],
+        [
+          257,
+          false,
+          "decl_doc"
+        ],
+        [
+          280,
+          false,
+          "decl_doc"
+        ],
+        [
+          319,
+          false,
+          "decl_doc"
+        ],
+        [
+          326,
+          false,
+          "decl_doc"
+        ],
+        [
+          353,
+          false,
+          "decl_doc"
+        ],
+        [
+          397,
+          false,
+          "mod_doc"
+        ],
+        [
+          397,
+          false,
+          "decl_doc"
+        ],
+        [
+          430,
+          false,
+          "decl_doc"
+        ],
+        [
+          434,
+          false,
+          "decl_doc"
+        ],
+        [
+          452,
+          false,
+          "decl_doc"
+        ],
+        [
+          460,
+          false,
+          "decl_doc"
+        ],
+        [
+          464,
+          false,
+          "decl_doc"
+        ],
+        [
+          475,
+          false,
+          "decl_doc"
+        ]
+      ],
+      "has_guard_msgs": false,
+      "unclosed_comment": false,
+      "unclosed_string": false
+    },
+    "OptionPricingMSARJ/RiccatiMartingale.lean": {
+      "code_sha256": "f3030346b2b18ca0402a739f49781d3f13b1b0ec8976a816663bda27b718cfdf",
+      "code_lines": 524,
+      "doc_slots": [
+        [
+          4,
+          false,
+          "mod_doc"
+        ],
+        [
+          7,
+          false,
+          "mod_doc"
+        ],
+        [
+          10,
+          false,
+          "decl_doc"
+        ],
+        [
+          92,
+          false,
+          "mod_doc"
+        ],
+        [
+          92,
+          false,
+          "decl_doc"
+        ],
+        [
+          142,
+          false,
+          "decl_doc"
+        ],
+        [
+          193,
+          false,
+          "mod_doc"
+        ],
+        [
+          238,
+          false,
+          "decl_doc"
+        ],
+        [
+          252,
+          false,
+          "decl_doc"
+        ],
+        [
+          267,
+          false,
+          "decl_doc"
+        ],
+        [
+          281,
+          false,
+          "decl_doc"
+        ],
+        [
+          292,
+          false,
+          "mod_doc"
+        ],
+        [
+          302,
+          false,
+          "decl_doc"
+        ],
+        [
+          371,
+          false,
+          "decl_doc"
+        ],
+        [
+          390,
+          false,
+          "decl_doc"
+        ],
+        [
+          397,
+          false,
+          "decl_doc"
+        ],
+        [
+          413,
+          false,
+          "mod_doc"
+        ],
+        [
+          413,
+          false,
+          "decl_doc"
+        ],
+        [
+          422,
+          false,
+          "decl_doc"
+        ],
+        [
+          430,
+          false,
+          "decl_doc"
+        ],
+        [
+          435,
+          false,
+          "decl_doc"
+        ],
+        [
+          447,
+          false,
+          "decl_doc"
+        ],
+        [
+          456,
+          false,
+          "mod_doc"
+        ],
+        [
+          456,
+          false,
+          "decl_doc"
+        ],
+        [
+          460,
+          false,
+          "decl_doc"
+        ],
+        [
+          500,
+          false,
+          "decl_doc"
+        ]
+      ],
+      "has_guard_msgs": false,
+      "unclosed_comment": false,
+      "unclosed_string": false
+    },
+    "OptionPricingMSARJ/Sanity.lean": {
+      "code_sha256": "db12182d31d8d62bdd06c94232453a5929a97770297f6cef24aeb93671e8bf38",
+      "code_lines": 777,
+      "doc_slots": [
+        [
+          3,
+          false,
+          "mod_doc"
+        ],
+        [
+          6,
+          false,
+          "mod_doc"
+        ],
+        [
+          6,
+          false,
+          "mod_doc"
+        ],
+        [
+          20,
+          false,
+          "mod_doc"
+        ],
+        [
+          46,
+          false,
+          "mod_doc"
+        ],
+        [
+          313,
+          false,
+          "mod_doc"
+        ],
+        [
+          397,
+          false,
+          "mod_doc"
+        ],
+        [
+          463,
+          false,
+          "mod_doc"
+        ],
+        [
+          473,
+          false,
+          "mod_doc"
+        ],
+        [
+          473,
+          false,
+          "mod_doc"
+        ],
+        [
+          522,
+          false,
+          "mod_doc"
+        ],
+        [
+          631,
+          false,
+          "mod_doc"
+        ],
+        [
+          718,
+          false,
+          "mod_doc"
+        ],
+        [
+          771,
+          false,
+          "mod_doc"
+        ]
+      ],
+      "has_guard_msgs": false,
+      "unclosed_comment": false,
+      "unclosed_string": false
+    },
+    "OptionPricingMSARJ/StaticNoArbitrage.lean": {
+      "code_sha256": "bf893c14e56e466b8191962c304f44c07b8f1be926ef02d22d6bd042efcb287b",
+      "code_lines": 716,
+      "doc_slots": [
+        [
+          10,
+          false,
+          "mod_doc"
+        ],
+        [
+          13,
+          false,
+          "mod_doc"
+        ],
+        [
+          57,
+          false,
+          "mod_doc"
+        ],
+        [
+          57,
+          false,
+          "decl_doc"
+        ],
+        [
+          60,
+          false,
+          "decl_doc"
+        ],
+        [
+          87,
+          false,
+          "decl_doc"
+        ],
+        [
+          96,
+          false,
+          "decl_doc"
+        ],
+        [
+          102,
+          false,
+          "decl_doc"
+        ],
+        [
+          119,
+          false,
+          "decl_doc"
+        ],
+        [
+          125,
+          false,
+          "decl_doc"
+        ],
+        [
+          143,
+          false,
+          "decl_doc"
+        ],
+        [
+          154,
+          false,
+          "decl_doc"
+        ],
+        [
+          164,
+          false,
+          "decl_doc"
+        ],
+        [
+          204,
+          false,
+          "decl_doc"
+        ],
+        [
+          222,
+          false,
+          "decl_doc"
+        ],
+        [
+          244,
+          false,
+          "decl_doc"
+        ],
+        [
+          266,
+          false,
+          "mod_doc"
+        ],
+        [
+          305,
+          false,
+          "decl_doc"
+        ],
+        [
+          331,
+          false,
+          "decl_doc"
+        ],
+        [
+          372,
+          false,
+          "decl_doc"
+        ],
+        [
+          465,
+          false,
+          "decl_doc"
+        ],
+        [
+          546,
+          false,
+          "decl_doc"
+        ],
+        [
+          566,
+          false,
+          "decl_doc"
+        ]
+      ],
+      "has_guard_msgs": false,
+      "unclosed_comment": false,
+      "unclosed_string": false
+    },
+    "OptionPricingMSARJ/Verify.lean": {
+      "code_sha256": "7f84a389e5880de2b166ed76fc2fb9417da134468a12deea1c6c1a18baffeab2",
+      "code_lines": 454,
+      "doc_slots": [
+        [
+          2,
+          false,
+          "mod_doc"
+        ]
+      ],
+      "has_guard_msgs": false,
+      "unclosed_comment": false,
+      "unclosed_string": false
+    }
+  },
+  "config_sha256": {
+    "lean-toolchain": "ca5f1f601d34c49079e38d7e7041eb0f2a9c227fbc1df0f404820069a052330c",
+    "lake-manifest.json": "8c80d4af54c1048006bc8837c4f7a9f804cc1fccd7b0b1a24b5821848eb7306e",
+    "lakefile.toml": "60153732235cac7bb3614fa6d171b3a4cba09243c23d44ce7178abe6cca6c2eb"
+  },
+  "allow_native_decide": false,
+  "audit": {
+    "ok": true
+  },
+  "sanity": {
+    "ok": true,
+    "file": "Sanity.lean",
+    "spec_file": "Challenge.lean",
+    "theorems": [
+      "OptionPricingMSARJ.Sanity.alpha1_aff",
+      "OptionPricingMSARJ.Sanity.riccatiF_neg",
+      "OptionPricingMSARJ.Sanity.liftRate_aff",
+      "OptionPricingMSARJ.Sanity.liftWeight_aff",
+      "OptionPricingMSARJ.Sanity.mvDeltaConstIntensity_neg",
+      "OptionPricingMSARJ.Sanity.riccatiRHS_fast_DE_neg",
+      "OptionPricingMSARJ.Sanity.cosSumPrice_neg",
+      "OptionPricingMSARJ.Sanity.riccatiRHS_fast_DE_aff",
+      "OptionPricingMSARJ.Sanity.principalSqrtPosRe_neg",
+      "OptionPricingMSARJ.Sanity.ssviTotalVarDeriv_aff",
+      "OptionPricingMSARJ.Sanity.riccati_martingale_fixed_point_DE_nonvacuous",
+      "OptionPricingMSARJ.Sanity.kappaDown_neg",
+      "OptionPricingMSARJ.Sanity.expJumpDensity_neg",
+      "OptionPricingMSARJ.Sanity.liftRate_zero_tendsto_zero_nonvacuous",
+      "OptionPricingMSARJ.Sanity.ssviTotalVar_neg",
+      "OptionPricingMSARJ.Sanity.putPrice_neg",
+      "OptionPricingMSARJ.Sanity.ntbHalfWidth_scale_invariant_nonvacuous",
+      "OptionPricingMSARJ.Sanity.alpha0DE_neg",
+      "OptionPricingMSARJ.Sanity.riccatiRHS_rough_aff",
+      "OptionPricingMSARJ.Sanity.psiJumpUp_neg",
+      "OptionPricingMSARJ.Sanity.callPayoff_aff",
+      "OptionPricingMSARJ.Sanity.psiJumpDown_neg",
+      "OptionPricingMSARJ.Sanity.mvDeltaRawY_aff",
+      "OptionPricingMSARJ.Sanity.exp_jump_first_moment_nonvacuous",
+      "OptionPricingMSARJ.Sanity.riccatiRHS_phi_DE_aff",
+      "OptionPricingMSARJ.Sanity.riccatiRHS_rough_DE_aff",
+      "OptionPricingMSARJ.Sanity.riccatiFDE_neg",
+      "OptionPricingMSARJ.Sanity.kernelLift_pos_nonvacuous",
+      "OptionPricingMSARJ.Sanity.kappaDown_aff",
+      "OptionPricingMSARJ.Sanity.ssviTotalVarThetaDeriv_aff",
+      "OptionPricingMSARJ.Sanity.mvDeltaRaw_neg",
+      "OptionPricingMSARJ.Sanity.alpha2_neg",
+      "OptionPricingMSARJ.Sanity.mvDeltaRough_aff",
+      "OptionPricingMSARJ.Sanity.exp_up_jump_second_moment_nonvacuous",
+      "OptionPricingMSARJ.Sanity.ietW1_aff",
+      "OptionPricingMSARJ.Sanity.riccati_martingale_fixed_point_nonvacuous",
+      "OptionPricingMSARJ.Sanity.heston_riccati_exact_limit_via_rate_nonvacuous",
+      "OptionPricingMSARJ.Sanity.alpha0DE_aff",
+      "OptionPricingMSARJ.Sanity.kernel_lift_completely_monotone_nonvacuous",
+      "OptionPricingMSARJ.Sanity.hestonRiccatiRHS_aff",
+      "OptionPricingMSARJ.Sanity.phi2_aff",
+      "OptionPricingMSARJ.Sanity.riccatiF_aff",
+      "OptionPricingMSARJ.Sanity.alpha2_aff",
+      "OptionPricingMSARJ.Sanity.ietW2_neg",
+      "OptionPricingMSARJ.Sanity.riccatiRHS_phi_neg",
+      "OptionPricingMSARJ.Sanity.riccati_normalization_zero_nonvacuous",
+      "OptionPricingMSARJ.Sanity.batesVPRiccatiRHS_aff",
+      "OptionPricingMSARJ.Sanity.alpha0_aff",
+      "OptionPricingMSARJ.Sanity.kernel_lift_uniform_limit_half_nonvacuous",
+      "OptionPricingMSARJ.Sanity.ietStep_neg",
+      "OptionPricingMSARJ.Sanity.mv_delta_single_scale_heston_limit_nonvacuous",
+      "OptionPricingMSARJ.Sanity.mvDeltaRawY_neg",
+      "OptionPricingMSARJ.Sanity.liftWeight_pos_nonvacuous",
+      "OptionPricingMSARJ.Sanity.batesVPRiccatiRHS_neg",
+      "OptionPricingMSARJ.Sanity.ietState_aff",
+      "OptionPricingMSARJ.Sanity.mv_delta_single_scale_vt_independent_nonvacuous",
+      "OptionPricingMSARJ.Sanity.liftRate_pos_nonvacuous",
+      "OptionPricingMSARJ.Sanity.ssviTotalVarDeriv_neg",
+      "OptionPricingMSARJ.Sanity.itoDriftResidual_neg",
+      "OptionPricingMSARJ.Sanity.affineCharFunc_neg",
+      "OptionPricingMSARJ.Sanity.betaOfH_neg",
+      "OptionPricingMSARJ.Sanity.mvDeltaRough_neg",
+      "OptionPricingMSARJ.Sanity.ietStep_aff",
+      "OptionPricingMSARJ.Sanity.varShare_mem_Icc_nonvacuous",
+      "OptionPricingMSARJ.Sanity.mvDeltaConstIntensity_aff",
+      "OptionPricingMSARJ.Sanity.phi2_neg",
+      "OptionPricingMSARJ.Sanity.martingale_all_six_static_no_arbitrage_laws_nonvacuous",
+      "OptionPricingMSARJ.Sanity.mv_delta_constant_intensity_deriv_V_nonvacuous",
+      "OptionPricingMSARJ.Sanity.riccatiRHS_phi_DE_neg",
+      "OptionPricingMSARJ.Sanity.ietRun_neg",
+      "OptionPricingMSARJ.Sanity.mv_delta_single_scale_residual_form_nonvacuous",
+      "OptionPricingMSARJ.Sanity.ssviDurrlemanG_aff",
+      "OptionPricingMSARJ.Sanity.principalSqrtPosRe_aff",
+      "OptionPricingMSARJ.Sanity.callPayoff_neg",
+      "OptionPricingMSARJ.Sanity.liftWeight_succ_tendsto_zero_nonvacuous",
+      "OptionPricingMSARJ.Sanity.ssvi_thm41_calendar_hasDerivAt_nonneg_nonvacuous",
+      "OptionPricingMSARJ.Sanity.exactKernel_neg",
+      "OptionPricingMSARJ.Sanity.putPayoff_neg",
+      "OptionPricingMSARJ.Sanity.y_basis_ito_drift_zero_DE_nonvacuous",
+      "OptionPricingMSARJ.Sanity.ietRun_aff",
+      "OptionPricingMSARJ.Sanity.kernelLift_neg",
+      "OptionPricingMSARJ.Sanity.weightedSum_aff",
+      "OptionPricingMSARJ.Sanity.liftRate_strictMono_nonvacuous",
+      "OptionPricingMSARJ.Sanity.cosSumPrice_aff",
+      "OptionPricingMSARJ.Sanity.cirFastD_aff",
+      "OptionPricingMSARJ.Sanity.ietAmplification_aff",
+      "OptionPricingMSARJ.Sanity.mvDeltaFast_neg",
+      "OptionPricingMSARJ.Sanity.cirFastD_neg_I_nonvacuous",
+      "OptionPricingMSARJ.Sanity.ietGamma_aff",
+      "OptionPricingMSARJ.Sanity.varShare_neg",
+      "OptionPricingMSARJ.Sanity.expJumpDensity_aff",
+      "OptionPricingMSARJ.Sanity.phi1_aff",
+      "OptionPricingMSARJ.Sanity.mv_delta_single_scale_deriv_V_zero_nonvacuous",
+      "OptionPricingMSARJ.Sanity.exp_jump_char_func_nonvacuous",
+      "OptionPricingMSARJ.Sanity.riccatiRHS_phi_aff",
+      "OptionPricingMSARJ.Sanity.liftRate_neg",
+      "OptionPricingMSARJ.Sanity.ntbClamp_eq_self_iff_nonvacuous",
+      "OptionPricingMSARJ.Sanity.mv_delta_two_scale_deriv_Vrough_ne_zero_nonvacuous",
+      "OptionPricingMSARJ.Sanity.ietAmplification_neg",
+      "OptionPricingMSARJ.Sanity.kernel_lift_limit_half_nonvacuous",
+      "OptionPricingMSARJ.Sanity.affineCharFunc_hasDerivAt_Vfast_nonvacuous",
+      "OptionPricingMSARJ.Sanity.vegaRoughSum_neg",
+      "OptionPricingMSARJ.Sanity.cosSumPrice_single_solve_accumulators_nonvacuous",
+      "OptionPricingMSARJ.Sanity.mv_delta_two_scale_convex_combination_nonvacuous",
+      "OptionPricingMSARJ.Sanity.putPayoff_aff",
+      "OptionPricingMSARJ.Sanity.alpha0_neg",
+      "OptionPricingMSARJ.Sanity.quadCovFF_aff",
+      "OptionPricingMSARJ.Sanity.ssviTotalVarThetaDeriv_neg",
+      "OptionPricingMSARJ.Sanity.ntbHalfWidth_nonneg_nonvacuous",
+      "OptionPricingMSARJ.Sanity.riccatiFDE_aff",
+      "OptionPricingMSARJ.Sanity.ietStep_satisfies_quadratic_nonvacuous",
+      "OptionPricingMSARJ.Sanity.ietZeroState_neg",
+      "OptionPricingMSARJ.Sanity.cirFastD_neg",
+      "OptionPricingMSARJ.Sanity.itoDriftResidual_aff",
+      "OptionPricingMSARJ.Sanity.mv_delta_two_scale_naive_bias_nonvacuous",
+      "OptionPricingMSARJ.Sanity.liftWeight_neg",
+      "OptionPricingMSARJ.Sanity.iet_step_martingale_denom_ne_zero_nonvacuous",
+      "OptionPricingMSARJ.Sanity.putPrice_aff",
+      "OptionPricingMSARJ.Sanity.ntbHalfWidth_neg",
+      "OptionPricingMSARJ.Sanity.ssvi_wing_slope_bound_nonvacuous",
+      "OptionPricingMSARJ.Sanity.ssviTotalVarSecondDeriv_neg",
+      "OptionPricingMSARJ.Sanity.itoDriftResidualDE_aff",
+      "OptionPricingMSARJ.Sanity.cirFastD_zero_tau_nonvacuous",
+      "OptionPricingMSARJ.Sanity.exactKernel_aff",
+      "OptionPricingMSARJ.Sanity.ssviTotalVar_hasDerivAt_nonvacuous",
+      "OptionPricingMSARJ.Sanity.ssviDurrlemanG_neg",
+      "OptionPricingMSARJ.Sanity.gamma_reflection_pole_cancel_nonvacuous",
+      "OptionPricingMSARJ.Sanity.weightedSum_neg",
+      "OptionPricingMSARJ.Sanity.callPrice_neg",
+      "OptionPricingMSARJ.Sanity.ntbClamp_mem_band_nonvacuous",
+      "OptionPricingMSARJ.Sanity.liftWeight_zero_tendsto_one_nonvacuous",
+      "OptionPricingMSARJ.Sanity.mvDeltaRaw_aff",
+      "OptionPricingMSARJ.Sanity.liftWeight_mul_rate_zero_hasSum_nonvacuous",
+      "OptionPricingMSARJ.Sanity.psiJumpDown_aff",
+      "OptionPricingMSARJ.Sanity.psiJumpUp_aff",
+      "OptionPricingMSARJ.Sanity.iet_trapezoidal_A_stability_nonvacuous",
+      "OptionPricingMSARJ.Sanity.affineCharFunc_hasDerivAt_Y_nonvacuous",
+      "OptionPricingMSARJ.Sanity.ietGamma_neg",
+      "OptionPricingMSARJ.Sanity.ssviTotalVar_aff",
+      "OptionPricingMSARJ.Sanity.bates_vp_riccati_exact_limit_nonvacuous",
+      "OptionPricingMSARJ.Sanity.kappaUp_aff",
+      "OptionPricingMSARJ.Sanity.callPrice_aff",
+      "OptionPricingMSARJ.Sanity.alpha1_neg",
+      "OptionPricingMSARJ.Sanity.ssviRad_aff",
+      "OptionPricingMSARJ.Sanity.ietW2_aff",
+      "OptionPricingMSARJ.Sanity.affineCharFunc_sum_Y_deriv_nonvacuous",
+      "OptionPricingMSARJ.Sanity.mv_delta_two_scale_deriv_Vrough_nonvacuous",
+      "OptionPricingMSARJ.Sanity.kernel_lift_completely_monotone_eq_nonvacuous",
+      "OptionPricingMSARJ.Sanity.ssviRad_neg",
+      "OptionPricingMSARJ.Sanity.hestonRiccatiRHS_neg",
+      "OptionPricingMSARJ.Sanity.ssvi_thm42_durrleman_pos_nonvacuous",
+      "OptionPricingMSARJ.Sanity.mvDeltaFast_aff",
+      "OptionPricingMSARJ.Sanity.martingale_normalized_calendar_monotonicity_nonvacuous",
+      "OptionPricingMSARJ.Sanity.cirFastD_hasDerivAt_nonvacuous",
+      "OptionPricingMSARJ.Sanity.ntbHalfWidth_aff",
+      "OptionPricingMSARJ.Sanity.riccatiRHS_fast_aff",
+      "OptionPricingMSARJ.Sanity.mv_delta_two_scale_homogeneous_deg_zero_nonvacuous",
+      "OptionPricingMSARJ.Sanity.iet_run_preserves_martingale_nonvacuous",
+      "OptionPricingMSARJ.Sanity.bsm_exact_char_exponent_nonvacuous",
+      "OptionPricingMSARJ.Sanity.riccatiRHS_rough_DE_neg",
+      "OptionPricingMSARJ.Sanity.ssviTotalVarDeriv_hasDerivAt_nonvacuous",
+      "OptionPricingMSARJ.Sanity.quadCovFF_neg",
+      "OptionPricingMSARJ.Sanity.ietW1_neg",
+      "OptionPricingMSARJ.Sanity.varShare_aff",
+      "OptionPricingMSARJ.Sanity.kernel_lift_l1_three_way_closed_head_nonvacuous",
+      "OptionPricingMSARJ.Sanity.ntbClamp_neg",
+      "OptionPricingMSARJ.Sanity.ietInitState_aff",
+      "OptionPricingMSARJ.Sanity.quadCovCF_neg",
+      "OptionPricingMSARJ.Sanity.ssviTotalVarSecondDeriv_aff",
+      "OptionPricingMSARJ.Sanity.itoDriftResidualDE_neg",
+      "OptionPricingMSARJ.Sanity.ietState_neg",
+      "OptionPricingMSARJ.Sanity.y_basis_ito_drift_zero_nonvacuous",
+      "OptionPricingMSARJ.Sanity.ntbClamp_aff",
+      "OptionPricingMSARJ.Sanity.riccatiRHS_rough_neg",
+      "OptionPricingMSARJ.Sanity.riccatiRHS_fast_neg",
+      "OptionPricingMSARJ.Sanity.betaOfH_aff",
+      "OptionPricingMSARJ.Sanity.mv_delta_single_scale_Y_vt_independent_nonvacuous",
+      "OptionPricingMSARJ.Sanity.ietGamma_pos_nonvacuous",
+      "OptionPricingMSARJ.Sanity.ietInitState_neg",
+      "OptionPricingMSARJ.Sanity.iet_unconditional_A_stability_nonvacuous",
+      "OptionPricingMSARJ.Sanity.heston_riccati_exact_limit_nonvacuous",
+      "OptionPricingMSARJ.Sanity.phi1_neg",
+      "OptionPricingMSARJ.Sanity.liftWeight_zero_hasSum_nonvacuous",
+      "OptionPricingMSARJ.Sanity.exp_jump_second_moment_nonvacuous",
+      "OptionPricingMSARJ.Sanity.kappaUp_neg",
+      "OptionPricingMSARJ.Sanity.kernelLift_aff",
+      "OptionPricingMSARJ.Sanity.ietZeroState_aff",
+      "OptionPricingMSARJ.Sanity.vegaRoughSum_aff",
+      "OptionPricingMSARJ.Sanity.quadCovCF_aff",
+      "OptionPricingMSARJ.Sanity.affineCharFunc_aff",
+      "OptionPricingMSARJ.Sanity.exp_up_jump_first_moment_nonvacuous"
+    ],
+    "nonvacuous_witnesses": 65,
+    "positive_tests": 63,
+    "negative_tests": 63,
+    "errors": []
+  },
+  "declarations_verified": 226,
+  "axioms_stdout_sha256": "1ade50a55fae329c8acf1732f97d4ec7f2051e5279ad82da73c33d6bafb8bea1",
   "kernel_audit": {
     "ok": true,
     "theorem_types": {
@@ -5696,1361 +7053,5 @@
         "OptionPricingMSARJ.Sanity.weightedSum_neg"
       ]
     }
-  },
-  "target": "OptionPricingMSARJ",
-  "spec_file": "Challenge.lean",
-  "sanity_file": "OptionPricingMSARJ/Sanity.lean",
-  "source_files": 9,
-  "sources_sha256": "f7782b27435b44923e2120ab062f3fb701e4ce43d42047ec8ecc09d6cff73f33",
-  "per_file_sha256": {
-    "OptionPricingMSARJ.lean": "40689ec4f08c19f8f7467b0c1d12ec0519aab1d062135e7cba8009b427d5c294",
-    "OptionPricingMSARJ/Basic.lean": "3ed9f012bc1e22311962f05515ae6e1f215ed8d13e244b7a8e8db85bdf5b90e6",
-    "OptionPricingMSARJ/Defs.lean": "8fbe5b4009278bf75c5a850c1548282c96ccc8b528c4035be368369f4903f633",
-    "OptionPricingMSARJ/KernelLift.lean": "079b5e309493b93ebb9731d791fd7a6934eadc041cf32b856779c7ef95c1ef86",
-    "OptionPricingMSARJ/MinVarianceDelta.lean": "b032e5a0e81110183c2502153237b7c1c1fa76524bfafc5934fc2e6850831298",
-    "OptionPricingMSARJ/RiccatiMartingale.lean": "02dd33abb55dc68b93c76ae49c0b005e0a133f225c323cebdc117c661a19ea62",
-    "OptionPricingMSARJ/Sanity.lean": "9eb88147a181096a21a367feb8ceeb2a2ecc15e966980497353e967e91237e08",
-    "OptionPricingMSARJ/StaticNoArbitrage.lean": "2ffe00a2ec5cdf4cb5276775f19f2c90050bfdbe65626a4432b5e591d4082a9b",
-    "OptionPricingMSARJ/Verify.lean": "571a66de5f17f30906f5d20e64db88e53bb478f74903f6ac7e8361e71b7ec3d0"
-  },
-  "inputs_sha256": {
-    "OptionPricingMSARJ/Verify.lean": "571a66de5f17f30906f5d20e64db88e53bb478f74903f6ac7e8361e71b7ec3d0",
-    "OptionPricingMSARJ.lean": "40689ec4f08c19f8f7467b0c1d12ec0519aab1d062135e7cba8009b427d5c294",
-    "OptionPricingMSARJ/Basic.lean": "3ed9f012bc1e22311962f05515ae6e1f215ed8d13e244b7a8e8db85bdf5b90e6",
-    "OptionPricingMSARJ/Defs.lean": "8fbe5b4009278bf75c5a850c1548282c96ccc8b528c4035be368369f4903f633",
-    "OptionPricingMSARJ/KernelLift.lean": "079b5e309493b93ebb9731d791fd7a6934eadc041cf32b856779c7ef95c1ef86",
-    "OptionPricingMSARJ/MinVarianceDelta.lean": "b032e5a0e81110183c2502153237b7c1c1fa76524bfafc5934fc2e6850831298",
-    "OptionPricingMSARJ/RiccatiMartingale.lean": "02dd33abb55dc68b93c76ae49c0b005e0a133f225c323cebdc117c661a19ea62",
-    "OptionPricingMSARJ/StaticNoArbitrage.lean": "2ffe00a2ec5cdf4cb5276775f19f2c90050bfdbe65626a4432b5e591d4082a9b",
-    "lean-toolchain": "ca5f1f601d34c49079e38d7e7041eb0f2a9c227fbc1df0f404820069a052330c",
-    "lake-manifest.json": "8c80d4af54c1048006bc8837c4f7a9f804cc1fccd7b0b1a24b5821848eb7306e"
-  },
-  "per_file_code_signatures": {
-    "OptionPricingMSARJ.lean": {
-      "code_sha256": "537bb6336cbfbc9cecc7bb2d660eea563238bf88611e669d761c81a12496db01",
-      "code_lines": 7,
-      "doc_slots": [],
-      "has_guard_msgs": false,
-      "unclosed_comment": false,
-      "unclosed_string": false
-    },
-    "OptionPricingMSARJ/Basic.lean": {
-      "code_sha256": "8f12ca332b064e6d7268768796398b0351fbc759457f15615e52066103b66066",
-      "code_lines": 225,
-      "doc_slots": [
-        [
-          7,
-          false,
-          "mod_doc"
-        ],
-        [
-          9,
-          false,
-          "mod_doc"
-        ],
-        [
-          87,
-          false,
-          "mod_doc"
-        ],
-        [
-          141,
-          false,
-          "mod_doc"
-        ],
-        [
-          190,
-          false,
-          "mod_doc"
-        ],
-        [
-          190,
-          false,
-          "decl_doc"
-        ],
-        [
-          196,
-          false,
-          "decl_doc"
-        ],
-        [
-          206,
-          false,
-          "decl_doc"
-        ],
-        [
-          212,
-          false,
-          "decl_doc"
-        ],
-        [
-          218,
-          false,
-          "decl_doc"
-        ]
-      ],
-      "has_guard_msgs": false,
-      "unclosed_comment": false,
-      "unclosed_string": false
-    },
-    "OptionPricingMSARJ/Defs.lean": {
-      "code_sha256": "f6ed0d25783575638506532145a755860ac731fb1c7dc729555dc5e1c41f858c",
-      "code_lines": 247,
-      "doc_slots": [
-        [
-          14,
-          false,
-          "mod_doc"
-        ],
-        [
-          17,
-          false,
-          "decl_doc"
-        ],
-        [
-          19,
-          false,
-          "decl_doc"
-        ],
-        [
-          21,
-          false,
-          "decl_doc"
-        ],
-        [
-          29,
-          false,
-          "decl_doc"
-        ],
-        [
-          30,
-          false,
-          "decl_doc"
-        ],
-        [
-          37,
-          false,
-          "decl_doc"
-        ],
-        [
-          43,
-          false,
-          "decl_doc"
-        ],
-        [
-          45,
-          false,
-          "decl_doc"
-        ],
-        [
-          50,
-          false,
-          "decl_doc"
-        ],
-        [
-          52,
-          false,
-          "decl_doc"
-        ],
-        [
-          54,
-          false,
-          "decl_doc"
-        ],
-        [
-          56,
-          false,
-          "decl_doc"
-        ],
-        [
-          58,
-          false,
-          "decl_doc"
-        ],
-        [
-          60,
-          false,
-          "decl_doc"
-        ],
-        [
-          62,
-          false,
-          "decl_doc"
-        ],
-        [
-          64,
-          false,
-          "decl_doc"
-        ],
-        [
-          66,
-          false,
-          "decl_doc"
-        ],
-        [
-          68,
-          false,
-          "decl_doc"
-        ],
-        [
-          70,
-          false,
-          "decl_doc"
-        ],
-        [
-          72,
-          false,
-          "decl_doc"
-        ],
-        [
-          75,
-          false,
-          "decl_doc"
-        ],
-        [
-          77,
-          false,
-          "decl_doc"
-        ],
-        [
-          80,
-          false,
-          "decl_doc"
-        ],
-        [
-          83,
-          false,
-          "decl_doc"
-        ],
-        [
-          85,
-          false,
-          "decl_doc"
-        ],
-        [
-          88,
-          false,
-          "decl_doc"
-        ],
-        [
-          94,
-          false,
-          "decl_doc"
-        ],
-        [
-          108,
-          false,
-          "decl_doc"
-        ],
-        [
-          122,
-          false,
-          "decl_doc"
-        ],
-        [
-          124,
-          false,
-          "decl_doc"
-        ],
-        [
-          126,
-          false,
-          "decl_doc"
-        ],
-        [
-          128,
-          false,
-          "decl_doc"
-        ],
-        [
-          133,
-          false,
-          "decl_doc"
-        ],
-        [
-          138,
-          false,
-          "decl_doc"
-        ],
-        [
-          143,
-          false,
-          "decl_doc"
-        ],
-        [
-          165,
-          false,
-          "decl_doc"
-        ],
-        [
-          169,
-          false,
-          "decl_doc"
-        ],
-        [
-          171,
-          false,
-          "decl_doc"
-        ],
-        [
-          174,
-          false,
-          "decl_doc"
-        ],
-        [
-          179,
-          false,
-          "decl_doc"
-        ],
-        [
-          181,
-          false,
-          "decl_doc"
-        ],
-        [
-          183,
-          false,
-          "decl_doc"
-        ],
-        [
-          187,
-          false,
-          "decl_doc"
-        ],
-        [
-          190,
-          false,
-          "decl_doc"
-        ],
-        [
-          193,
-          false,
-          "decl_doc"
-        ],
-        [
-          195,
-          false,
-          "decl_doc"
-        ],
-        [
-          197,
-          false,
-          "decl_doc"
-        ],
-        [
-          199,
-          false,
-          "decl_doc"
-        ],
-        [
-          202,
-          false,
-          "decl_doc"
-        ],
-        [
-          204,
-          false,
-          "decl_doc"
-        ],
-        [
-          207,
-          false,
-          "decl_doc"
-        ],
-        [
-          209,
-          false,
-          "decl_doc"
-        ],
-        [
-          214,
-          false,
-          "decl_doc"
-        ],
-        [
-          215,
-          false,
-          "decl_doc"
-        ],
-        [
-          216,
-          false,
-          "decl_doc"
-        ],
-        [
-          219,
-          false,
-          "decl_doc"
-        ],
-        [
-          222,
-          false,
-          "decl_doc"
-        ],
-        [
-          224,
-          false,
-          "decl_doc"
-        ],
-        [
-          226,
-          false,
-          "decl_doc"
-        ],
-        [
-          228,
-          false,
-          "decl_doc"
-        ],
-        [
-          230,
-          false,
-          "decl_doc"
-        ],
-        [
-          233,
-          false,
-          "decl_doc"
-        ],
-        [
-          241,
-          false,
-          "decl_doc"
-        ]
-      ],
-      "has_guard_msgs": false,
-      "unclosed_comment": false,
-      "unclosed_string": false
-    },
-    "OptionPricingMSARJ/KernelLift.lean": {
-      "code_sha256": "c7788a817c61ba720f2fada1faf3baa148f26226356b1bf830ffc29059b69051",
-      "code_lines": 685,
-      "doc_slots": [
-        [
-          9,
-          false,
-          "mod_doc"
-        ],
-        [
-          12,
-          false,
-          "mod_doc"
-        ],
-        [
-          12,
-          false,
-          "decl_doc"
-        ],
-        [
-          14,
-          false,
-          "mod_doc"
-        ],
-        [
-          26,
-          false,
-          "decl_doc"
-        ],
-        [
-          43,
-          false,
-          "decl_doc"
-        ],
-        [
-          61,
-          false,
-          "decl_doc"
-        ],
-        [
-          76,
-          false,
-          "decl_doc"
-        ],
-        [
-          93,
-          false,
-          "decl_doc"
-        ],
-        [
-          102,
-          false,
-          "decl_doc"
-        ],
-        [
-          105,
-          false,
-          "decl_doc"
-        ],
-        [
-          118,
-          false,
-          "mod_doc"
-        ],
-        [
-          118,
-          false,
-          "decl_doc"
-        ],
-        [
-          150,
-          false,
-          "decl_doc"
-        ],
-        [
-          201,
-          false,
-          "mod_doc"
-        ],
-        [
-          201,
-          false,
-          "decl_doc"
-        ],
-        [
-          229,
-          false,
-          "decl_doc"
-        ],
-        [
-          241,
-          false,
-          "decl_doc"
-        ],
-        [
-          260,
-          false,
-          "decl_doc"
-        ],
-        [
-          269,
-          false,
-          "decl_doc"
-        ],
-        [
-          273,
-          false,
-          "mod_doc"
-        ],
-        [
-          326,
-          false,
-          "decl_doc"
-        ],
-        [
-          357,
-          false,
-          "decl_doc"
-        ],
-        [
-          382,
-          false,
-          "decl_doc"
-        ],
-        [
-          400,
-          false,
-          "decl_doc"
-        ],
-        [
-          434,
-          false,
-          "decl_doc"
-        ],
-        [
-          497,
-          false,
-          "decl_doc"
-        ],
-        [
-          537,
-          false,
-          "mod_doc"
-        ],
-        [
-          549,
-          false,
-          "decl_doc"
-        ],
-        [
-          577,
-          false,
-          "decl_doc"
-        ],
-        [
-          592,
-          false,
-          "decl_doc"
-        ],
-        [
-          622,
-          false,
-          "decl_doc"
-        ],
-        [
-          634,
-          false,
-          "decl_doc"
-        ],
-        [
-          672,
-          false,
-          "decl_doc"
-        ]
-      ],
-      "has_guard_msgs": false,
-      "unclosed_comment": false,
-      "unclosed_string": false
-    },
-    "OptionPricingMSARJ/MinVarianceDelta.lean": {
-      "code_sha256": "e5cbd10a6028b316f8b50c61d20709740c1dc72faca15e5984fc9d1627c03c09",
-      "code_lines": 597,
-      "doc_slots": [
-        [
-          5,
-          false,
-          "mod_doc"
-        ],
-        [
-          8,
-          false,
-          "mod_doc"
-        ],
-        [
-          8,
-          false,
-          "decl_doc"
-        ],
-        [
-          15,
-          false,
-          "decl_doc"
-        ],
-        [
-          23,
-          false,
-          "decl_doc"
-        ],
-        [
-          31,
-          false,
-          "decl_doc"
-        ],
-        [
-          38,
-          false,
-          "decl_doc"
-        ],
-        [
-          41,
-          false,
-          "decl_doc"
-        ],
-        [
-          65,
-          false,
-          "mod_doc"
-        ],
-        [
-          65,
-          false,
-          "decl_doc"
-        ],
-        [
-          72,
-          false,
-          "decl_doc"
-        ],
-        [
-          81,
-          false,
-          "decl_doc"
-        ],
-        [
-          97,
-          false,
-          "decl_doc"
-        ],
-        [
-          108,
-          false,
-          "decl_doc"
-        ],
-        [
-          116,
-          false,
-          "decl_doc"
-        ],
-        [
-          127,
-          false,
-          "decl_doc"
-        ],
-        [
-          135,
-          false,
-          "decl_doc"
-        ],
-        [
-          177,
-          false,
-          "decl_doc"
-        ],
-        [
-          188,
-          false,
-          "mod_doc"
-        ],
-        [
-          188,
-          false,
-          "decl_doc"
-        ],
-        [
-          198,
-          false,
-          "decl_doc"
-        ],
-        [
-          220,
-          false,
-          "decl_doc"
-        ],
-        [
-          257,
-          false,
-          "decl_doc"
-        ],
-        [
-          280,
-          false,
-          "decl_doc"
-        ],
-        [
-          319,
-          false,
-          "decl_doc"
-        ],
-        [
-          326,
-          false,
-          "decl_doc"
-        ],
-        [
-          353,
-          false,
-          "decl_doc"
-        ],
-        [
-          397,
-          false,
-          "mod_doc"
-        ],
-        [
-          397,
-          false,
-          "decl_doc"
-        ],
-        [
-          430,
-          false,
-          "decl_doc"
-        ],
-        [
-          434,
-          false,
-          "decl_doc"
-        ],
-        [
-          452,
-          false,
-          "decl_doc"
-        ],
-        [
-          460,
-          false,
-          "decl_doc"
-        ],
-        [
-          464,
-          false,
-          "decl_doc"
-        ],
-        [
-          475,
-          false,
-          "decl_doc"
-        ]
-      ],
-      "has_guard_msgs": false,
-      "unclosed_comment": false,
-      "unclosed_string": false
-    },
-    "OptionPricingMSARJ/RiccatiMartingale.lean": {
-      "code_sha256": "f3030346b2b18ca0402a739f49781d3f13b1b0ec8976a816663bda27b718cfdf",
-      "code_lines": 524,
-      "doc_slots": [
-        [
-          4,
-          false,
-          "mod_doc"
-        ],
-        [
-          7,
-          false,
-          "mod_doc"
-        ],
-        [
-          10,
-          false,
-          "decl_doc"
-        ],
-        [
-          92,
-          false,
-          "mod_doc"
-        ],
-        [
-          92,
-          false,
-          "decl_doc"
-        ],
-        [
-          142,
-          false,
-          "decl_doc"
-        ],
-        [
-          193,
-          false,
-          "mod_doc"
-        ],
-        [
-          238,
-          false,
-          "decl_doc"
-        ],
-        [
-          252,
-          false,
-          "decl_doc"
-        ],
-        [
-          267,
-          false,
-          "decl_doc"
-        ],
-        [
-          281,
-          false,
-          "decl_doc"
-        ],
-        [
-          292,
-          false,
-          "mod_doc"
-        ],
-        [
-          302,
-          false,
-          "decl_doc"
-        ],
-        [
-          371,
-          false,
-          "decl_doc"
-        ],
-        [
-          390,
-          false,
-          "decl_doc"
-        ],
-        [
-          397,
-          false,
-          "decl_doc"
-        ],
-        [
-          413,
-          false,
-          "mod_doc"
-        ],
-        [
-          413,
-          false,
-          "decl_doc"
-        ],
-        [
-          422,
-          false,
-          "decl_doc"
-        ],
-        [
-          430,
-          false,
-          "decl_doc"
-        ],
-        [
-          435,
-          false,
-          "decl_doc"
-        ],
-        [
-          447,
-          false,
-          "decl_doc"
-        ],
-        [
-          456,
-          false,
-          "mod_doc"
-        ],
-        [
-          456,
-          false,
-          "decl_doc"
-        ],
-        [
-          460,
-          false,
-          "decl_doc"
-        ],
-        [
-          500,
-          false,
-          "decl_doc"
-        ]
-      ],
-      "has_guard_msgs": false,
-      "unclosed_comment": false,
-      "unclosed_string": false
-    },
-    "OptionPricingMSARJ/Sanity.lean": {
-      "code_sha256": "db12182d31d8d62bdd06c94232453a5929a97770297f6cef24aeb93671e8bf38",
-      "code_lines": 777,
-      "doc_slots": [
-        [
-          3,
-          false,
-          "mod_doc"
-        ],
-        [
-          6,
-          false,
-          "mod_doc"
-        ],
-        [
-          6,
-          false,
-          "mod_doc"
-        ],
-        [
-          20,
-          false,
-          "mod_doc"
-        ],
-        [
-          46,
-          false,
-          "mod_doc"
-        ],
-        [
-          313,
-          false,
-          "mod_doc"
-        ],
-        [
-          397,
-          false,
-          "mod_doc"
-        ],
-        [
-          463,
-          false,
-          "mod_doc"
-        ],
-        [
-          473,
-          false,
-          "mod_doc"
-        ],
-        [
-          473,
-          false,
-          "mod_doc"
-        ],
-        [
-          522,
-          false,
-          "mod_doc"
-        ],
-        [
-          631,
-          false,
-          "mod_doc"
-        ],
-        [
-          718,
-          false,
-          "mod_doc"
-        ],
-        [
-          771,
-          false,
-          "mod_doc"
-        ]
-      ],
-      "has_guard_msgs": false,
-      "unclosed_comment": false,
-      "unclosed_string": false
-    },
-    "OptionPricingMSARJ/StaticNoArbitrage.lean": {
-      "code_sha256": "bf893c14e56e466b8191962c304f44c07b8f1be926ef02d22d6bd042efcb287b",
-      "code_lines": 716,
-      "doc_slots": [
-        [
-          10,
-          false,
-          "mod_doc"
-        ],
-        [
-          13,
-          false,
-          "mod_doc"
-        ],
-        [
-          57,
-          false,
-          "mod_doc"
-        ],
-        [
-          57,
-          false,
-          "decl_doc"
-        ],
-        [
-          60,
-          false,
-          "decl_doc"
-        ],
-        [
-          87,
-          false,
-          "decl_doc"
-        ],
-        [
-          96,
-          false,
-          "decl_doc"
-        ],
-        [
-          102,
-          false,
-          "decl_doc"
-        ],
-        [
-          119,
-          false,
-          "decl_doc"
-        ],
-        [
-          125,
-          false,
-          "decl_doc"
-        ],
-        [
-          143,
-          false,
-          "decl_doc"
-        ],
-        [
-          154,
-          false,
-          "decl_doc"
-        ],
-        [
-          164,
-          false,
-          "decl_doc"
-        ],
-        [
-          204,
-          false,
-          "decl_doc"
-        ],
-        [
-          222,
-          false,
-          "decl_doc"
-        ],
-        [
-          244,
-          false,
-          "decl_doc"
-        ],
-        [
-          266,
-          false,
-          "mod_doc"
-        ],
-        [
-          305,
-          false,
-          "decl_doc"
-        ],
-        [
-          331,
-          false,
-          "decl_doc"
-        ],
-        [
-          372,
-          false,
-          "decl_doc"
-        ],
-        [
-          465,
-          false,
-          "decl_doc"
-        ],
-        [
-          546,
-          false,
-          "decl_doc"
-        ],
-        [
-          566,
-          false,
-          "decl_doc"
-        ]
-      ],
-      "has_guard_msgs": false,
-      "unclosed_comment": false,
-      "unclosed_string": false
-    },
-    "OptionPricingMSARJ/Verify.lean": {
-      "code_sha256": "7f84a389e5880de2b166ed76fc2fb9417da134468a12deea1c6c1a18baffeab2",
-      "code_lines": 454,
-      "doc_slots": [
-        [
-          2,
-          false,
-          "mod_doc"
-        ]
-      ],
-      "has_guard_msgs": false,
-      "unclosed_comment": false,
-      "unclosed_string": false
-    }
-  },
-  "config_sha256": {
-    "lean-toolchain": "ca5f1f601d34c49079e38d7e7041eb0f2a9c227fbc1df0f404820069a052330c",
-    "lake-manifest.json": "8c80d4af54c1048006bc8837c4f7a9f804cc1fccd7b0b1a24b5821848eb7306e",
-    "lakefile.toml": "60153732235cac7bb3614fa6d171b3a4cba09243c23d44ce7178abe6cca6c2eb"
-  },
-  "allow_native_decide": false,
-  "audit": {
-    "ok": true
-  },
-  "sanity": {
-    "ok": true,
-    "file": "Sanity.lean",
-    "spec_file": "Challenge.lean",
-    "theorems": [
-      "OptionPricingMSARJ.Sanity.alpha1_aff",
-      "OptionPricingMSARJ.Sanity.riccatiF_neg",
-      "OptionPricingMSARJ.Sanity.liftRate_aff",
-      "OptionPricingMSARJ.Sanity.liftWeight_aff",
-      "OptionPricingMSARJ.Sanity.mvDeltaConstIntensity_neg",
-      "OptionPricingMSARJ.Sanity.riccatiRHS_fast_DE_neg",
-      "OptionPricingMSARJ.Sanity.cosSumPrice_neg",
-      "OptionPricingMSARJ.Sanity.riccatiRHS_fast_DE_aff",
-      "OptionPricingMSARJ.Sanity.principalSqrtPosRe_neg",
-      "OptionPricingMSARJ.Sanity.ssviTotalVarDeriv_aff",
-      "OptionPricingMSARJ.Sanity.riccati_martingale_fixed_point_DE_nonvacuous",
-      "OptionPricingMSARJ.Sanity.kappaDown_neg",
-      "OptionPricingMSARJ.Sanity.expJumpDensity_neg",
-      "OptionPricingMSARJ.Sanity.liftRate_zero_tendsto_zero_nonvacuous",
-      "OptionPricingMSARJ.Sanity.ssviTotalVar_neg",
-      "OptionPricingMSARJ.Sanity.putPrice_neg",
-      "OptionPricingMSARJ.Sanity.ntbHalfWidth_scale_invariant_nonvacuous",
-      "OptionPricingMSARJ.Sanity.alpha0DE_neg",
-      "OptionPricingMSARJ.Sanity.riccatiRHS_rough_aff",
-      "OptionPricingMSARJ.Sanity.psiJumpUp_neg",
-      "OptionPricingMSARJ.Sanity.callPayoff_aff",
-      "OptionPricingMSARJ.Sanity.psiJumpDown_neg",
-      "OptionPricingMSARJ.Sanity.mvDeltaRawY_aff",
-      "OptionPricingMSARJ.Sanity.exp_jump_first_moment_nonvacuous",
-      "OptionPricingMSARJ.Sanity.riccatiRHS_phi_DE_aff",
-      "OptionPricingMSARJ.Sanity.riccatiRHS_rough_DE_aff",
-      "OptionPricingMSARJ.Sanity.riccatiFDE_neg",
-      "OptionPricingMSARJ.Sanity.kernelLift_pos_nonvacuous",
-      "OptionPricingMSARJ.Sanity.kappaDown_aff",
-      "OptionPricingMSARJ.Sanity.ssviTotalVarThetaDeriv_aff",
-      "OptionPricingMSARJ.Sanity.mvDeltaRaw_neg",
-      "OptionPricingMSARJ.Sanity.alpha2_neg",
-      "OptionPricingMSARJ.Sanity.mvDeltaRough_aff",
-      "OptionPricingMSARJ.Sanity.exp_up_jump_second_moment_nonvacuous",
-      "OptionPricingMSARJ.Sanity.ietW1_aff",
-      "OptionPricingMSARJ.Sanity.riccati_martingale_fixed_point_nonvacuous",
-      "OptionPricingMSARJ.Sanity.heston_riccati_exact_limit_via_rate_nonvacuous",
-      "OptionPricingMSARJ.Sanity.alpha0DE_aff",
-      "OptionPricingMSARJ.Sanity.kernel_lift_completely_monotone_nonvacuous",
-      "OptionPricingMSARJ.Sanity.hestonRiccatiRHS_aff",
-      "OptionPricingMSARJ.Sanity.phi2_aff",
-      "OptionPricingMSARJ.Sanity.riccatiF_aff",
-      "OptionPricingMSARJ.Sanity.alpha2_aff",
-      "OptionPricingMSARJ.Sanity.ietW2_neg",
-      "OptionPricingMSARJ.Sanity.riccatiRHS_phi_neg",
-      "OptionPricingMSARJ.Sanity.riccati_normalization_zero_nonvacuous",
-      "OptionPricingMSARJ.Sanity.batesVPRiccatiRHS_aff",
-      "OptionPricingMSARJ.Sanity.alpha0_aff",
-      "OptionPricingMSARJ.Sanity.kernel_lift_uniform_limit_half_nonvacuous",
-      "OptionPricingMSARJ.Sanity.ietStep_neg",
-      "OptionPricingMSARJ.Sanity.mv_delta_single_scale_heston_limit_nonvacuous",
-      "OptionPricingMSARJ.Sanity.mvDeltaRawY_neg",
-      "OptionPricingMSARJ.Sanity.liftWeight_pos_nonvacuous",
-      "OptionPricingMSARJ.Sanity.batesVPRiccatiRHS_neg",
-      "OptionPricingMSARJ.Sanity.ietState_aff",
-      "OptionPricingMSARJ.Sanity.mv_delta_single_scale_vt_independent_nonvacuous",
-      "OptionPricingMSARJ.Sanity.liftRate_pos_nonvacuous",
-      "OptionPricingMSARJ.Sanity.ssviTotalVarDeriv_neg",
-      "OptionPricingMSARJ.Sanity.itoDriftResidual_neg",
-      "OptionPricingMSARJ.Sanity.affineCharFunc_neg",
-      "OptionPricingMSARJ.Sanity.betaOfH_neg",
-      "OptionPricingMSARJ.Sanity.mvDeltaRough_neg",
-      "OptionPricingMSARJ.Sanity.ietStep_aff",
-      "OptionPricingMSARJ.Sanity.varShare_mem_Icc_nonvacuous",
-      "OptionPricingMSARJ.Sanity.mvDeltaConstIntensity_aff",
-      "OptionPricingMSARJ.Sanity.phi2_neg",
-      "OptionPricingMSARJ.Sanity.martingale_all_six_static_no_arbitrage_laws_nonvacuous",
-      "OptionPricingMSARJ.Sanity.mv_delta_constant_intensity_deriv_V_nonvacuous",
-      "OptionPricingMSARJ.Sanity.riccatiRHS_phi_DE_neg",
-      "OptionPricingMSARJ.Sanity.ietRun_neg",
-      "OptionPricingMSARJ.Sanity.mv_delta_single_scale_residual_form_nonvacuous",
-      "OptionPricingMSARJ.Sanity.ssviDurrlemanG_aff",
-      "OptionPricingMSARJ.Sanity.principalSqrtPosRe_aff",
-      "OptionPricingMSARJ.Sanity.callPayoff_neg",
-      "OptionPricingMSARJ.Sanity.liftWeight_succ_tendsto_zero_nonvacuous",
-      "OptionPricingMSARJ.Sanity.ssvi_thm41_calendar_hasDerivAt_nonneg_nonvacuous",
-      "OptionPricingMSARJ.Sanity.exactKernel_neg",
-      "OptionPricingMSARJ.Sanity.putPayoff_neg",
-      "OptionPricingMSARJ.Sanity.y_basis_ito_drift_zero_DE_nonvacuous",
-      "OptionPricingMSARJ.Sanity.ietRun_aff",
-      "OptionPricingMSARJ.Sanity.kernelLift_neg",
-      "OptionPricingMSARJ.Sanity.weightedSum_aff",
-      "OptionPricingMSARJ.Sanity.liftRate_strictMono_nonvacuous",
-      "OptionPricingMSARJ.Sanity.cosSumPrice_aff",
-      "OptionPricingMSARJ.Sanity.cirFastD_aff",
-      "OptionPricingMSARJ.Sanity.ietAmplification_aff",
-      "OptionPricingMSARJ.Sanity.mvDeltaFast_neg",
-      "OptionPricingMSARJ.Sanity.cirFastD_neg_I_nonvacuous",
-      "OptionPricingMSARJ.Sanity.ietGamma_aff",
-      "OptionPricingMSARJ.Sanity.varShare_neg",
-      "OptionPricingMSARJ.Sanity.expJumpDensity_aff",
-      "OptionPricingMSARJ.Sanity.phi1_aff",
-      "OptionPricingMSARJ.Sanity.mv_delta_single_scale_deriv_V_zero_nonvacuous",
-      "OptionPricingMSARJ.Sanity.exp_jump_char_func_nonvacuous",
-      "OptionPricingMSARJ.Sanity.riccatiRHS_phi_aff",
-      "OptionPricingMSARJ.Sanity.liftRate_neg",
-      "OptionPricingMSARJ.Sanity.ntbClamp_eq_self_iff_nonvacuous",
-      "OptionPricingMSARJ.Sanity.mv_delta_two_scale_deriv_Vrough_ne_zero_nonvacuous",
-      "OptionPricingMSARJ.Sanity.ietAmplification_neg",
-      "OptionPricingMSARJ.Sanity.kernel_lift_limit_half_nonvacuous",
-      "OptionPricingMSARJ.Sanity.affineCharFunc_hasDerivAt_Vfast_nonvacuous",
-      "OptionPricingMSARJ.Sanity.vegaRoughSum_neg",
-      "OptionPricingMSARJ.Sanity.cosSumPrice_single_solve_accumulators_nonvacuous",
-      "OptionPricingMSARJ.Sanity.mv_delta_two_scale_convex_combination_nonvacuous",
-      "OptionPricingMSARJ.Sanity.putPayoff_aff",
-      "OptionPricingMSARJ.Sanity.alpha0_neg",
-      "OptionPricingMSARJ.Sanity.quadCovFF_aff",
-      "OptionPricingMSARJ.Sanity.ssviTotalVarThetaDeriv_neg",
-      "OptionPricingMSARJ.Sanity.ntbHalfWidth_nonneg_nonvacuous",
-      "OptionPricingMSARJ.Sanity.riccatiFDE_aff",
-      "OptionPricingMSARJ.Sanity.ietStep_satisfies_quadratic_nonvacuous",
-      "OptionPricingMSARJ.Sanity.ietZeroState_neg",
-      "OptionPricingMSARJ.Sanity.cirFastD_neg",
-      "OptionPricingMSARJ.Sanity.itoDriftResidual_aff",
-      "OptionPricingMSARJ.Sanity.mv_delta_two_scale_naive_bias_nonvacuous",
-      "OptionPricingMSARJ.Sanity.liftWeight_neg",
-      "OptionPricingMSARJ.Sanity.iet_step_martingale_denom_ne_zero_nonvacuous",
-      "OptionPricingMSARJ.Sanity.putPrice_aff",
-      "OptionPricingMSARJ.Sanity.ntbHalfWidth_neg",
-      "OptionPricingMSARJ.Sanity.ssvi_wing_slope_bound_nonvacuous",
-      "OptionPricingMSARJ.Sanity.ssviTotalVarSecondDeriv_neg",
-      "OptionPricingMSARJ.Sanity.itoDriftResidualDE_aff",
-      "OptionPricingMSARJ.Sanity.cirFastD_zero_tau_nonvacuous",
-      "OptionPricingMSARJ.Sanity.exactKernel_aff",
-      "OptionPricingMSARJ.Sanity.ssviTotalVar_hasDerivAt_nonvacuous",
-      "OptionPricingMSARJ.Sanity.ssviDurrlemanG_neg",
-      "OptionPricingMSARJ.Sanity.gamma_reflection_pole_cancel_nonvacuous",
-      "OptionPricingMSARJ.Sanity.weightedSum_neg",
-      "OptionPricingMSARJ.Sanity.callPrice_neg",
-      "OptionPricingMSARJ.Sanity.ntbClamp_mem_band_nonvacuous",
-      "OptionPricingMSARJ.Sanity.liftWeight_zero_tendsto_one_nonvacuous",
-      "OptionPricingMSARJ.Sanity.mvDeltaRaw_aff",
-      "OptionPricingMSARJ.Sanity.liftWeight_mul_rate_zero_hasSum_nonvacuous",
-      "OptionPricingMSARJ.Sanity.psiJumpDown_aff",
-      "OptionPricingMSARJ.Sanity.psiJumpUp_aff",
-      "OptionPricingMSARJ.Sanity.iet_trapezoidal_A_stability_nonvacuous",
-      "OptionPricingMSARJ.Sanity.affineCharFunc_hasDerivAt_Y_nonvacuous",
-      "OptionPricingMSARJ.Sanity.ietGamma_neg",
-      "OptionPricingMSARJ.Sanity.ssviTotalVar_aff",
-      "OptionPricingMSARJ.Sanity.bates_vp_riccati_exact_limit_nonvacuous",
-      "OptionPricingMSARJ.Sanity.kappaUp_aff",
-      "OptionPricingMSARJ.Sanity.callPrice_aff",
-      "OptionPricingMSARJ.Sanity.alpha1_neg",
-      "OptionPricingMSARJ.Sanity.ssviRad_aff",
-      "OptionPricingMSARJ.Sanity.ietW2_aff",
-      "OptionPricingMSARJ.Sanity.affineCharFunc_sum_Y_deriv_nonvacuous",
-      "OptionPricingMSARJ.Sanity.mv_delta_two_scale_deriv_Vrough_nonvacuous",
-      "OptionPricingMSARJ.Sanity.kernel_lift_completely_monotone_eq_nonvacuous",
-      "OptionPricingMSARJ.Sanity.ssviRad_neg",
-      "OptionPricingMSARJ.Sanity.hestonRiccatiRHS_neg",
-      "OptionPricingMSARJ.Sanity.ssvi_thm42_durrleman_pos_nonvacuous",
-      "OptionPricingMSARJ.Sanity.mvDeltaFast_aff",
-      "OptionPricingMSARJ.Sanity.martingale_normalized_calendar_monotonicity_nonvacuous",
-      "OptionPricingMSARJ.Sanity.cirFastD_hasDerivAt_nonvacuous",
-      "OptionPricingMSARJ.Sanity.ntbHalfWidth_aff",
-      "OptionPricingMSARJ.Sanity.riccatiRHS_fast_aff",
-      "OptionPricingMSARJ.Sanity.mv_delta_two_scale_homogeneous_deg_zero_nonvacuous",
-      "OptionPricingMSARJ.Sanity.iet_run_preserves_martingale_nonvacuous",
-      "OptionPricingMSARJ.Sanity.bsm_exact_char_exponent_nonvacuous",
-      "OptionPricingMSARJ.Sanity.riccatiRHS_rough_DE_neg",
-      "OptionPricingMSARJ.Sanity.ssviTotalVarDeriv_hasDerivAt_nonvacuous",
-      "OptionPricingMSARJ.Sanity.quadCovFF_neg",
-      "OptionPricingMSARJ.Sanity.ietW1_neg",
-      "OptionPricingMSARJ.Sanity.varShare_aff",
-      "OptionPricingMSARJ.Sanity.kernel_lift_l1_three_way_closed_head_nonvacuous",
-      "OptionPricingMSARJ.Sanity.ntbClamp_neg",
-      "OptionPricingMSARJ.Sanity.ietInitState_aff",
-      "OptionPricingMSARJ.Sanity.quadCovCF_neg",
-      "OptionPricingMSARJ.Sanity.ssviTotalVarSecondDeriv_aff",
-      "OptionPricingMSARJ.Sanity.itoDriftResidualDE_neg",
-      "OptionPricingMSARJ.Sanity.ietState_neg",
-      "OptionPricingMSARJ.Sanity.y_basis_ito_drift_zero_nonvacuous",
-      "OptionPricingMSARJ.Sanity.ntbClamp_aff",
-      "OptionPricingMSARJ.Sanity.riccatiRHS_rough_neg",
-      "OptionPricingMSARJ.Sanity.riccatiRHS_fast_neg",
-      "OptionPricingMSARJ.Sanity.betaOfH_aff",
-      "OptionPricingMSARJ.Sanity.mv_delta_single_scale_Y_vt_independent_nonvacuous",
-      "OptionPricingMSARJ.Sanity.ietGamma_pos_nonvacuous",
-      "OptionPricingMSARJ.Sanity.ietInitState_neg",
-      "OptionPricingMSARJ.Sanity.iet_unconditional_A_stability_nonvacuous",
-      "OptionPricingMSARJ.Sanity.heston_riccati_exact_limit_nonvacuous",
-      "OptionPricingMSARJ.Sanity.phi1_neg",
-      "OptionPricingMSARJ.Sanity.liftWeight_zero_hasSum_nonvacuous",
-      "OptionPricingMSARJ.Sanity.exp_jump_second_moment_nonvacuous",
-      "OptionPricingMSARJ.Sanity.kappaUp_neg",
-      "OptionPricingMSARJ.Sanity.kernelLift_aff",
-      "OptionPricingMSARJ.Sanity.ietZeroState_aff",
-      "OptionPricingMSARJ.Sanity.vegaRoughSum_aff",
-      "OptionPricingMSARJ.Sanity.quadCovCF_aff",
-      "OptionPricingMSARJ.Sanity.affineCharFunc_aff",
-      "OptionPricingMSARJ.Sanity.exp_up_jump_first_moment_nonvacuous"
-    ],
-    "nonvacuous_witnesses": 65,
-    "positive_tests": 63,
-    "negative_tests": 63,
-    "errors": []
   }
 }

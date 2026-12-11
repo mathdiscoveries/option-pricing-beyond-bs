@@ -186,7 +186,7 @@ noncomputable def riccatiRHS_phi_DE {K : ℕ} (c : Fin K → ℂ)
     (vBase lamV μJ lamVUp μJUp ρ ν κ θ u : ℂ) (ψ : Fin K → ℂ) : ℂ :=
   vBase * riccatiFDE lamV μJ lamVUp μJUp ρ ν κ u (weightedSum c ψ) + κ * θ * weightedSum c ψ
 
-/-- Closed-form Little Heston Trap / CIR Riccati solution $D_{\mathrm{fast}}(\tau; u)$. -/
+/-- Albrecher–Mayer–Schoutens–Tistaert (2007) Little Heston Trap CIR fast-shock formula $D_{\mathrm{fast}}(\tau; u)$ on the non-singular domain ($\nu \ne 0$, $b_f + d_f \ne 0$, $1 - g_f e^{-d_f \tau} \ne 0$, and convergent jump strip avoiding $1 + i u \mu_J = 0$ when $\lambda_v \ne 0$); under Lean's totalized division ($\cdot/0 = 0$), evaluates to $0$ at singular parameters such as $\nu = 0$. -/
 noncomputable def cirFastD (lamV μJ ρ ν γFast u τ : ℂ) : ℂ :=
   let bf := γFast - Complex.I * u * ρ * ν
   let df := principalSqrtPosRe (bf ^ 2 - 2 * ν ^ 2 * alpha0 lamV μJ u)

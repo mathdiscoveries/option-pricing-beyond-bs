@@ -66,12 +66,12 @@ open Finset
 
 /-! ### Exact Closed-Form CIR Fast-Shock Formula `cirFastD` (definitions in `Defs.lean`) -/
 
+-- Algebraic initial-value identity `cirFastD ... 0 = 0` over all of `ℂ` (including via totalized division at singular parameters; classical trap evaluation requires the three nonzero CIR denominators and, for active jumps, the convergent jump strip).
 theorem cirFastD_zero_tau (lamV μJ ρ ν γFast u : ℂ) :
     cirFastD lamV μJ ρ ν γFast u 0 = 0 := by
   simp [cirFastD]
 
-/-- The closed-form CIR fast-shock formula `cirFastD` satisfies the exact Riccati ODE
-$\frac{d}{d\tau} D_{\mathrm{fast}}(\tau; u) = \mathrm{riccatiRHS\_fast}(D_{\mathrm{fast}}(\tau; u))$. -/
+/-- Under the three nonzero CIR denominator guards ($\nu \ne 0$, $b_f + d_f \ne 0$, $1 - g_f e^{-d_f \tau} \ne 0$), `cirFastD` satisfies the exact Riccati ODE $\frac{d}{d\tau} D_{\mathrm{fast}}(\tau; u) = \mathrm{riccatiRHS\_fast}(D_{\mathrm{fast}}(\tau; u))$; interpreting active jump terms ($\lambda_v \ne 0$) as exponential jump expectations additionally requires the convergence strip avoiding the jump-transform pole $1 + i u \mu_J = 0$. -/
 theorem cirFastD_hasDerivAt (lamV μJ ρ ν γFast u τ : ℂ)
     (hν : ν ≠ 0)
     (hsum : (γFast - Complex.I * u * ρ * ν) +
@@ -383,8 +383,7 @@ theorem riccati_normalization_zero {K : ℕ} (c lam : Fin K → ℂ)
   · simp [riccatiRHS_fast, hα]
   · simp [riccatiRHS_phi, hW, riccatiF, hα]
 
-/-- Closed-form fast-shock CIR component vanishes identically at $u = -i$ whenever
-$\operatorname{Re}(\gamma_{\mathrm{fast}} - \rho\nu) > 0$, giving $\varphi_{\mathrm{fast}}(-i; \tau) = 1$. -/
+/-- Algebraic martingale zero identity at $u = -i$ under $1 + \mu_J \ne 0$ and $\operatorname{Re}(\gamma_{\mathrm{fast}} - \rho\nu) > 0$, giving `cirFastD ... (-i) τ = 0` over `ℂ` (including via totalized division at singular parameters such as $\nu = 0$; classical trap evaluation requires the nonzero CIR denominators). -/
 theorem cirFastD_neg_I (lamV ρ ν γFast τ : ℂ) {μJ : ℂ}
     (hμ : 1 + μJ ≠ 0) (hb : 0 < (γFast - ρ * ν).re) :
     cirFastD lamV μJ ρ ν γFast (-Complex.I) τ = 0 := by
