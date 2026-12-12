@@ -18,12 +18,12 @@ sources:
   - title: "MS-ARJ Rough-Volatility Option Pricing and Minimum-Variance No-Trade-Band Hedging: Certified Complete-Monotone Lift, Split-Linear A-Stable IET-COS, and Empirical Surface Benchmark"
     authors:
       - "Tyler B. Hughes"
-    id: "https://mathdiscoveries.org/results/option-pricing-beyond-bs"
+    id: "https://doi.org/10.5281/zenodo.25133424"
     type: paper
-    location: "https://mathdiscoveries.org/results/option-pricing-beyond-bs"
+    location: "https://doi.org/10.5281/zenodo.25133424"
     relationship: formalizes
     author_endorsement: participated
-    note: "The companion preprint states and proves the structural theorems formalized here (67 of 74 tracked atomic statements and 9 of 14 main claims in pure-kernel Lean 4, with C15 Lemma 3.15 classified as a supporting helper to E3 and including frozen-grid COS-sum accumulator differentiation, nonzero-state Volterra input admissibility, and the IET pricing-strip step guard; 7 outside-Lean barriers E1-E7 covering pathwise Volterra/CIR SDE existence, singular-control asymptotics, outward-rounded 2D mpmath.iv interval bounds, and numerical/empirical benchmarks remain outside Lean). Generated and checked by AI systems. No human mathematician has yet refereed the proof."
+    note: "The companion preprint states and proves the structural theorems formalized here (67 of 74 tracked atomic statements and 9 of 14 main claims in pure-kernel Lean 4, with C15 Lemma 3.15 classified as a supporting helper to E3 and including frozen-grid COS-sum accumulator differentiation, nonzero-state Volterra input admissibility, and the IET pricing-strip step guard; 7 outside-Lean barriers E1-E7 covering pathwise Volterra/CIR SDE existence, singular-control asymptotics, outward-rounded 2D mpmath.iv interval bounds, and numerical/empirical benchmarks remain outside Lean). Generated and checked by AI systems. No human mathematician has yet refereed the proof. Companion page: https://mathdiscoveries.org/results/option-pricing-beyond-bs."
   - title: "Exponential Sum Approximations for t^(-beta)"
     authors:
       - "William McLean"
