@@ -187,6 +187,71 @@ theorem phi1_sub_phi2_le_phi2 {z : ℝ} (hz : 0 ≤ z) : phi1 z - phi2 z ≤ phi
   · norm_num [phi1, phi2]
   · exact le_of_lt (phi1_sub_phi2_lt_phi2 hpos)
 
+theorem phi2_le_half {z : ℝ} (hz : 0 ≤ z) : phi2 z ≤ 1 / 2 := by
+  rcases eq_or_lt_of_le hz with rfl | hpos
+  · norm_num [phi2]
+  · simp only [phi2, hpos.ne', ↓reduceIte]
+    rw [div_le_iff₀ (sq_pos_of_pos hpos)]
+    let f : ℝ → ℝ := fun t => (1 - t + t ^ 2 / 2) * Real.exp t
+    have hf_deriv : ∀ t : ℝ, HasDerivAt f ((t ^ 2 / 2) * Real.exp t) t := by
+      intro t
+      have hpoly : HasDerivAt (fun s : ℝ => 1 - s + s ^ 2 / 2) (-1 + t) t := by
+        have h1 : HasDerivAt (fun s : ℝ => 1 - s) (-1 : ℝ) t := by
+          simpa using (hasDerivAt_const t (1 : ℝ)).fun_sub (hasDerivAt_id' t)
+        have h2 : HasDerivAt (fun s : ℝ => s ^ 2 / 2) t t := by
+          have hsq : HasDerivAt (fun s : ℝ => s ^ 2) (2 * t) t := by
+            simpa using (hasDerivAt_pow 2 t)
+          convert hsq.div_const 2 using 1
+          ring
+        exact h1.fun_add h2
+      convert hpoly.fun_mul (Real.hasDerivAt_exp t) using 1
+      ring
+    have hf_mono : StrictMonoOn f (Set.Ici 0) := by
+      apply strictMonoOn_of_deriv_pos (convex_Ici 0)
+      · exact fun t _ => (hf_deriv t).continuousAt.continuousWithinAt
+      · intro t ht
+        rw [interior_Ici] at ht
+        rw [(hf_deriv t).deriv]
+        exact mul_pos (div_pos (sq_pos_of_pos ht) (by norm_num)) (Real.exp_pos t)
+    have hf_lt : 1 < f z := by
+      have hf0 : f 0 = 1 := by simp [f]
+      rw [← hf0]
+      exact hf_mono (by simp : (0 : ℝ) ∈ Set.Ici 0) hpos.le hpos
+    have hmul : Real.exp (-z) < (1 - z + z ^ 2 / 2) * (Real.exp z * Real.exp (-z)) := by
+      have h1 := mul_lt_mul_of_pos_right hf_lt (Real.exp_pos (-z))
+      simpa only [f, one_mul, mul_assoc] using h1
+    rw [← Real.exp_add, add_neg_cancel, Real.exp_zero, mul_one] at hmul
+    linarith
+
+theorem mul_phi1_hasDerivAt (lam t : ℝ) :
+    HasDerivAt (fun s : ℝ => s * phi1 (lam * s)) (Real.exp (-lam * t)) t := by
+  by_cases hlam : lam = 0
+  · subst hlam
+    have hfun : (fun s : ℝ => s * phi1 (0 * s)) = fun s : ℝ => s := by
+      ext s; simp [phi1]
+    rw [hfun]
+    simpa using hasDerivAt_id' t
+  · have hfun : (fun s : ℝ => s * phi1 (lam * s)) =
+        fun s : ℝ => (1 - Real.exp (-lam * s)) / lam := by
+      ext s
+      by_cases hs : s = 0
+      · subst hs; simp [phi1]
+      · have hls : lam * s ≠ 0 := mul_ne_zero hlam hs
+        simp only [phi1, hls, ↓reduceIte]
+        have hneg : -(lam * s) = -lam * s := by ring
+        rw [hneg]
+        field_simp [hlam, hs]
+    rw [hfun]
+    have hlin : HasDerivAt (fun s : ℝ => -lam * s) (-lam) t := by
+      simpa using (hasDerivAt_id' t).const_mul (-lam)
+    have hexp : HasDerivAt (fun s : ℝ => Real.exp (-lam * s)) (Real.exp (-lam * t) * (-lam)) t :=
+      hlin.exp
+    have hnum : HasDerivAt (fun s : ℝ => 1 - Real.exp (-lam * s))
+        (-(Real.exp (-lam * t) * (-lam))) t := by
+      simpa [zero_sub] using (hasDerivAt_const t (1 : ℝ)).fun_sub hexp
+    convert hnum.div_const lam using 1
+    field_simp [hlam]
+
 /-! ### Complex Principal Square Root with Non-Negative Real Part (defined in `Defs.lean`) -/
 
 theorem principalSqrtPosRe_re_nonneg (z : ℂ) : 0 ≤ (principalSqrtPosRe z).re := by

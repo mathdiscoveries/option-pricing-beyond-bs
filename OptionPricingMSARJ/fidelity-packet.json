@@ -467,6 +467,12 @@
     },
     {
       "kind": "def",
+      "name": "OptionPricingMSARJ.volterraInputG0",
+      "type": "{K : ℕ} → ℝ → ℝ → ℝ → (Fin K → ℝ) → (Fin K → ℝ) → (Fin K → ℝ) → ℝ → ℝ",
+      "value": "fun {K : ℕ} (vBase κ θ : ℝ) (c lam Y0 : Fin K → ℝ) (t : ℝ) =>\n  vBase + ∑ j : Fin K, c j * (Real.exp (-lam j * t) * Y0 j + κ * θ * (t * OptionPricingMSARJ.phi1 (lam j * t)))"
+    },
+    {
+      "kind": "def",
       "name": "OptionPricingMSARJ.weightedSum",
       "type": "{K : ℕ} → (Fin K → ℂ) → (Fin K → ℂ) → ℂ",
       "value": "fun {K : ℕ} (c ψ : Fin K → ℂ) => ∑ j : Fin K, c j * ψ j"
@@ -657,6 +663,14 @@
       "details": [
         "HDiv.hDiv",
         "HDiv.hDiv at Complex",
+        "HDiv.hDiv at Real"
+      ],
+      "kind": "division_operator"
+    },
+    {
+      "declaration": "OptionPricingMSARJ.iet_step_guard_strip_and_martingale_denom",
+      "details": [
+        "HDiv.hDiv",
         "HDiv.hDiv at Real"
       ],
       "kind": "division_operator"
@@ -1172,6 +1186,12 @@
       "statement_sha256": "a279c2cb44c9b5e151ac79e8cb8df429d6296862885478faa141891d640709f9"
     },
     {
+      "name": "OptionPricingMSARJ.iet_step_guard_strip_and_martingale_denom",
+      "statement": "∀ {K : ℕ} (c lam : Fin K → ℝ) (ρ ν κ dt : ℝ) (lamV : ℂ) {μJ : ℂ},\n  (∀ (j : Fin K), 0 ≤ c j) →\n    (∀ (j : Fin K), 0 ≤ lam j) →\n      0 ≤ dt →\n        0 ≤ κ →\n          (dt / 2 * ∑ j : Fin K, c j) * (ρ * ν - κ) < 1 →\n            1 + μJ ≠ 0 →\n              (∀ (z : ℝ), 0 ≤ z → OptionPricingMSARJ.phi2 z ≤ 1 / 2) ∧\n                OptionPricingMSARJ.ietGamma c lam dt ≤ dt / 2 * ∑ j : Fin K, c j ∧\n                  (∀ (u : ℂ), -1 ≤ u.im → u.im ≤ 0 → 0 < (1 - ↑(OptionPricingMSARJ.ietGamma c lam dt) * OptionPricingMSARJ.alpha1 (↑ρ) (↑ν) (↑κ) u).re) ∧\n                    have g := ↑(OptionPricingMSARJ.ietGamma c lam dt);\n                    have qLin := 1 - g * OptionPricingMSARJ.alpha1 (↑ρ) (↑ν) (↑κ) (-Complex.I);\n                    have cRhs := g * OptionPricingMSARJ.alpha0 lamV μJ (-Complex.I);\n                    qLin + OptionPricingMSARJ.principalSqrtPosRe (qLin ^ 2 - 4 * (g * OptionPricingMSARJ.alpha2 ↑ν) * cRhs) ≠ 0",
+      "statement_sha256": "7fececee6da4dada187d6ed3a0afdf48af7a308dd9ffaf5c5ae9c25c543b46b7",
+      "statement_typed": "∀ {K : ℕ} (c lam : Fin K → ℝ) (ρ ν κ dt : ℝ) (lamV : ℂ) {μJ : ℂ},\n  (∀ (j : Fin K), 0 ≤ c j) →\n    (∀ (j : Fin K), 0 ≤ lam j) →\n      0 ≤ dt →\n        0 ≤ κ →\n          (dt / 2 * ∑ j : Fin K, c j) * (ρ * ν - κ) < 1 →\n            1 + μJ ≠ 0 →\n              (∀ (z : ℝ), 0 ≤ z → OptionPricingMSARJ.phi2 z ≤ 1 / 2) ∧\n                OptionPricingMSARJ.ietGamma c lam dt ≤ dt / 2 * ∑ j : Fin K, c j ∧\n                  (∀ (u : ℂ), -1 ≤ u.im → u.im ≤ 0 → 0 < (1 - (↑(OptionPricingMSARJ.ietGamma c lam dt) : ℂ) * OptionPricingMSARJ.alpha1 (↑ρ : ℂ) (↑ν : ℂ) (↑κ : ℂ) u).re) ∧\n                    have g := (↑(OptionPricingMSARJ.ietGamma c lam dt) : ℂ);\n                    have qLin := 1 - g * OptionPricingMSARJ.alpha1 (↑ρ : ℂ) (↑ν : ℂ) (↑κ : ℂ) (-Complex.I);\n                    have cRhs := g * OptionPricingMSARJ.alpha0 lamV μJ (-Complex.I);\n                    qLin + OptionPricingMSARJ.principalSqrtPosRe (qLin ^ 2 - 4 * (g * OptionPricingMSARJ.alpha2 (↑ν : ℂ)) * cRhs) ≠ 0"
+    },
+    {
       "name": "OptionPricingMSARJ.iet_step_martingale_denom_ne_zero",
       "statement": "∀ {K : ℕ} (c lam : Fin K → ℝ) (lamV ρ ν κ : ℂ) {μJ : ℂ} (dt : ℝ),\n  1 + μJ ≠ 0 →\n    0 < (1 - ↑(OptionPricingMSARJ.ietGamma c lam dt) * (ρ * ν - κ)).re →\n      have g := ↑(OptionPricingMSARJ.ietGamma c lam dt);\n      have qLin := 1 - g * OptionPricingMSARJ.alpha1 ρ ν κ (-Complex.I);\n      have cRhs := g * OptionPricingMSARJ.alpha0 lamV μJ (-Complex.I);\n      qLin + OptionPricingMSARJ.principalSqrtPosRe (qLin ^ 2 - 4 * (g * OptionPricingMSARJ.alpha2 ν) * cRhs) ≠ 0",
       "statement_sha256": "6278594bdc1d46b3fe8b7a495928077c477804a84bcf8977ec28e8d87153ce19",
@@ -1398,6 +1418,11 @@
       "name": "OptionPricingMSARJ.varShare_mem_Icc",
       "statement": "∀ {Vrough Vfast : ℝ}, 0 ≤ Vrough → 0 ≤ Vfast → 0 < Vrough + Vfast → OptionPricingMSARJ.varShare Vrough Vfast ∈ Set.Icc 0 1",
       "statement_sha256": "676a99fd9e1829cbe352adba91fe9f35e9ee07f6e7d2b7eb53a24c987e597578"
+    },
+    {
+      "name": "OptionPricingMSARJ.volterraInputG0_admissible_of_factor_guards",
+      "statement": "∀ {K : ℕ} (vBase κ θ : ℝ) (c lam Y0 : Fin K → ℝ), (∀ (j : Fin K), 0 ≤ c j) → 0 ≤ vBase + ∑ j : Fin K, c j * Y0 j → (∀ (j : Fin K), lam j * Y0 j ≤ κ * θ) → OptionPricingMSARJ.volterraInputG0 vBase κ θ c lam Y0 0 = vBase + ∑ j : Fin K, c j * Y0 j ∧ (∀ (t : ℝ), HasDerivAt (OptionPricingMSARJ.volterraInputG0 vBase κ θ c lam Y0) (∑ j : Fin K, c j * Real.exp (-lam j * t) * (κ * θ - lam j * Y0 j)) t) ∧ Monotone (OptionPricingMSARJ.volterraInputG0 vBase κ θ c lam Y0) ∧ ∀ (t : ℝ), 0 ≤ t → 0 ≤ OptionPricingMSARJ.volterraInputG0 vBase κ θ c lam Y0 t",
+      "statement_sha256": "aeed349d62819025d7297fc6caaf439c04464a3ec0bcc174cbc939623e6bb629"
     },
     {
       "name": "OptionPricingMSARJ.y_basis_ito_drift_zero",

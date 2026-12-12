@@ -10,11 +10,11 @@ public import OptionPricingMSARJ
 import Mathlib.Tactic
 
 /-!
-# Sanity Tests and Kernel-Bound Non-Vacuity Witnesses (`OptionPricingMSARJ.Sanity`)
+# Sanity Tests and Kernel-Bound Hypothesis-Satisfiability Witnesses (`OptionPricingMSARJ.Sanity`)
 
 Covers 100% of the Trusted Definition Surface of `Challenge.lean` with concrete affirmative
-and negative tests (63/63 definitions and structures) plus exact kernel-bound non-vacuity
-witnesses (`∃ ..., True`) for all 65 compared theorems in `Challenge.lean`.
+and negative tests (64/64 definitions and structures) plus exact kernel-bound
+hypothesis-satisfiability witnesses (`∃ ..., True`) for all 67 compared theorems in `Challenge.lean`.
 
 Generated and checked by AI systems. No human mathematician has yet refereed the proof.
 -/
@@ -25,7 +25,7 @@ namespace OptionPricingMSARJ.Sanity
 
 open Filter Topology Finset MeasureTheory
 
-/-! ## Part 1: Affirmative and Negative Definition Tests (63/63 Definitions & Structures) -/
+/-! ## Part 1: Affirmative and Negative Definition Tests (64/64 Definitions & Structures) -/
 
 /-! ### Section 1.1: `Basic` (3 definitions) -/
 
@@ -418,6 +418,16 @@ theorem ietAmplification_neg : ietAmplification 0 0 ≠ 0 := by
   rw [ietAmplification_aff]
   norm_num
 
+theorem volterraInputG0_aff :
+    volterraInputG0 (1 / 4 : ℝ) 1 (1 / 4) (fun _ : Fin 1 => 1) (fun _ => 1) (fun _ => 0) 0 =
+      1 / 4 := by
+  simp [volterraInputG0]
+
+theorem volterraInputG0_neg :
+    volterraInputG0 (1 / 4 : ℝ) 1 (1 / 4) (fun _ : Fin 1 => 1) (fun _ => 1) (fun _ => 0) 0 ≠ 0 := by
+  rw [volterraInputG0_aff]
+  norm_num
+
 /-! ### Section 1.4: `MinVarianceDelta` (13 definitions) -/
 
 theorem vegaRoughSum_aff : vegaRoughSum (fun _ : Fin 2 => (3 : ℝ)) = 6 := by
@@ -632,7 +642,7 @@ theorem cosSumPrice_neg :
   rw [cosSumPrice_aff]
   norm_num
 
-/-! ## Part 2: Exact Kernel-Bound Non-Vacuity Witnesses (65/65 Compared Theorems) -/
+/-! ## Part 2: Exact Kernel-Bound Hypothesis-Satisfiability Witnesses (67/67 Compared Theorems) -/
 
 /-! ### Group 1: `KernelLift` (15 witnesses) -/
 
@@ -1011,5 +1021,23 @@ theorem cosSumPrice_single_solve_accumulators_nonvacuous :
       (_c : Fin K → ℂ) (_ψ : Fin N → Fin K → ℂ) (_Y : Fin K → ℝ) (_Vfast : ℝ), True :=
   ⟨2, 2, fun _ => 1, fun _ => 1, fun _ => 0, fun _ => 1, fun _ => 1, fun _ _ => 1,
     fun _ => 0, 0, trivial⟩
+
+/-! ### Group 6: Deterministic Admissibility & IET Step Guards (2 witnesses) -/
+
+theorem volterraInputG0_admissible_of_factor_guards_nonvacuous :
+    ∃ (K : ℕ) (vBase κ θ : ℝ) (c lam Y0 : Fin K → ℝ)
+      (_ : ∀ j, 0 ≤ c j)
+      (_ : 0 ≤ vBase + ∑ j : Fin K, c j * Y0 j)
+      (_ : ∀ j, lam j * Y0 j ≤ κ * θ), True :=
+  ⟨1, 1 / 4, 1, 1 / 4, fun _ => 1, fun _ => 1, fun _ => 1 / 8,
+    fun _ => by norm_num, by norm_num, fun _ => by norm_num, trivial⟩
+
+theorem iet_step_guard_strip_and_martingale_denom_nonvacuous :
+    ∃ (K : ℕ) (c lam : Fin K → ℝ) (ρ ν κ dt : ℝ) (_lamV : ℂ) (μJ : ℂ)
+      (_ : ∀ j, 0 ≤ c j) (_ : ∀ j, 0 ≤ lam j) (_ : 0 ≤ dt) (_ : 0 ≤ κ)
+      (_ : (dt / 2) * (∑ j : Fin K, c j) * (ρ * ν - κ) < 1) (_ : 1 + μJ ≠ 0), True :=
+  ⟨1, fun _ => 1, fun _ => 1, 4 / 5, 4, 0, 1 / 2, 0, (1 / 10 : ℂ),
+    fun _ => by norm_num, fun _ => by norm_num, by norm_num, le_rfl,
+    by norm_num, by norm_num, trivial⟩
 
 end OptionPricingMSARJ.Sanity

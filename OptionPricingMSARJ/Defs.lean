@@ -22,7 +22,7 @@ public import Mathlib.Probability.ProbabilityMassFunction.Basic
 /-!
 # Public Specification Definitions (`OptionPricingMSARJ.Defs`)
 
-Unified pure-term-mode primary specification surface of `OptionPricingMSARJ` (the 63 primary
+Unified pure-term-mode primary specification surface of `OptionPricingMSARJ` (the 64 primary
 specification definitions and structures across the four pillars of Multi-Scale Affine Rough-Jump
 option pricing and minimum-variance hedging; auxiliary library definitions such as `LiftGridSpec`,
 `specK3`, `kernelLiftSpec`, and `discCallPrice` live in their respective proof modules), matching
@@ -310,6 +310,12 @@ $\zeta = \alpha \Delta t$). -/
 noncomputable def ietAmplification (z : ℝ) (ζ : ℂ) : ℂ :=
   ((Real.exp (-z) : ℂ) + ζ * ((phi1 z - phi2 z : ℝ) : ℂ)) / (1 - ζ * ((phi2 z : ℝ) : ℂ))
 
+/-- Deterministic Volterra input curve $g_0(t) = v_{\mathrm{base}} + \sum_{j=0}^{K-1} c_j \bigl(e^{-\lambda_j t} Y_0^{(j)} + \kappa\theta\,t\,\varphi_1(\lambda_j t)\bigr)$
+from variation of constants on initial factor state $Y_0$ ($t\,\varphi_1(\lambda_j t) = (1 - e^{-\lambda_j t})/\lambda_j$ for $\lambda_j \ne 0$, and $t$ for $\lambda_j = 0$). -/
+noncomputable def volterraInputG0 {K : ℕ} (vBase κ θ : ℝ)
+    (c lam Y0 : Fin K → ℝ) (t : ℝ) : ℝ :=
+  vBase + ∑ j : Fin K, c j * (Real.exp (-(lam j) * t) * Y0 j + κ * θ * (t * phi1 (lam j * t)))
+
 end RiccatiMartingale
 
 section MinVarianceDelta
@@ -320,21 +326,23 @@ open Finset MeasureTheory
 def vegaRoughSum {K : ℕ} (dCY : Fin K → ℝ) : ℝ :=
   ∑ j : Fin K, dCY j
 
-/-- Instantaneous forward quadratic variation density $d\langle F, F\rangle_t / dt$ under
-two-scale variance $V_t = V_t^{\mathrm{rough}} + V_t^{\mathrm{fast}}$ and variance-proportional
-jump intensity $\lambda_t = \lambda_v V_t$. -/
+/-- Algebraic scalar expression `quadCovFF` matching the instantaneous forward quadratic variation
+density $d\langle F, F\rangle_t / dt$ under the separately assumed two-scale variance-proportional
+jump-diffusion model. -/
 def quadCovFF (F Vrough Vfast lamV Ej2 : ℝ) : ℝ :=
   F ^ 2 * (Vrough + Vfast) * (1 + lamV * Ej2)
 
-/-- Instantaneous option-forward quadratic covariation density $d\langle C, F\rangle_t / dt$ in
-the standardized $Y$-basis. -/
+/-- Algebraic scalar expression `quadCovCF` matching the instantaneous option-forward quadratic
+covariation density $d\langle C, F\rangle_t / dt$ under the separately assumed smooth $L^2$
+independent-block model with common $\rho\nu$ and variance-proportional price-only jumps. -/
 def quadCovCF (F Vrough Vfast CF vegaRough vegaFast ρ ν lamV EjC : ℝ) : ℝ :=
   CF * F ^ 2 * (Vrough + Vfast) +
     ρ * ν * F * (Vrough * vegaRough + Vfast * vegaFast) +
     F * lamV * (Vrough + Vfast) * EjC
 
-/-- Raw risk-neutral Q-GKW minimum-variance hedge ratio
-$\Delta_t^{\mathrm{MV}} = d\langle C, F\rangle_t / d\langle F, F\rangle_t$. -/
+/-- Real scalar rational expression `quadCovCF / quadCovFF` (identified with the risk-neutral
+$\mathbb{Q}$-GKW ratio $d\langle C, F\rangle_t / d\langle F, F\rangle_t$ only under the external
+stochastic hypotheses outside Lean). -/
 noncomputable def mvDeltaRaw (F Vrough Vfast CF vegaRough vegaFast ρ ν lamV EjC Ej2 : ℝ) : ℝ :=
   quadCovCF F Vrough Vfast CF vegaRough vegaFast ρ ν lamV EjC /
     quadCovFF F Vrough Vfast lamV Ej2

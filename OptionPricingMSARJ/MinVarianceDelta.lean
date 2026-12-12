@@ -80,9 +80,12 @@ open Finset MeasureTheory
 
 /-! ### Single-Scale $V_t$-Cancellation on `mvDeltaRaw` (algebraic definitions in `Defs.lean`) -/
 
-/-- **Exact $V_t$-Cancellation on the Single-Scale Algebraic Bracket Ratio:**
-For $V^{\mathrm{fast}} = 0$, $V \ne 0$, $F \ne 0$, $1 + \lambda_v E_{J^2} \ne 0$, and fixed Greeks
-$(C_F, \mathcal{V}^{\mathrm{rough}}, \mathcal{V}^{\mathrm{fast}}, \rho, \nu, \lambda_v, E_{JC}, E_{J^2})$, $V$ cancels identically from `mvDeltaRaw`. -/
+/-- **Exact $V_t$-Cancellation on the Single-Scale Scalar Bracket Ratio (`mvDeltaRaw`):**
+For $V^{\mathrm{fast}} = 0$, $V \ne 0$, $F \ne 0$, $1 + \lambda_v E_{J^2} \ne 0$, and fixed scalar inputs
+$(C_F, \mathcal{V}^{\mathrm{rough}}, \mathcal{V}^{\mathrm{fast}}, \rho, \nu, \lambda_v, E_{JC}, E_{J^2})$,
+$V$ cancels identically from `mvDeltaRaw` to yield `mvDeltaRough` (identifying `mvDeltaRaw` with the
+stochastic $\mathbb{Q}$-GKW ratio $d\langle C, F\rangle_t / d\langle F, F\rangle_t$ rests on the
+external smooth $L^2$ independent-block model hypotheses outside Lean). -/
 theorem mv_delta_single_scale_vt_independent {F V : ℝ} (hF : F ≠ 0) (hV : V ≠ 0)
     (CF vegaRough vegaFast ρ ν lamV EjC Ej2 : ℝ) (hden : 1 + lamV * Ej2 ≠ 0) :
     mvDeltaRaw F V 0 CF vegaRough vegaFast ρ ν lamV EjC Ej2 =

@@ -1,7 +1,7 @@
 {
   "status": "PASS",
   "verify_file": "OptionPricingMSARJ/Verify.lean",
-  "print_axioms_statements": 226,
+  "print_axioms_statements": 232,
   "kernel_bound": true,
   "spec_footguns": [
     {
@@ -66,7 +66,7 @@
     },
     {
       "file": "Challenge.lean",
-      "line": 534,
+      "line": 564,
       "kind": "division_operator",
       "declaration": "OptionPricingMSARJ.bsm_exact_char_exponent",
       "snippet": "HasDerivAt (fun t : ℂ => -(1 / 2 : ℂ) * v0 * (u ^ 2 + Complex.I * u) * t)",
@@ -109,7 +109,7 @@
     },
     {
       "file": "Challenge.lean",
-      "line": 368,
+      "line": 372,
       "kind": "division_operator",
       "declaration": "OptionPricingMSARJ.cirFastD_hasDerivAt",
       "snippet": "2 * ν ^ 2 * alpha0 lamV μJ u)) /",
@@ -139,7 +139,7 @@
     },
     {
       "file": "Challenge.lean",
-      "line": 594,
+      "line": 620,
       "kind": "division_operator",
       "declaration": "OptionPricingMSARJ.expJumpDensity",
       "snippet": "(1 / μ) * Real.exp (-(1 / μ) * x)",
@@ -154,7 +154,7 @@
     },
     {
       "file": "Challenge.lean",
-      "line": 726,
+      "line": 738,
       "kind": "division_operator",
       "declaration": "OptionPricingMSARJ.exp_jump_char_func",
       "snippet": "theorem exp_jump_char_func {μ : ℝ} (hμ : 0 < μ) {u : ℂ} (hu : u.im < 1 / μ) :",
@@ -183,7 +183,7 @@
     },
     {
       "file": "Challenge.lean",
-      "line": 735,
+      "line": 747,
       "kind": "division_operator",
       "declaration": "OptionPricingMSARJ.exp_jump_first_moment",
       "snippet": "∫ x in Set.Ioi (0 : ℝ), (Real.exp (-x) - 1) * expJumpDensity μ x = -μ / (1 + μ)",
@@ -211,7 +211,7 @@
     },
     {
       "file": "Challenge.lean",
-      "line": 743,
+      "line": 755,
       "kind": "division_operator",
       "declaration": "OptionPricingMSARJ.exp_jump_second_moment",
       "snippet": "2 * μ ^ 2 / ((1 + μ) * (1 + 2 * μ))",
@@ -239,7 +239,7 @@
     },
     {
       "file": "Challenge.lean",
-      "line": 749,
+      "line": 761,
       "kind": "division_operator",
       "declaration": "OptionPricingMSARJ.exp_up_jump_first_moment",
       "snippet": "∫ x in Set.Ioi (0 : ℝ), (Real.exp x - 1) * expJumpDensity μ x = μ / (1 - μ)",
@@ -267,7 +267,7 @@
     },
     {
       "file": "Challenge.lean",
-      "line": 754,
+      "line": 766,
       "kind": "division_operator",
       "declaration": "OptionPricingMSARJ.exp_up_jump_second_moment",
       "snippet": "theorem exp_up_jump_second_moment {μ : ℝ} (hμ0 : 0 < μ) (hμ_half : μ < 1 / 2) :",
@@ -367,7 +367,7 @@
     },
     {
       "file": "Challenge.lean",
-      "line": 451,
+      "line": 481,
       "kind": "nat_truncating_sub",
       "declaration": "OptionPricingMSARJ.ietStep_satisfies_quadratic",
       "snippet": "(1 - (ietGamma c lam dt : ℂ) * alpha1 ρ ν κ u) +",
@@ -378,7 +378,33 @@
     },
     {
       "file": "Challenge.lean",
-      "line": 472,
+      "line": 451,
+      "kind": "division_operator",
+      "declaration": "OptionPricingMSARJ.iet_step_guard_strip_and_martingale_denom",
+      "snippet": "(hstep : (dt / 2) * (∑ j : Fin K, c j) * (ρ * ν - κ) < 1) (hμ : 1 + μJ ≠ 0) :",
+      "details": [
+        "HDiv.hDiv",
+        "HDiv.hDiv at Real"
+      ],
+      "sources": [
+        "static",
+        "kernel"
+      ]
+    },
+    {
+      "file": "Challenge.lean",
+      "line": 451,
+      "kind": "nat_truncating_sub",
+      "declaration": "OptionPricingMSARJ.iet_step_guard_strip_and_martingale_denom",
+      "snippet": "(hstep : (dt / 2) * (∑ j : Fin K, c j) * (ρ * ν - κ) < 1) (hμ : 1 + μJ ≠ 0) :",
+      "details": [],
+      "sources": [
+        "static"
+      ]
+    },
+    {
+      "file": "Challenge.lean",
+      "line": 502,
       "kind": "nat_truncating_sub",
       "declaration": "OptionPricingMSARJ.iet_step_martingale_denom_ne_zero",
       "snippet": "(hq : 0 < (1 - (ietGamma c lam dt : ℂ) * (ρ * ν - κ)).re) :",
@@ -764,7 +790,7 @@
     },
     {
       "file": "Challenge.lean",
-      "line": 854,
+      "line": 866,
       "kind": "division_operator",
       "declaration": "OptionPricingMSARJ.martingale_all_six_static_no_arbitrage_laws",
       "snippet": "-1 ≤ (callPrice μ F₂ K₂ - callPrice μ F₂ K₁) / (K₂ - K₁) ∧",
@@ -792,7 +818,7 @@
     },
     {
       "file": "Challenge.lean",
-      "line": 869,
+      "line": 881,
       "kind": "division_operator",
       "declaration": "OptionPricingMSARJ.martingale_normalized_calendar_monotonicity",
       "snippet": "callPrice μ (fun ω => F₁ * M₁ ω) (m * F₁) / F₁ ≤",
@@ -807,7 +833,7 @@
     },
     {
       "file": "Challenge.lean",
-      "line": 589,
+      "line": 615,
       "kind": "division_operator",
       "declaration": "OptionPricingMSARJ.mvDeltaConstIntensity",
       "snippet": "(CF * F ^ 2 * V + ρ * ν * F * V * vegaRough + F * lam0 * EjC) /",
@@ -822,7 +848,7 @@
     },
     {
       "file": "Challenge.lean",
-      "line": 582,
+      "line": 608,
       "kind": "division_operator",
       "declaration": "OptionPricingMSARJ.mvDeltaFast",
       "snippet": "(CF + (ρ * ν / F) * vegaFast + (lamV / F) * EjC) / (1 + lamV * Ej2)",
@@ -837,7 +863,7 @@
     },
     {
       "file": "Challenge.lean",
-      "line": 571,
+      "line": 597,
       "kind": "division_operator",
       "declaration": "OptionPricingMSARJ.mvDeltaRaw",
       "snippet": "quadCovCF F Vrough Vfast CF vegaRough vegaFast ρ ν lamV EjC /",
@@ -852,7 +878,7 @@
     },
     {
       "file": "Challenge.lean",
-      "line": 579,
+      "line": 605,
       "kind": "division_operator",
       "declaration": "OptionPricingMSARJ.mvDeltaRough",
       "snippet": "(CF + (ρ * ν / F) * vegaRough + (lamV / F) * EjC) / (1 + lamV * Ej2)",
@@ -867,7 +893,7 @@
     },
     {
       "file": "Challenge.lean",
-      "line": 656,
+      "line": 675,
       "kind": "division_operator",
       "declaration": "OptionPricingMSARJ.mv_delta_constant_intensity_deriv_V",
       "snippet": "((lam0 * ((CF * F + ρ * ν * vegaRough) * Ej2 - EjC)) / (F * (V + lam0 * Ej2) ^ 2)) V",
@@ -882,7 +908,7 @@
     },
     {
       "file": "Challenge.lean",
-      "line": 646,
+      "line": 665,
       "kind": "division_operator",
       "declaration": "OptionPricingMSARJ.mv_delta_single_scale_heston_limit",
       "snippet": "mvDeltaRough F CF vegaRough ρ ν 0 EjC Ej2 = CF + (ρ * ν / F) * vegaRough",
@@ -897,7 +923,7 @@
     },
     {
       "file": "Challenge.lean",
-      "line": 639,
+      "line": 658,
       "kind": "division_operator",
       "declaration": "OptionPricingMSARJ.mv_delta_single_scale_residual_form",
       "snippet": "CF + ((ρ * ν / F) * vegaRough + (lamV / F) * (EjC - CF * F * Ej2)) / (1 + lamV * Ej2)",
@@ -912,7 +938,7 @@
     },
     {
       "file": "Challenge.lean",
-      "line": 709,
+      "line": 721,
       "kind": "division_operator",
       "declaration": "OptionPricingMSARJ.mv_delta_two_scale_deriv_Vrough",
       "snippet": "((ρ * ν / (F * (1 + lamV * Ej2))) * (Vfast / (Vrough + Vfast) ^ 2) * (vegaRough - vegaFast))",
@@ -927,7 +953,7 @@
     },
     {
       "file": "Challenge.lean",
-      "line": 720,
+      "line": 732,
       "kind": "division_operator",
       "declaration": "OptionPricingMSARJ.mv_delta_two_scale_deriv_Vrough_ne_zero",
       "snippet": "(ρ * ν / (F * (1 + lamV * Ej2))) * (Vfast / (Vrough + Vfast) ^ 2) *",
@@ -942,7 +968,7 @@
     },
     {
       "file": "Challenge.lean",
-      "line": 695,
+      "line": 707,
       "kind": "division_operator",
       "declaration": "OptionPricingMSARJ.mv_delta_two_scale_naive_bias",
       "snippet": "(((ρ * ν / F) * (vegaFast - vegaRough)) / (1 + lamV * Ej2))",
@@ -957,7 +983,7 @@
     },
     {
       "file": "Challenge.lean",
-      "line": 603,
+      "line": 629,
       "kind": "division_operator",
       "declaration": "OptionPricingMSARJ.ntbHalfWidth",
       "snippet": "cNtb * (κTc * (F * Γ) ^ 2) ^ ((1 : ℝ) / 3)",
@@ -972,7 +998,7 @@
     },
     {
       "file": "Challenge.lean",
-      "line": 784,
+      "line": 796,
       "kind": "division_operator",
       "declaration": "OptionPricingMSARJ.ntbHalfWidth_scale_invariant",
       "snippet": "ntbHalfWidth cNtb κTc (α * F) (Γ / α) = ntbHalfWidth cNtb κTc F Γ",
@@ -1090,7 +1116,7 @@
     },
     {
       "file": "Challenge.lean",
-      "line": 420,
+      "line": 424,
       "kind": "nat_truncating_sub",
       "declaration": "OptionPricingMSARJ.riccati_martingale_fixed_point_DE",
       "snippet": "(hμ : 1 + μJ ≠ 0) (hμUp : 1 - μJUp ≠ 0) :",
@@ -1101,7 +1127,7 @@
     },
     {
       "file": "Challenge.lean",
-      "line": 839,
+      "line": 851,
       "kind": "division_operator",
       "declaration": "OptionPricingMSARJ.ssviDurrlemanG",
       "snippet": "(1 - (1 / 2) * k * wp / w) ^ 2 - (1 / 4) * wp ^ 2 * (1 / w + 1 / 4) + (1 / 2) * wpp",
@@ -1116,7 +1142,7 @@
     },
     {
       "file": "Challenge.lean",
-      "line": 811,
+      "line": 823,
       "kind": "junk_value_api",
       "declaration": "OptionPricingMSARJ.ssviRad",
       "api": "Real.sqrt",
@@ -1131,7 +1157,7 @@
     },
     {
       "file": "Challenge.lean",
-      "line": 815,
+      "line": 827,
       "kind": "division_operator",
       "declaration": "OptionPricingMSARJ.ssviTotalVar",
       "snippet": "(1 / 2) * θ * (1 + ρ * (φ * k) + ssviRad k φ ρ)",
@@ -1146,7 +1172,7 @@
     },
     {
       "file": "Challenge.lean",
-      "line": 820,
+      "line": 832,
       "kind": "division_operator",
       "declaration": "OptionPricingMSARJ.ssviTotalVarDeriv",
       "snippet": "(1 / 2) * θ * φ * (ρ + (φ * k + ρ) / ssviRad k φ ρ)",
@@ -1161,7 +1187,7 @@
     },
     {
       "file": "Challenge.lean",
-      "line": 825,
+      "line": 837,
       "kind": "division_operator",
       "declaration": "OptionPricingMSARJ.ssviTotalVarSecondDeriv",
       "snippet": "(1 / 2) * θ * φ ^ 2 * (1 - ρ ^ 2) / (ssviRad k φ ρ) ^ 3",
@@ -1176,7 +1202,7 @@
     },
     {
       "file": "Challenge.lean",
-      "line": 831,
+      "line": 843,
       "kind": "division_operator",
       "declaration": "OptionPricingMSARJ.ssviTotalVarThetaDeriv",
       "snippet": "(1 / 2) * (1 + ρ * (φ * k) + ssviRad k φ ρ) +",
@@ -1191,7 +1217,7 @@
     },
     {
       "file": "Challenge.lean",
-      "line": 895,
+      "line": 907,
       "kind": "division_operator",
       "declaration": "OptionPricingMSARJ.ssvi_thm41_calendar_hasDerivAt_nonneg",
       "snippet": "(hr0 : 0 ≤ (φ θ + θ * φ') / φ θ)",
@@ -1206,7 +1232,7 @@
     },
     {
       "file": "Challenge.lean",
-      "line": 896,
+      "line": 908,
       "kind": "junk_value_api",
       "declaration": "OptionPricingMSARJ.ssvi_thm41_calendar_hasDerivAt_nonneg",
       "api": "Real.sqrt",
@@ -1221,7 +1247,7 @@
     },
     {
       "file": "Challenge.lean",
-      "line": 585,
+      "line": 611,
       "kind": "division_operator",
       "declaration": "OptionPricingMSARJ.varShare",
       "snippet": "Vrough / (Vrough + Vfast)",
@@ -1233,6 +1259,17 @@
         "static",
         "kernel"
       ]
+    },
+    {
+      "file": "Challenge.lean",
+      "line": 469,
+      "kind": "nat_truncating_sub",
+      "declaration": "OptionPricingMSARJ.volterraInputG0_admissible_of_factor_guards",
+      "snippet": "(∑ j : Fin K, c j * Real.exp (-(lam j) * t) * (κ * θ - lam j * Y0 j)) t) ∧",
+      "details": [],
+      "sources": [
+        "static"
+      ]
     }
   ],
   "fidelity": {
@@ -1241,11 +1278,11 @@
     "schema_version": 2,
     "strict": true,
     "kernel_bound": true,
-    "total_claims": 72,
-    "exact_lean_claims": 65,
-    "lean_coverage_pct": 90.3,
+    "total_claims": 74,
+    "exact_lean_claims": 67,
+    "lean_coverage_pct": 90.5,
     "counts_by_fidelity": {
-      "exact": 65,
+      "exact": 67,
       "weaker": 0,
       "different": 0,
       "unformalized": 7
@@ -1262,37 +1299,37 @@
         "claim_id": "E2",
         "fidelity": "unformalized",
         "outside_lean_class": "external_literature_not_in_mathlib",
-        "outside_lean_barrier": "Proposition 3.42 invokes singular stochastic control and free-boundary HJB asymptotics for the optimal cube-root band as proportional transaction cost tends to zero. Mathlib v4.35.0 lacks this theory. C54–C57 (Lemmas 3.38–3.41) establish non-negativity, unit-rescaling invariance, band containment and the no-trade fixed-point characterization."
+        "outside_lean_barrier": "Companion paper Proposition 3.43 invokes singular stochastic control and free-boundary HJB asymptotics for the optimal cube-root band as proportional transaction cost tends to zero. Mathlib v4.35.0 lacks this theory. C54–C57 (Lemmas 3.39–3.42) establish non-negativity, unit-rescaling invariance, band containment and the no-trade fixed-point characterization."
       },
       {
         "claim_id": "E3",
         "fidelity": "unformalized",
         "outside_lean_class": "external_compute_scale",
-        "outside_lean_barrier": "Proposition 3.16 needs certified interval evaluations of Gamma, digamma and trigamma beyond Mathlib v4.35.0. On (H, t) ∈ [0.05, 0.45] × [1/365, 1], the kernel certificate uses exact dyadic Fraction outward rounding of mpmath.iv arbitrary-precision interval endpoints with zero ad-hoc padding. For K = 3, 224 bivariate mean-value-theorem boxes (8 x 28) at (s_0, h) = (-1/5, 51/20) give relative L∞ ≤ 9.429% and L¹([0, 1]) ≤ 0.110554. For K = 4, 224 boxes (8 x 28) at (s_0, h) = (-13/10, 11/5) give relative L∞ ≤ 6.869% and L¹([0, 1]) ≤ 0.094762. For K = 5, 832 boxes (16 x 52) at (s_0, h) = (-6/5, 7/4) give relative L∞ ≤ 1.866% and L¹([0, 1]) ≤ 0.039371. A separate computation uses COS pricing at eight maturities on [1d, 1y] and an OLS log-log fit to obtain the reported ATM skew scaling T^{-0.3873}."
+        "outside_lean_barrier": "Companion paper Proposition 3.16 needs certified interval evaluations of Gamma, digamma and trigamma beyond Mathlib v4.35.0. On (H, t) ∈ [0.05, 0.45] × [1/365, 1], the kernel certificate uses exact dyadic Fraction outward rounding of mpmath.iv arbitrary-precision interval endpoints with zero ad-hoc padding. For K = 3, 224 bivariate mean-value-theorem boxes (8 x 28) at (s_0, h) = (-1/5, 51/20) give relative L∞ ≤ 9.429% and L¹([0, 1]) ≤ 0.110554. For K = 4, 224 boxes (8 x 28) at (s_0, h) = (-13/10, 11/5) give relative L∞ ≤ 6.869% and L¹([0, 1]) ≤ 0.094762. For K = 5, 832 boxes (16 x 52) at (s_0, h) = (-6/5, 7/4) give relative L∞ ≤ 1.866% and L¹([0, 1]) ≤ 0.039371. A separate computation uses COS pricing at eight maturities on [1d, 1y] and an OLS log-log fit to obtain the reported ATM skew scaling T^{-0.3873}."
       },
       {
         "claim_id": "E4",
         "fidelity": "unformalized",
         "outside_lean_class": "external_compute_scale",
-        "outside_lean_barrier": "Checking zero violations at 132 synthetic and 492/369 market grid points requires the evaluated raw COS surfaces and the floating-point grid audit. C58–C59 establish the abstract static laws."
+        "outside_lean_barrier": "Companion paper Proposition 3.25. Checking zero violations at 132 synthetic and 492/369 market grid points requires the evaluated raw COS surfaces and the floating-point grid audit. C58–C59 establish the abstract static laws."
       },
       {
         "claim_id": "E5",
         "fidelity": "unformalized",
         "outside_lean_class": "external_compute_scale",
-        "outside_lean_barrier": "Four-level Romberg Riccati characteristic-function sweeps give Heston 3.75e-15, Bates-VP 3.85e-15, and 1.09e-12 at the smooth K = 5, H -> (1/2)^- boundary, all < 1.1e-12. The separate Black–Scholes–Merton check measures the absolute call-price residual at strikes 75, 90, 100, 110, and 130 with T = 0.5, 192 COS terms, and a single 16-step solve. Its outward-rounded display is 3.38e-14. Both checks use floating-point computation. C30–C33 supply exact model identities."
+        "outside_lean_barrier": "Companion paper Proposition 3.24. Four-level Romberg Riccati characteristic-function sweeps give Heston 3.75e-15, Bates-VP 3.85e-15, and 1.09e-12 at the smooth K = 5, H -> (1/2)^- boundary, all < 1.1e-12. The separate Black–Scholes–Merton check measures the absolute call-price residual at strikes 75, 90, 100, 110, and 130 with T = 0.5, 192 COS terms, and a single 16-step solve. Its outward-rounded display is 3.38e-14. Both checks use floating-point computation. C30–C33 supply exact model identities."
       },
       {
         "claim_id": "E6",
         "fidelity": "unformalized",
         "outside_lean_class": "external_compute_scale",
-        "outside_lean_barrier": "Proposition 3.43 uses 8-point and 32-point Gauss–Laguerre finite-difference checks of MV deltas and factor vegas. The measured delta discrepancy is at most 4.73e-6 across the K = 1 and K = 5 configurations. C65 (Lemma 3.37) establishes the exact finite COS-sum derivatives and rough-factor sum identity."
+        "outside_lean_barrier": "Companion paper Proposition 3.44 uses 8-point and 32-point Gauss–Laguerre finite-difference checks of MV deltas and factor vegas. The measured delta discrepancy is at most 4.72e-6 across the K = 1 and K = 5 configurations. C65 (Lemma 3.38) establishes the exact finite COS-sum derivatives and rough-factor sum identity."
       },
       {
         "claim_id": "E7",
         "fidelity": "unformalized",
         "outside_lean_class": "external_compute_scale",
-        "outside_lean_barrier": "Proposition 4.1 depends on the locked 386-quote, 12-expiry Deribit BTC option surface, causality perturbation tests and benchmark implementations. Worlds 1–2 use 500-path Monte Carlo hedging stress tests. World 3 uses the observed 30-day BTC crash replay and constructed mirror path, Oct–Nov 2026. The cross-maturity BIC-form penalized test residual score n log(MSE_IV) + p log n = −668.17 ranks first among 11 models and uses held-out residuals without a Gaussian maximum-likelihood fit for that score. The cross-maturity out-of-sample RMSE is 1.7503 volatility points. On a 50-strike slice, 20-trial single-core median CPU times of 0.7221 ms and 114.01 ms give a 157.9x distinct-model per-slice cost ratio against 50,000-path Rough Bergomi MC. The deterministic operation-count ratio is 1,197.2x."
+        "outside_lean_barrier": "Companion paper Proposition 4.1 depends on the locked 386-quote, 12-expiry Deribit BTC option surface, causality perturbation tests and benchmark implementations. Worlds 1–2 use 500-path Monte Carlo hedging stress tests. World 3 uses the observed 30-day BTC crash replay and constructed mirror path, Oct–Nov 2026. The cross-maturity BIC-form penalized test residual score n log(MSE_IV) + p log n = −668.17 ranks first among 11 models and uses held-out residuals without a Gaussian maximum-likelihood fit for that score. The cross-maturity out-of-sample RMSE is 1.7503 volatility points. On a 50-strike slice, 20-trial single-core median CPU times of 0.7221 ms and 114.01 ms give a 157.9x distinct-model per-slice cost ratio against 50,000-path Rough Bergomi MC. The deterministic operation-count ratio is 1,197.2x."
       }
     ]
   },
@@ -1300,26 +1337,26 @@
   "spec_file": "Challenge.lean",
   "sanity_file": "OptionPricingMSARJ/Sanity.lean",
   "source_files": 9,
-  "sources_sha256": "c491cbb1bf71b51275341cb4d158cd8da8e818d0f136f339a4d540873e0581e7",
+  "sources_sha256": "06d2beb45c5efdbb2a5ce835c79c314b9ea5dc03e2214f52aa653d6e0326dfad",
   "per_file_sha256": {
     "OptionPricingMSARJ.lean": "40689ec4f08c19f8f7467b0c1d12ec0519aab1d062135e7cba8009b427d5c294",
-    "OptionPricingMSARJ/Basic.lean": "3ed9f012bc1e22311962f05515ae6e1f215ed8d13e244b7a8e8db85bdf5b90e6",
-    "OptionPricingMSARJ/Defs.lean": "5524d356dd8b4de021839800abb65c9c08c053c111aad6be171659ee1cd0092c",
+    "OptionPricingMSARJ/Basic.lean": "6cff43cfbd79db5e435eafdf907cad3dcfe6141a2653eedbdbcf2451e4156d05",
+    "OptionPricingMSARJ/Defs.lean": "a87f894b63a9cb0cfbcc31a59a7422ccdb2a9fc84f0aadebe5957087882b59b8",
     "OptionPricingMSARJ/KernelLift.lean": "079b5e309493b93ebb9731d791fd7a6934eadc041cf32b856779c7ef95c1ef86",
-    "OptionPricingMSARJ/MinVarianceDelta.lean": "392f911a37cc25bb85bda74e27514ebc253a8bed7e200a09338e3207415dee24",
-    "OptionPricingMSARJ/RiccatiMartingale.lean": "ff3e4d945b2386852e3e61a4d36232968e4c44eb3e76e71cad692dc1d55e5c9b",
-    "OptionPricingMSARJ/Sanity.lean": "9eb88147a181096a21a367feb8ceeb2a2ecc15e966980497353e967e91237e08",
+    "OptionPricingMSARJ/MinVarianceDelta.lean": "7ab91c49ddf2a24b83ecd72aa3ea19ea1524c03da7efc5fd46f8a6ae138b1789",
+    "OptionPricingMSARJ/RiccatiMartingale.lean": "33e747146b212de11599681a78b1814ac90b3944f1cb9228f271f5aaf9dafdc7",
+    "OptionPricingMSARJ/Sanity.lean": "3831580ed51e15e5c2deb44acfce2c85f502b8ec84237684cfeb67120c3b1ed6",
     "OptionPricingMSARJ/StaticNoArbitrage.lean": "2ffe00a2ec5cdf4cb5276775f19f2c90050bfdbe65626a4432b5e591d4082a9b",
-    "OptionPricingMSARJ/Verify.lean": "571a66de5f17f30906f5d20e64db88e53bb478f74903f6ac7e8361e71b7ec3d0"
+    "OptionPricingMSARJ/Verify.lean": "6a128880b2b844a843adcc11795bb8511e145746460b9197404ff1e8150e94e0"
   },
   "inputs_sha256": {
-    "OptionPricingMSARJ/Verify.lean": "571a66de5f17f30906f5d20e64db88e53bb478f74903f6ac7e8361e71b7ec3d0",
+    "OptionPricingMSARJ/Verify.lean": "6a128880b2b844a843adcc11795bb8511e145746460b9197404ff1e8150e94e0",
     "OptionPricingMSARJ.lean": "40689ec4f08c19f8f7467b0c1d12ec0519aab1d062135e7cba8009b427d5c294",
-    "OptionPricingMSARJ/Basic.lean": "3ed9f012bc1e22311962f05515ae6e1f215ed8d13e244b7a8e8db85bdf5b90e6",
-    "OptionPricingMSARJ/Defs.lean": "5524d356dd8b4de021839800abb65c9c08c053c111aad6be171659ee1cd0092c",
+    "OptionPricingMSARJ/Basic.lean": "6cff43cfbd79db5e435eafdf907cad3dcfe6141a2653eedbdbcf2451e4156d05",
+    "OptionPricingMSARJ/Defs.lean": "a87f894b63a9cb0cfbcc31a59a7422ccdb2a9fc84f0aadebe5957087882b59b8",
     "OptionPricingMSARJ/KernelLift.lean": "079b5e309493b93ebb9731d791fd7a6934eadc041cf32b856779c7ef95c1ef86",
-    "OptionPricingMSARJ/MinVarianceDelta.lean": "392f911a37cc25bb85bda74e27514ebc253a8bed7e200a09338e3207415dee24",
-    "OptionPricingMSARJ/RiccatiMartingale.lean": "ff3e4d945b2386852e3e61a4d36232968e4c44eb3e76e71cad692dc1d55e5c9b",
+    "OptionPricingMSARJ/MinVarianceDelta.lean": "7ab91c49ddf2a24b83ecd72aa3ea19ea1524c03da7efc5fd46f8a6ae138b1789",
+    "OptionPricingMSARJ/RiccatiMartingale.lean": "33e747146b212de11599681a78b1814ac90b3944f1cb9228f271f5aaf9dafdc7",
     "OptionPricingMSARJ/StaticNoArbitrage.lean": "2ffe00a2ec5cdf4cb5276775f19f2c90050bfdbe65626a4432b5e591d4082a9b",
     "lean-toolchain": "ca5f1f601d34c49079e38d7e7041eb0f2a9c227fbc1df0f404820069a052330c",
     "lake-manifest.json": "8c80d4af54c1048006bc8837c4f7a9f804cc1fccd7b0b1a24b5821848eb7306e"
@@ -1334,8 +1371,8 @@
       "unclosed_string": false
     },
     "OptionPricingMSARJ/Basic.lean": {
-      "code_sha256": "8f12ca332b064e6d7268768796398b0351fbc759457f15615e52066103b66066",
-      "code_lines": 225,
+      "code_sha256": "b6a6b4030d84ab05b4df5511512281bd03435f5af0d6c7bb6fac4bf454796589",
+      "code_lines": 288,
       "doc_slots": [
         [
           7,
@@ -1353,37 +1390,37 @@
           "mod_doc"
         ],
         [
-          141,
+          204,
           false,
           "mod_doc"
         ],
         [
-          190,
+          253,
           false,
           "mod_doc"
         ],
         [
-          190,
+          253,
           false,
           "decl_doc"
         ],
         [
-          196,
+          259,
           false,
           "decl_doc"
         ],
         [
-          206,
+          269,
           false,
           "decl_doc"
         ],
         [
-          212,
+          275,
           false,
           "decl_doc"
         ],
         [
-          218,
+          281,
           false,
           "decl_doc"
         ]
@@ -1393,8 +1430,8 @@
       "unclosed_string": false
     },
     "OptionPricingMSARJ/Defs.lean": {
-      "code_sha256": "f6ed0d25783575638506532145a755860ac731fb1c7dc729555dc5e1c41f858c",
-      "code_lines": 247,
+      "code_sha256": "e91ec845619a81dc32e5d5c8d179f88b32f6ed59d79565f148f169a2b7de60ea",
+      "code_lines": 250,
       "doc_slots": [
         [
           14,
@@ -1597,22 +1634,22 @@
           "decl_doc"
         ],
         [
-          179,
+          176,
           false,
           "decl_doc"
         ],
         [
-          181,
+          182,
           false,
           "decl_doc"
         ],
         [
-          183,
+          184,
           false,
           "decl_doc"
         ],
         [
-          187,
+          186,
           false,
           "decl_doc"
         ],
@@ -1627,17 +1664,17 @@
           "decl_doc"
         ],
         [
-          195,
+          196,
           false,
           "decl_doc"
         ],
         [
-          197,
+          198,
           false,
           "decl_doc"
         ],
         [
-          199,
+          200,
           false,
           "decl_doc"
         ],
@@ -1647,7 +1684,7 @@
           "decl_doc"
         ],
         [
-          204,
+          205,
           false,
           "decl_doc"
         ],
@@ -1657,22 +1694,22 @@
           "decl_doc"
         ],
         [
-          209,
+          210,
           false,
           "decl_doc"
         ],
         [
-          214,
+          212,
           false,
           "decl_doc"
         ],
         [
-          215,
+          217,
           false,
           "decl_doc"
         ],
         [
-          216,
+          218,
           false,
           "decl_doc"
         ],
@@ -1687,22 +1724,22 @@
           "decl_doc"
         ],
         [
-          224,
+          225,
           false,
           "decl_doc"
         ],
         [
-          226,
+          227,
           false,
           "decl_doc"
         ],
         [
-          228,
+          229,
           false,
           "decl_doc"
         ],
         [
-          230,
+          231,
           false,
           "decl_doc"
         ],
@@ -1712,7 +1749,12 @@
           "decl_doc"
         ],
         [
-          241,
+          236,
+          false,
+          "decl_doc"
+        ],
+        [
+          244,
           false,
           "decl_doc"
         ]
@@ -2085,136 +2127,146 @@
       "unclosed_string": false
     },
     "OptionPricingMSARJ/RiccatiMartingale.lean": {
-      "code_sha256": "f3030346b2b18ca0402a739f49781d3f13b1b0ec8976a816663bda27b718cfdf",
-      "code_lines": 524,
+      "code_sha256": "b3cfd7ace760aaf929fbe7f76810613b63b7cad599b5cc8b2712b59a75cff846",
+      "code_lines": 644,
       "doc_slots": [
         [
-          4,
+          5,
           false,
           "mod_doc"
         ],
         [
-          7,
+          8,
           false,
           "mod_doc"
         ],
         [
-          10,
+          11,
           false,
           "decl_doc"
         ],
         [
-          92,
+          93,
           false,
           "mod_doc"
         ],
         [
-          92,
+          93,
           false,
           "decl_doc"
         ],
         [
-          142,
+          143,
           false,
           "decl_doc"
         ],
         [
-          193,
+          194,
           false,
           "mod_doc"
         ],
         [
-          238,
+          239,
           false,
           "decl_doc"
         ],
         [
-          252,
+          253,
           false,
           "decl_doc"
         ],
         [
-          267,
+          268,
           false,
           "decl_doc"
         ],
         [
-          281,
+          282,
           false,
           "decl_doc"
         ],
         [
-          292,
+          293,
           false,
           "mod_doc"
         ],
         [
-          302,
+          315,
           false,
           "decl_doc"
         ],
         [
-          371,
+          364,
           false,
           "decl_doc"
         ],
         [
-          390,
+          433,
           false,
           "decl_doc"
         ],
         [
-          397,
+          452,
           false,
           "decl_doc"
         ],
         [
-          413,
+          510,
+          false,
+          "decl_doc"
+        ],
+        [
+          517,
+          false,
+          "decl_doc"
+        ],
+        [
+          533,
           false,
           "mod_doc"
         ],
         [
-          413,
+          533,
           false,
           "decl_doc"
         ],
         [
-          422,
+          542,
           false,
           "decl_doc"
         ],
         [
-          430,
+          550,
           false,
           "decl_doc"
         ],
         [
-          435,
+          555,
           false,
           "decl_doc"
         ],
         [
-          447,
+          567,
           false,
           "decl_doc"
         ],
         [
-          456,
+          576,
           false,
           "mod_doc"
         ],
         [
-          456,
+          576,
           false,
           "decl_doc"
         ],
         [
-          460,
+          580,
           false,
           "decl_doc"
         ],
         [
-          500,
+          620,
           false,
           "decl_doc"
         ]
@@ -2224,8 +2276,8 @@
       "unclosed_string": false
     },
     "OptionPricingMSARJ/Sanity.lean": {
-      "code_sha256": "db12182d31d8d62bdd06c94232453a5929a97770297f6cef24aeb93671e8bf38",
-      "code_lines": 777,
+      "code_sha256": "2f3ee9b0a8ec6243f46a82aa640e40049f677515f3097d48eafa6e5d86c0572a",
+      "code_lines": 799,
       "doc_slots": [
         [
           3,
@@ -2253,47 +2305,52 @@
           "mod_doc"
         ],
         [
-          313,
+          321,
           false,
           "mod_doc"
         ],
         [
-          397,
+          405,
           false,
           "mod_doc"
         ],
         [
-          463,
+          471,
           false,
           "mod_doc"
         ],
         [
-          473,
+          481,
           false,
           "mod_doc"
         ],
         [
-          473,
+          481,
           false,
           "mod_doc"
         ],
         [
-          522,
+          530,
           false,
           "mod_doc"
         ],
         [
-          631,
+          639,
           false,
           "mod_doc"
         ],
         [
-          718,
+          726,
           false,
           "mod_doc"
         ],
         [
-          771,
+          779,
+          false,
+          "mod_doc"
+        ],
+        [
+          784,
           false,
           "mod_doc"
         ]
@@ -2427,8 +2484,8 @@
       "unclosed_string": false
     },
     "OptionPricingMSARJ/Verify.lean": {
-      "code_sha256": "7f84a389e5880de2b166ed76fc2fb9417da134468a12deea1c6c1a18baffeab2",
-      "code_lines": 454,
+      "code_sha256": "dfe9512368501aef080e5968f155a621258eb238da6689e2c304ddc9c4c36d00",
+      "code_lines": 466,
       "doc_slots": [
         [
           2,
@@ -2492,6 +2549,7 @@
       "OptionPricingMSARJ.Sanity.ietW1_aff",
       "OptionPricingMSARJ.Sanity.riccati_martingale_fixed_point_nonvacuous",
       "OptionPricingMSARJ.Sanity.heston_riccati_exact_limit_via_rate_nonvacuous",
+      "OptionPricingMSARJ.Sanity.volterraInputG0_admissible_of_factor_guards_nonvacuous",
       "OptionPricingMSARJ.Sanity.alpha0DE_aff",
       "OptionPricingMSARJ.Sanity.kernel_lift_completely_monotone_nonvacuous",
       "OptionPricingMSARJ.Sanity.hestonRiccatiRHS_aff",
@@ -2579,6 +2637,7 @@
       "OptionPricingMSARJ.Sanity.itoDriftResidualDE_aff",
       "OptionPricingMSARJ.Sanity.cirFastD_zero_tau_nonvacuous",
       "OptionPricingMSARJ.Sanity.exactKernel_aff",
+      "OptionPricingMSARJ.Sanity.iet_step_guard_strip_and_martingale_denom_nonvacuous",
       "OptionPricingMSARJ.Sanity.ssviTotalVar_hasDerivAt_nonvacuous",
       "OptionPricingMSARJ.Sanity.ssviDurrlemanG_neg",
       "OptionPricingMSARJ.Sanity.gamma_reflection_pole_cancel_nonvacuous",
@@ -2587,6 +2646,8 @@
       "OptionPricingMSARJ.Sanity.ntbClamp_mem_band_nonvacuous",
       "OptionPricingMSARJ.Sanity.liftWeight_zero_tendsto_one_nonvacuous",
       "OptionPricingMSARJ.Sanity.mvDeltaRaw_aff",
+      "OptionPricingMSARJ.Sanity.volterraInputG0_aff",
+      "OptionPricingMSARJ.Sanity.volterraInputG0_neg",
       "OptionPricingMSARJ.Sanity.liftWeight_mul_rate_zero_hasSum_nonvacuous",
       "OptionPricingMSARJ.Sanity.psiJumpDown_aff",
       "OptionPricingMSARJ.Sanity.psiJumpUp_aff",
@@ -2647,13 +2708,13 @@
       "OptionPricingMSARJ.Sanity.affineCharFunc_aff",
       "OptionPricingMSARJ.Sanity.exp_up_jump_first_moment_nonvacuous"
     ],
-    "nonvacuous_witnesses": 65,
-    "positive_tests": 63,
-    "negative_tests": 63,
+    "nonvacuous_witnesses": 67,
+    "positive_tests": 64,
+    "negative_tests": 64,
     "errors": []
   },
-  "declarations_verified": 226,
-  "axioms_stdout_sha256": "1ade50a55fae329c8acf1732f97d4ec7f2051e5279ad82da73c33d6bafb8bea1",
+  "declarations_verified": 232,
+  "axioms_stdout_sha256": "d915102d7ea2c7cb2a9e9803535a21fc87c09c3837676fb492bf90e09f8a0f5c",
   "kernel_audit": {
     "ok": true,
     "theorem_types": {
@@ -2675,6 +2736,8 @@
       "OptionPricingMSARJ.phi2_lt_phi1": "∀ {z : Real}, Real.instLE.le 0 z → Real.instLT.lt (OptionPricingMSARJ.phi2 z) (OptionPricingMSARJ.phi1 z)",
       "OptionPricingMSARJ.phi1_sub_phi2_lt_phi2": "∀ {z : Real},   Real.instLT.lt 0 z →     Real.instLT.lt (instHSub.hSub (OptionPricingMSARJ.phi1 z) (OptionPricingMSARJ.phi2 z)) (OptionPricingMSARJ.phi2 z)",
       "OptionPricingMSARJ.phi1_sub_phi2_le_phi2": "∀ {z : Real},   Real.instLE.le 0 z →     Real.instLE.le (instHSub.hSub (OptionPricingMSARJ.phi1 z) (OptionPricingMSARJ.phi2 z)) (OptionPricingMSARJ.phi2 z)",
+      "OptionPricingMSARJ.phi2_le_half": "∀ {z : Real}, Real.instLE.le 0 z → Real.instLE.le (OptionPricingMSARJ.phi2 z) (1 / 2)",
+      "OptionPricingMSARJ.mul_phi1_hasDerivAt": "∀ (lam t : Real),   HasDerivAt (fun s => instHMul.hMul s (OptionPricingMSARJ.phi1 (instHMul.hMul lam s)))     (Real.exp (instHMul.hMul (Real.instNeg.neg lam) t)) t",
       "OptionPricingMSARJ.principalSqrtPosRe": "Complex → Complex",
       "OptionPricingMSARJ.principalSqrtPosRe_re_nonneg": "∀ (z : Complex), Real.instLE.le 0 (OptionPricingMSARJ.principalSqrtPosRe z).re",
       "OptionPricingMSARJ.principalSqrtPosRe_sq": "∀ (z : Complex), Eq (instHPow.hPow (OptionPricingMSARJ.principalSqrtPosRe z) 2) z",
@@ -2774,6 +2837,10 @@
       "OptionPricingMSARJ.ietW2_pos": "∀ {dt lam : Real}, Real.instLT.lt 0 dt → Real.instLE.le 0 lam → Real.instLT.lt 0 (OptionPricingMSARJ.ietW2 dt lam)",
       "OptionPricingMSARJ.ietW1_pos": "∀ {dt lam : Real}, Real.instLT.lt 0 dt → Real.instLE.le 0 lam → Real.instLT.lt 0 (OptionPricingMSARJ.ietW1 dt lam)",
       "OptionPricingMSARJ.ietGamma_pos": "∀ {K : Nat},   instLENat.le 1 K →     ∀ {c lam : Fin K → Real} {dt : Real},       (∀ (j : Fin K), Real.instLT.lt 0 (c j)) →         (∀ (j : Fin K), Real.instLE.le 0 (lam j)) →           Real.instLT.lt 0 dt → Real.instLT.lt 0 (OptionPricingMSARJ.ietGamma c lam dt)",
+      "OptionPricingMSARJ.ietGamma_le_half_sum": "∀ {K : Nat} {c lam : Fin K → Real} {dt : Real},   (∀ (j : Fin K), Real.instLE.le 0 (c j)) →     (∀ (j : Fin K), Real.instLE.le 0 (lam j)) →       Real.instLE.le 0 dt →         Real.instLE.le (OptionPricingMSARJ.ietGamma c lam dt)           (instHMul.hMul (instHDiv.hDiv dt 2) (Finset.univ.sum fun j => c j))",
+      "OptionPricingMSARJ.iet_step_guard_strip_and_martingale_denom": "∀ {K : Nat} (c lam : Fin K → Real) (ρ ν κ dt : Real) (lamV : Complex) {μJ : Complex},   (∀ (j : Fin K), Real.instLE.le 0 (c j)) →     (∀ (j : Fin K), Real.instLE.le 0 (lam j)) →       Real.instLE.le 0 dt →         Real.instLE.le 0 κ →           Real.instLT.lt               (instHMul.hMul (instHMul.hMul (instHDiv.hDiv dt 2) (Finset.univ.sum fun j => c j))                 (instHSub.hSub (instHMul.hMul ρ ν) κ))               1 →             Ne (instHAdd.hAdd 1 μJ) 0 →               And (∀ (z : Real), Real.instLE.le 0 z → Real.instLE.le (OptionPricingMSARJ.phi2 z) (1 / 2))                 (And                   (Real.instLE.le (OptionPricingMSARJ.ietGamma c lam dt)                     (instHMul.hMul (instHDiv.hDiv dt 2) (Finset.univ.sum fun j => c j)))                   (And                     (∀ (u : Complex),                       Real.instLE.le (-1) u.im →                         Real.instLE.le u.im 0 →                           Real.instLT.lt 0                             (instHSub.hSub 1                                 (instHMul.hMul (Complex.ofReal (OptionPricingMSARJ.ietGamma c lam dt))                                   (OptionPricingMSARJ.alpha1 (Complex.ofReal ρ) (Complex.ofReal ν) (Complex.ofReal κ)                                     u))).re)                     (have g := Complex.ofReal (OptionPricingMSARJ.ietGamma c lam dt);                     have qLin :=                       instHSub.hSub 1                         (instHMul.hMul g                           (OptionPricingMSARJ.alpha1 (Complex.ofReal ρ) (Complex.ofReal ν) (Complex.ofReal κ)                             (Complex.instNeg.neg Complex.I)));                     have cRhs := instHMul.hMul g (OptionPricingMSARJ.alpha0 lamV μJ (Complex.instNeg.neg Complex.I));                     Ne                       (instHAdd.hAdd qLin                         (OptionPricingMSARJ.principalSqrtPosRe                           (instHSub.hSub (instHPow.hPow qLin 2)                             (instHMul.hMul                               (instHMul.hMul 4 (instHMul.hMul g (OptionPricingMSARJ.alpha2 (Complex.ofReal ν))))                               cRhs))))                       0)))",
+      "OptionPricingMSARJ.volterraInputG0": "{K : Nat} → Real → Real → Real → (Fin K → Real) → (Fin K → Real) → (Fin K → Real) → Real → Real",
+      "OptionPricingMSARJ.volterraInputG0_admissible_of_factor_guards": "∀ {K : Nat} (vBase κ θ : Real) (c lam Y0 : Fin K → Real),   (∀ (j : Fin K), Real.instLE.le 0 (c j)) →     Real.instLE.le 0 (instHAdd.hAdd vBase (Finset.univ.sum fun j => instHMul.hMul (c j) (Y0 j))) →       (∀ (j : Fin K), Real.instLE.le (instHMul.hMul (lam j) (Y0 j)) (instHMul.hMul κ θ)) →         And           (Eq (OptionPricingMSARJ.volterraInputG0 vBase κ θ c lam Y0 0)             (instHAdd.hAdd vBase (Finset.univ.sum fun j => instHMul.hMul (c j) (Y0 j))))           (And             (∀ (t : Real),               HasDerivAt (OptionPricingMSARJ.volterraInputG0 vBase κ θ c lam Y0)                 (Finset.univ.sum fun j =>                   instHMul.hMul (instHMul.hMul (c j) (Real.exp (instHMul.hMul (Real.instNeg.neg (lam j)) t)))                     (instHSub.hSub (instHMul.hMul κ θ) (instHMul.hMul (lam j) (Y0 j))))                 t)             (And (Monotone (OptionPricingMSARJ.volterraInputG0 vBase κ θ c lam Y0))               (∀ (t : Real),                 Real.instLE.le 0 t → Real.instLE.le 0 (OptionPricingMSARJ.volterraInputG0 vBase κ θ c lam Y0 t))))",
       "OptionPricingMSARJ.IETState": "Nat → Type",
       "OptionPricingMSARJ.ietZeroState": "(K : Nat) → OptionPricingMSARJ.IETState K",
       "OptionPricingMSARJ.ietInitState": "(K : Nat) → Complex → Complex → Complex → OptionPricingMSARJ.IETState K",
@@ -2891,7 +2958,7 @@
       "OptionPricingMSARJ.IETState.ψ (OptionPricingMSARJ.Defs)"
     ],
     "custom_definition_count": 4,
-    "spec_comparator_checked": 135,
+    "spec_comparator_checked": 138,
     "spec_mismatches": []
   },
   "kernel_fidelity": {
@@ -2923,6 +2990,8 @@
       "OptionPricingMSARJ.riccati_normalization_zero": "∀ {K : ℕ} (c lam : Fin K → ℂ) (vBase lamV μJ ρ ν κ θ γFast : ℂ), OptionPricingMSARJ.riccatiF lamV μJ ρ ν κ 0 0 = 0 ∧ (∀ (j : Fin K), OptionPricingMSARJ.riccatiRHS_rough c lam lamV μJ ρ ν κ 0 0 j = 0) ∧ OptionPricingMSARJ.riccatiRHS_fast lamV μJ ρ ν γFast 0 0 = 0 ∧ OptionPricingMSARJ.riccatiRHS_phi c vBase lamV μJ ρ ν κ θ 0 0 = 0",
       "OptionPricingMSARJ.cirFastD_neg_I": "∀ (lamV ρ ν γFast τ : ℂ) {μJ : ℂ}, 1 + μJ ≠ 0 → 0 < (γFast - ρ * ν).re → OptionPricingMSARJ.cirFastD lamV μJ ρ ν γFast (-Complex.I) τ = 0",
       "OptionPricingMSARJ.ietGamma_pos": "∀ {K : ℕ}, 1 ≤ K → ∀ {c lam : Fin K → ℝ} {dt : ℝ}, (∀ (j : Fin K), 0 < c j) → (∀ (j : Fin K), 0 ≤ lam j) → 0 < dt → 0 < OptionPricingMSARJ.ietGamma c lam dt",
+      "OptionPricingMSARJ.iet_step_guard_strip_and_martingale_denom": "∀ {K : ℕ} (c lam : Fin K → ℝ) (ρ ν κ dt : ℝ) (lamV : ℂ) {μJ : ℂ},\n  (∀ (j : Fin K), 0 ≤ c j) →\n    (∀ (j : Fin K), 0 ≤ lam j) →\n      0 ≤ dt →\n        0 ≤ κ →\n          (dt / 2 * ∑ j : Fin K, c j) * (ρ * ν - κ) < 1 →\n            1 + μJ ≠ 0 →\n              (∀ (z : ℝ), 0 ≤ z → OptionPricingMSARJ.phi2 z ≤ 1 / 2) ∧\n                OptionPricingMSARJ.ietGamma c lam dt ≤ dt / 2 * ∑ j : Fin K, c j ∧\n                  (∀ (u : ℂ), -1 ≤ u.im → u.im ≤ 0 → 0 < (1 - ↑(OptionPricingMSARJ.ietGamma c lam dt) * OptionPricingMSARJ.alpha1 (↑ρ) (↑ν) (↑κ) u).re) ∧\n                    have g := ↑(OptionPricingMSARJ.ietGamma c lam dt);\n                    have qLin := 1 - g * OptionPricingMSARJ.alpha1 (↑ρ) (↑ν) (↑κ) (-Complex.I);\n                    have cRhs := g * OptionPricingMSARJ.alpha0 lamV μJ (-Complex.I);\n                    qLin + OptionPricingMSARJ.principalSqrtPosRe (qLin ^ 2 - 4 * (g * OptionPricingMSARJ.alpha2 ↑ν) * cRhs) ≠ 0",
+      "OptionPricingMSARJ.volterraInputG0_admissible_of_factor_guards": "∀ {K : ℕ} (vBase κ θ : ℝ) (c lam Y0 : Fin K → ℝ), (∀ (j : Fin K), 0 ≤ c j) → 0 ≤ vBase + ∑ j : Fin K, c j * Y0 j → (∀ (j : Fin K), lam j * Y0 j ≤ κ * θ) → OptionPricingMSARJ.volterraInputG0 vBase κ θ c lam Y0 0 = vBase + ∑ j : Fin K, c j * Y0 j ∧ (∀ (t : ℝ), HasDerivAt (OptionPricingMSARJ.volterraInputG0 vBase κ θ c lam Y0) (∑ j : Fin K, c j * Real.exp (-lam j * t) * (κ * θ - lam j * Y0 j)) t) ∧ Monotone (OptionPricingMSARJ.volterraInputG0 vBase κ θ c lam Y0) ∧ ∀ (t : ℝ), 0 ≤ t → 0 ≤ OptionPricingMSARJ.volterraInputG0 vBase κ θ c lam Y0 t",
       "OptionPricingMSARJ.ietStep_satisfies_quadratic": "∀ {K : ℕ} (c lam : Fin K → ℝ) (vBase lamV μJ ρ ν κ θ u : ℂ) (dt : ℝ) (st : OptionPricingMSARJ.IETState K),\n  1 - ↑(OptionPricingMSARJ.ietGamma c lam dt) * OptionPricingMSARJ.alpha1 ρ ν κ u + OptionPricingMSARJ.principalSqrtPosRe ((1 - ↑(OptionPricingMSARJ.ietGamma c lam dt) * OptionPricingMSARJ.alpha1 ρ ν κ u) ^ 2 - 4 * (↑(OptionPricingMSARJ.ietGamma c lam dt) * OptionPricingMSARJ.alpha2 ν) * (∑ j : Fin K, ↑(c j) * ↑(Real.exp (-lam j * dt)) * st.ψ j + (∑ j : Fin K, ↑(c j) * ↑(OptionPricingMSARJ.ietW1 dt (lam j))) * st.A + ↑(OptionPricingMSARJ.ietGamma c lam dt) * OptionPricingMSARJ.alpha0 lamV μJ u)) ≠ 0 →\n    have st' := OptionPricingMSARJ.ietStep c lam vBase lamV μJ ρ ν κ θ u dt st;\n    have g := ↑(OptionPricingMSARJ.ietGamma c lam dt);\n    have bRhs := ∑ j : Fin K, ↑(c j) * ↑(Real.exp (-lam j * dt)) * st.ψ j + (∑ j : Fin K, ↑(c j) * ↑(OptionPricingMSARJ.ietW1 dt (lam j))) * st.A;\n    g * OptionPricingMSARJ.alpha2 ν * st'.W ^ 2 - (1 - g * OptionPricingMSARJ.alpha1 ρ ν κ u) * st'.W + (bRhs + g * OptionPricingMSARJ.alpha0 lamV μJ u) = 0 ∧ OptionPricingMSARJ.weightedSum (fun (j : Fin K) => ↑(c j)) st'.ψ = st'.W",
       "OptionPricingMSARJ.iet_step_martingale_denom_ne_zero": "∀ {K : ℕ} (c lam : Fin K → ℝ) (lamV ρ ν κ : ℂ) {μJ : ℂ} (dt : ℝ),\n  1 + μJ ≠ 0 →\n    0 < (1 - ↑(OptionPricingMSARJ.ietGamma c lam dt) * (ρ * ν - κ)).re →\n      have g := ↑(OptionPricingMSARJ.ietGamma c lam dt);\n      have qLin := 1 - g * OptionPricingMSARJ.alpha1 ρ ν κ (-Complex.I);\n      have cRhs := g * OptionPricingMSARJ.alpha0 lamV μJ (-Complex.I);\n      qLin + OptionPricingMSARJ.principalSqrtPosRe (qLin ^ 2 - 4 * (g * OptionPricingMSARJ.alpha2 ν) * cRhs) ≠ 0",
       "OptionPricingMSARJ.iet_run_preserves_martingale": "∀ {K : ℕ} (c lam : Fin K → ℝ) (vBase lamV ρ ν κ θ : ℂ) {μJ : ℂ}, 1 + μJ ≠ 0 → ∀ (dt : ℕ → ℝ) (n : ℕ), OptionPricingMSARJ.ietRun c lam vBase lamV μJ ρ ν κ θ (-Complex.I) dt n = OptionPricingMSARJ.ietZeroState K ∧ Complex.exp (OptionPricingMSARJ.ietRun c lam vBase lamV μJ ρ ν κ θ (-Complex.I) dt n).φ = 1",
@@ -2990,6 +3059,8 @@
       "OptionPricingMSARJ.riccati_normalization_zero": "777d1131bebddf1a5de4017b272eb3b3874504d1bdd2aadc3c4e9235513897ce",
       "OptionPricingMSARJ.cirFastD_neg_I": "bb5793493e5fdd42aaed8cf209ec60d76325681e3b9995a147b390cf5cc82544",
       "OptionPricingMSARJ.ietGamma_pos": "a73d181d068f17ab10ed8fc49e020c4dc856f7feca482ce4815a6c7a5f1f19cb",
+      "OptionPricingMSARJ.iet_step_guard_strip_and_martingale_denom": "7fececee6da4dada187d6ed3a0afdf48af7a308dd9ffaf5c5ae9c25c543b46b7",
+      "OptionPricingMSARJ.volterraInputG0_admissible_of_factor_guards": "aeed349d62819025d7297fc6caaf439c04464a3ec0bcc174cbc939623e6bb629",
       "OptionPricingMSARJ.ietStep_satisfies_quadratic": "2f354d1098687c976d1b8c14bf9c4f477657cffe05b6392cc730ddf0cfff8006",
       "OptionPricingMSARJ.iet_step_martingale_denom_ne_zero": "6278594bdc1d46b3fe8b7a495928077c477804a84bcf8977ec28e8d87153ce19",
       "OptionPricingMSARJ.iet_run_preserves_martingale": "a279c2cb44c9b5e151ac79e8cb8df429d6296862885478faa141891d640709f9",
@@ -3057,6 +3128,8 @@
       "OptionPricingMSARJ.riccati_normalization_zero": 11,
       "OptionPricingMSARJ.cirFastD_neg_I": 8,
       "OptionPricingMSARJ.ietGamma_pos": 8,
+      "OptionPricingMSARJ.iet_step_guard_strip_and_martingale_denom": 15,
+      "OptionPricingMSARJ.volterraInputG0_admissible_of_factor_guards": 10,
       "OptionPricingMSARJ.ietStep_satisfies_quadratic": 14,
       "OptionPricingMSARJ.iet_step_martingale_denom_ne_zero": 11,
       "OptionPricingMSARJ.iet_run_preserves_martingale": 13,
@@ -3124,6 +3197,8 @@
       "OptionPricingMSARJ.riccati_normalization_zero": "∃ (K : ℕ) (c : Fin K → ℂ) (lam : Fin K → ℂ) (vBase : ℂ) (lamV : ℂ) (μJ : ℂ) (ρ : ℂ) (ν : ℂ) (κ : ℂ) (θ : ℂ) (γFast : ℂ), True",
       "OptionPricingMSARJ.cirFastD_neg_I": "∃ (lamV : ℂ) (ρ : ℂ) (ν : ℂ) (γFast : ℂ) (τ : ℂ) (μJ : ℂ) (_ : 1 + μJ ≠ 0) (_ : 0 < (γFast - ρ * ν).re), True",
       "OptionPricingMSARJ.ietGamma_pos": "∃ (K : ℕ) (_ : 1 ≤ K) (c : Fin K → ℝ) (lam : Fin K → ℝ) (dt : ℝ) (_ : ∀ (j : Fin K), 0 < c j) (_ : ∀ (j : Fin K), 0 ≤ lam j) (_ : 0 < dt), True",
+      "OptionPricingMSARJ.iet_step_guard_strip_and_martingale_denom": "∃ (K : ℕ) (c : Fin K → ℝ) (lam : Fin K → ℝ) (ρ : ℝ) (ν : ℝ) (κ : ℝ) (dt : ℝ) (lamV : ℂ) (μJ : ℂ) (_ : ∀ (j : Fin K), 0 ≤ c j) (_ : ∀ (j : Fin K), 0 ≤ lam j) (_ : 0 ≤ dt) (_ : 0 ≤ κ) (_ : (dt / 2 * ∑ j : Fin K, c j) * (ρ * ν - κ) < 1) (_ : 1 + μJ ≠ 0), True",
+      "OptionPricingMSARJ.volterraInputG0_admissible_of_factor_guards": "∃ (K : ℕ) (vBase : ℝ) (κ : ℝ) (θ : ℝ) (c : Fin K → ℝ) (lam : Fin K → ℝ) (Y0 : Fin K → ℝ) (_ : ∀ (j : Fin K), 0 ≤ c j) (_ : 0 ≤ vBase + ∑ j : Fin K, c j * Y0 j) (_ : ∀ (j : Fin K), lam j * Y0 j ≤ κ * θ), True",
       "OptionPricingMSARJ.ietStep_satisfies_quadratic": "∃ (K : ℕ) (c : Fin K → ℝ) (lam : Fin K → ℝ) (vBase : ℂ) (lamV : ℂ) (μJ : ℂ) (ρ : ℂ) (ν : ℂ) (κ : ℂ) (θ : ℂ) (u : ℂ) (dt : ℝ) (st : OptionPricingMSARJ.IETState K) (_ : 1 - ↑(OptionPricingMSARJ.ietGamma c lam dt) * OptionPricingMSARJ.alpha1 ρ ν κ u + OptionPricingMSARJ.principalSqrtPosRe ((1 - ↑(OptionPricingMSARJ.ietGamma c lam dt) * OptionPricingMSARJ.alpha1 ρ ν κ u) ^ 2 - 4 * (↑(OptionPricingMSARJ.ietGamma c lam dt) * OptionPricingMSARJ.alpha2 ν) * (∑ j : Fin K, ↑(c j) * ↑(Real.exp (-lam j * dt)) * st.ψ j + (∑ j : Fin K, ↑(c j) * ↑(OptionPricingMSARJ.ietW1 dt (lam j))) * st.A + ↑(OptionPricingMSARJ.ietGamma c lam dt) * OptionPricingMSARJ.alpha0 lamV μJ u)) ≠ 0), True",
       "OptionPricingMSARJ.iet_step_martingale_denom_ne_zero": "∃ (K : ℕ) (c : Fin K → ℝ) (lam : Fin K → ℝ) (lamV : ℂ) (ρ : ℂ) (ν : ℂ) (κ : ℂ) (μJ : ℂ) (dt : ℝ) (_ : 1 + μJ ≠ 0) (_ : 0 < (1 - ↑(OptionPricingMSARJ.ietGamma c lam dt) * (ρ * ν - κ)).re), True",
       "OptionPricingMSARJ.iet_run_preserves_martingale": "∃ (K : ℕ) (c : Fin K → ℝ) (lam : Fin K → ℝ) (vBase : ℂ) (lamV : ℂ) (ρ : ℂ) (ν : ℂ) (κ : ℂ) (θ : ℂ) (μJ : ℂ) (_ : 1 + μJ ≠ 0) (dt : ℕ → ℝ) (n : ℕ), True",
@@ -3234,6 +3309,9 @@
       ],
       "OptionPricingMSARJ.iet_run_preserves_martingale": [
         "OptionPricingMSARJ.Sanity.iet_run_preserves_martingale_nonvacuous"
+      ],
+      "OptionPricingMSARJ.iet_step_guard_strip_and_martingale_denom": [
+        "OptionPricingMSARJ.Sanity.iet_step_guard_strip_and_martingale_denom_nonvacuous"
       ],
       "OptionPricingMSARJ.iet_step_martingale_denom_ne_zero": [
         "OptionPricingMSARJ.Sanity.iet_step_martingale_denom_ne_zero_nonvacuous"
@@ -3382,6 +3460,9 @@
       "OptionPricingMSARJ.varShare_mem_Icc": [
         "OptionPricingMSARJ.Sanity.varShare_mem_Icc_nonvacuous"
       ],
+      "OptionPricingMSARJ.volterraInputG0_admissible_of_factor_guards": [
+        "OptionPricingMSARJ.Sanity.volterraInputG0_admissible_of_factor_guards_nonvacuous"
+      ],
       "OptionPricingMSARJ.y_basis_ito_drift_zero": [
         "OptionPricingMSARJ.Sanity.y_basis_ito_drift_zero_nonvacuous"
       ],
@@ -3419,11 +3500,12 @@
       "OptionPricingMSARJ.ietGamma",
       "OptionPricingMSARJ.ietW2",
       "OptionPricingMSARJ.phi2",
+      "OptionPricingMSARJ.volterraInputG0",
+      "OptionPricingMSARJ.phi1",
       "OptionPricingMSARJ.IETState",
       "OptionPricingMSARJ.IETState.mk",
       "OptionPricingMSARJ.ietStep",
       "OptionPricingMSARJ.ietW1",
-      "OptionPricingMSARJ.phi1",
       "OptionPricingMSARJ.ietZeroState",
       "OptionPricingMSARJ.ietRun",
       "OptionPricingMSARJ.ietInitState",
@@ -3485,10 +3567,11 @@
       "OptionPricingMSARJ.ietGamma",
       "OptionPricingMSARJ.ietW2",
       "OptionPricingMSARJ.phi2",
+      "OptionPricingMSARJ.volterraInputG0",
+      "OptionPricingMSARJ.phi1",
       "OptionPricingMSARJ.IETState",
       "OptionPricingMSARJ.ietStep",
       "OptionPricingMSARJ.ietW1",
-      "OptionPricingMSARJ.phi1",
       "OptionPricingMSARJ.ietZeroState",
       "OptionPricingMSARJ.ietRun",
       "OptionPricingMSARJ.ietInitState",
@@ -3777,6 +3860,17 @@
         "details": [
           "HDiv.hDiv",
           "HDiv.hDiv at Complex",
+          "HDiv.hDiv at Real"
+        ],
+        "source": "kernel"
+      },
+      {
+        "file": "Challenge",
+        "line": null,
+        "kind": "division_operator",
+        "declaration": "OptionPricingMSARJ.iet_step_guard_strip_and_martingale_denom",
+        "details": [
+          "HDiv.hDiv",
           "HDiv.hDiv at Real"
         ],
         "source": "kernel"
@@ -4840,6 +4934,18 @@
         "constants": [],
         "name": "OptionPricingMSARJ.Sanity.heston_riccati_exact_limit_via_rate_nonvacuous",
         "statement": "∃ (_μJ : ℂ) (_ρ : ℂ) (_ν : ℂ) (_κ : ℂ) (_u : ℂ) (_D : ℂ), True"
+      },
+      {
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "bad_axioms": [],
+        "class": "affirmative",
+        "constants": [],
+        "name": "OptionPricingMSARJ.Sanity.volterraInputG0_admissible_of_factor_guards_nonvacuous",
+        "statement": "∃ (K : ℕ) (vBase : ℝ) (κ : ℝ) (θ : ℝ) (c : Fin K → ℝ) (lam : Fin K → ℝ) (Y0 : Fin K → ℝ) (_ : ∀ (j : Fin K), 0 ≤ c j) (_ : 0 ≤ vBase + ∑ j : Fin K, c j * Y0 j) (_ : ∀ (j : Fin K), lam j * Y0 j ≤ κ * θ), True"
       },
       {
         "axioms": [
@@ -6034,6 +6140,18 @@
         "bad_axioms": [],
         "class": "affirmative",
         "constants": [],
+        "name": "OptionPricingMSARJ.Sanity.iet_step_guard_strip_and_martingale_denom_nonvacuous",
+        "statement": "∃ (K : ℕ) (c : Fin K → ℝ) (lam : Fin K → ℝ) (ρ : ℝ) (ν : ℝ) (κ : ℝ) (dt : ℝ) (_lamV : ℂ) (μJ : ℂ) (_ : ∀ (j : Fin K), 0 ≤ c j) (_ : ∀ (j : Fin K), 0 ≤ lam j) (_ : 0 ≤ dt) (_ : 0 ≤ κ) (_ : (dt / 2 * ∑ j : Fin K, c j) * (ρ * ν - κ) < 1) (_ : 1 + μJ ≠ 0), True"
+      },
+      {
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "bad_axioms": [],
+        "class": "affirmative",
+        "constants": [],
         "name": "OptionPricingMSARJ.Sanity.ssviTotalVar_hasDerivAt_nonvacuous",
         "statement": "∃ (_k : ℝ) (_θ : ℝ) (_φ : ℝ) (ρ : ℝ) (_ : |ρ| < 1), True"
       },
@@ -6128,6 +6246,34 @@
         ],
         "name": "OptionPricingMSARJ.Sanity.mvDeltaRaw_aff",
         "statement": "OptionPricingMSARJ.mvDeltaRaw 2 1 1 3 0 0 0 0 0 0 0 = 3"
+      },
+      {
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "bad_axioms": [],
+        "class": "affirmative",
+        "constants": [
+          "OptionPricingMSARJ.volterraInputG0"
+        ],
+        "name": "OptionPricingMSARJ.Sanity.volterraInputG0_aff",
+        "statement": "OptionPricingMSARJ.volterraInputG0 (1 / 4) 1 (1 / 4) (fun (x : Fin 1) => 1) (fun (x : Fin 1) => 1) (fun (x : Fin 1) => 0) 0 = 1 / 4"
+      },
+      {
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "bad_axioms": [],
+        "class": "negative",
+        "constants": [
+          "OptionPricingMSARJ.volterraInputG0"
+        ],
+        "name": "OptionPricingMSARJ.Sanity.volterraInputG0_neg",
+        "statement": "OptionPricingMSARJ.volterraInputG0 (1 / 4) 1 (1 / 4) (fun (x : Fin 1) => 1) (fun (x : Fin 1) => 1) (fun (x : Fin 1) => 0) 0 ≠ 0"
       },
       {
         "axioms": [
@@ -6985,6 +7131,7 @@
         "OptionPricingMSARJ.Sanity.ssviTotalVar_aff",
         "OptionPricingMSARJ.Sanity.varShare_aff",
         "OptionPricingMSARJ.Sanity.vegaRoughSum_aff",
+        "OptionPricingMSARJ.Sanity.volterraInputG0_aff",
         "OptionPricingMSARJ.Sanity.weightedSum_aff"
       ],
       "negative": [
@@ -7050,8 +7197,10 @@
         "OptionPricingMSARJ.Sanity.ssviTotalVar_neg",
         "OptionPricingMSARJ.Sanity.varShare_neg",
         "OptionPricingMSARJ.Sanity.vegaRoughSum_neg",
+        "OptionPricingMSARJ.Sanity.volterraInputG0_neg",
         "OptionPricingMSARJ.Sanity.weightedSum_neg"
       ]
     }
-  }
+  },
+  "axioms_out": "OptionPricingMSARJ/axioms.out"
 }

@@ -10,7 +10,7 @@ public import OptionPricingMSARJ
 /-!
 # Kernel Type and Axiom Verification Audit for `OptionPricingMSARJ`
 
-Verifies via `#check` and `#print axioms` that all `226` explicitly listed declarations
+Verifies via `#check` and `#print axioms` that all `232` explicitly listed declarations
 (explicitly authored structures, definitions, and theorems across `Defs`, `Basic`, `KernelLift`,
 `RiccatiMartingale`, `MinVarianceDelta`, and `StaticNoArbitrage`; compiler-generated structure
 projections such as `IETState.A`, `IETState.W`, `IETState.φ`, and `IETState.ψ` are not separately
@@ -19,7 +19,7 @@ queried here) compile cleanly and depend ONLY on Lean 4's three standard axioms 
 or any custom axiom.
 -/
 
--- 1. Foundational Real/Complex Helpers & Grid Specifications (`Basic.lean`, 28 declarations)
+-- 1. Foundational Real/Complex Helpers & Grid Specifications (`Basic.lean`, 30 declarations)
 #check @OptionPricingMSARJ.exp_neg_lt_one
 #check @OptionPricingMSARJ.exp_neg_le_one
 #check @OptionPricingMSARJ.one_sub_exp_neg_pos
@@ -38,6 +38,8 @@ or any custom axiom.
 #check @OptionPricingMSARJ.phi2_lt_phi1
 #check @OptionPricingMSARJ.phi1_sub_phi2_lt_phi2
 #check @OptionPricingMSARJ.phi1_sub_phi2_le_phi2
+#check @OptionPricingMSARJ.phi2_le_half
+#check @OptionPricingMSARJ.mul_phi1_hasDerivAt
 #check @OptionPricingMSARJ.principalSqrtPosRe
 #check @OptionPricingMSARJ.principalSqrtPosRe_re_nonneg
 #check @OptionPricingMSARJ.principalSqrtPosRe_sq
@@ -67,6 +69,8 @@ or any custom axiom.
 #print axioms OptionPricingMSARJ.phi2_lt_phi1
 #print axioms OptionPricingMSARJ.phi1_sub_phi2_lt_phi2
 #print axioms OptionPricingMSARJ.phi1_sub_phi2_le_phi2
+#print axioms OptionPricingMSARJ.phi2_le_half
+#print axioms OptionPricingMSARJ.mul_phi1_hasDerivAt
 #print axioms OptionPricingMSARJ.principalSqrtPosRe
 #print axioms OptionPricingMSARJ.principalSqrtPosRe_re_nonneg
 #print axioms OptionPricingMSARJ.principalSqrtPosRe_sq
@@ -171,7 +175,7 @@ or any custom axiom.
 #print axioms OptionPricingMSARJ.kernel_lift_l1_three_way_split
 #print axioms OptionPricingMSARJ.kernel_lift_l1_three_way_closed_head
 
--- 3. Theorem 1.2: Standardized Y-Basis Riccati ODE, Martingale Conservation, Nested Limits, & A-Stability (`RiccatiMartingale.lean`, 64 declarations)
+-- 3. Theorem 1.2: Standardized Y-Basis Riccati ODE, Martingale Conservation, Nested Limits, & A-Stability (`RiccatiMartingale.lean`, 68 declarations)
 #check @OptionPricingMSARJ.kappaDown
 #check @OptionPricingMSARJ.psiJumpDown
 #check @OptionPricingMSARJ.kappaUp
@@ -216,6 +220,10 @@ or any custom axiom.
 #check @OptionPricingMSARJ.ietW2_pos
 #check @OptionPricingMSARJ.ietW1_pos
 #check @OptionPricingMSARJ.ietGamma_pos
+#check @OptionPricingMSARJ.ietGamma_le_half_sum
+#check @OptionPricingMSARJ.iet_step_guard_strip_and_martingale_denom
+#check @OptionPricingMSARJ.volterraInputG0
+#check @OptionPricingMSARJ.volterraInputG0_admissible_of_factor_guards
 #check @OptionPricingMSARJ.IETState
 #check @OptionPricingMSARJ.ietZeroState
 #check @OptionPricingMSARJ.ietInitState
@@ -281,6 +289,10 @@ or any custom axiom.
 #print axioms OptionPricingMSARJ.ietW2_pos
 #print axioms OptionPricingMSARJ.ietW1_pos
 #print axioms OptionPricingMSARJ.ietGamma_pos
+#print axioms OptionPricingMSARJ.ietGamma_le_half_sum
+#print axioms OptionPricingMSARJ.iet_step_guard_strip_and_martingale_denom
+#print axioms OptionPricingMSARJ.volterraInputG0
+#print axioms OptionPricingMSARJ.volterraInputG0_admissible_of_factor_guards
 #print axioms OptionPricingMSARJ.IETState
 #print axioms OptionPricingMSARJ.ietZeroState
 #print axioms OptionPricingMSARJ.ietInitState

@@ -2,7 +2,8 @@
   "schema_version": 2,
   "target": "OptionPricingMSARJ",
   "spec_module": "Challenge",
-  "sources_sha256": "c491cbb1bf71b51275341cb4d158cd8da8e818d0f136f339a4d540873e0581e7",
+  "sources_sha256": "06d2beb45c5efdbb2a5ce835c79c314b9ea5dc03e2214f52aa653d6e0326dfad",
+  "scope": "Draft 4 covers 9 of 14 main claims and 67 of 74 tracked atomic statements in Lean. The seven external claims comprise two stochastic or control results and five computational or empirical certificates. The package contains 64 specification definitions and structures, 232 declarations in the axiom transcript, and 195 sanity theorems. Generated and checked by AI systems. No human mathematician has yet refereed the proof.",
   "external_hypotheses": [],
   "claims": [
     {
@@ -161,8 +162,8 @@
     },
     {
       "claim_id": "C15",
-      "is_main": true,
-      "role": "main",
+      "is_main": false,
+      "role": "compound_core",
       "informal_statement": "For every `K : ℕ` and all `s0, h, H, ε, t₀ : ℝ` with `0 < h`, `0 < H`, `H < 1 / 2`, `0 ≤ ε`, `ε ≤ t₀`, and `t₀ ≤ 1`, `∫ t in (0 : ℝ)..1, |kernelLift K s0 h H t - exactKernel H t| ≤ ε ^ (1 - betaOfH H) / Real.Gamma (2 - betaOfH H) + ε * (∑ j : Fin K, liftWeight s0 h H j.1) + (∫ t in ε..t₀, |kernelLift K s0 h H t - exactKernel H t|) + (∫ t in t₀..1, |kernelLift K s0 h H t - exactKernel H t|)`.",
       "lean_theorem": "OptionPricingMSARJ.kernel_lift_l1_three_way_closed_head",
       "lean_statement_sha256": "4791b49be9fb692702bed4c9e9574d78d076b3c292b037279e4f2f00ae0c2864",
@@ -216,8 +217,8 @@
     },
     {
       "claim_id": "C20",
-      "is_main": true,
-      "role": "main",
+      "is_main": false,
+      "role": "compound_core",
       "informal_statement": "For every `K : ℕ`, all `c, lam : Fin K → ℂ`, and all `vBase, lamV, ρ, ν, κ, θ, γFast, μJ : ℂ` with `1 + μJ ≠ 0`, at `u = -Complex.I` and zero state we have `riccatiF lamV μJ ρ ν κ (-Complex.I) 0 = 0`, `∀ j : Fin K, riccatiRHS_rough c lam lamV μJ ρ ν κ (-Complex.I) 0 j = 0`, `riccatiRHS_fast lamV μJ ρ ν γFast (-Complex.I) 0 = 0`, and `riccatiRHS_phi c vBase lamV μJ ρ ν κ θ (-Complex.I) 0 = 0`.",
       "lean_theorem": "OptionPricingMSARJ.riccati_martingale_fixed_point",
       "lean_statement_sha256": "cabea6049e4bf83c0bdd4d6864d2d07906dce3003680d98845c3e4e52d9016f6",
@@ -370,9 +371,9 @@
     },
     {
       "claim_id": "C34",
-      "is_main": true,
-      "role": "main",
-      "informal_statement": "For all `F, V, CF, vegaRough, vegaFast, ρ, ν, lamV, EjC, Ej2 : ℝ` with `F ≠ 0`, `V ≠ 0`, and `1 + lamV * Ej2 ≠ 0`, `mvDeltaRaw F V 0 CF vegaRough vegaFast ρ ν lamV EjC Ej2 = mvDeltaRough F CF vegaRough ρ ν lamV EjC Ej2`.",
+      "is_main": false,
+      "role": "compound_core",
+      "informal_statement": "For all `F, V, CF, vegaRough, vegaFast, ρ, ν, lamV, EjC, Ej2 : ℝ` with `F ≠ 0`, `V ≠ 0`, and `1 + lamV * Ej2 ≠ 0`, `mvDeltaRaw F V 0 CF vegaRough vegaFast ρ ν lamV EjC Ej2 = mvDeltaRough F CF vegaRough ρ ν lamV EjC Ej2` (the `V_fast = 0` specialization of `mv_delta_two_scale_convex_combination`, holding scalar inputs fixed; stochastic Q-GKW identification is external).",
       "lean_theorem": "OptionPricingMSARJ.mv_delta_single_scale_vt_independent",
       "lean_statement_sha256": "946c187e6031afcbd78bc6bbb749839ff248b6fc5c799637e1f6cd0d865f6851",
       "nonvacuous_witness": "OptionPricingMSARJ.Sanity.mv_delta_single_scale_vt_independent_nonvacuous",
@@ -721,8 +722,30 @@
       "counts_as_lean": true
     },
     {
+      "claim_id": "C66",
+      "is_main": false,
+      "role": "compound_core",
+      "informal_statement": "For every `K : ℕ`, all `vBase, κ, θ : ℝ`, and all `c, lam, Y0 : Fin K → ℝ` with `∀ j, 0 ≤ c j`, `0 ≤ vBase + ∑ j : Fin K, c j * Y0 j`, and `∀ j, lam j * Y0 j ≤ κ * θ`: (1) `volterraInputG0 vBase κ θ c lam Y0 0 = vBase + ∑ j : Fin K, c j * Y0 j`; (2) for every `t : ℝ`, `HasDerivAt (volterraInputG0 vBase κ θ c lam Y0) (∑ j : Fin K, c j * Real.exp (-(lam j) * t) * (κ * θ - lam j * Y0 j)) t`; (3) `Monotone (volterraInputG0 vBase κ θ c lam Y0)`; and (4) `∀ t : ℝ, 0 ≤ t → 0 ≤ volterraInputG0 vBase κ θ c lam Y0 t`.",
+      "lean_theorem": "OptionPricingMSARJ.volterraInputG0_admissible_of_factor_guards",
+      "lean_statement_sha256": "aeed349d62819025d7297fc6caaf439c04464a3ec0bcc174cbc939623e6bb629",
+      "nonvacuous_witness": "OptionPricingMSARJ.Sanity.volterraInputG0_admissible_of_factor_guards_nonvacuous",
+      "fidelity": "exact",
+      "counts_as_lean": true
+    },
+    {
+      "claim_id": "C67",
+      "is_main": false,
+      "role": "compound_core",
+      "informal_statement": "For every `K : ℕ`, all `c, lam : Fin K → ℝ`, `ρ, ν, κ, dt : ℝ`, and `lamV, μJ : ℂ` with `∀ j, 0 ≤ c j`, `∀ j, 0 ≤ lam j`, `0 ≤ dt`, `0 ≤ κ`, `(dt / 2) * (∑ j : Fin K, c j) * (ρ * ν - κ) < 1`, and `1 + μJ ≠ 0`: (1) `∀ z : ℝ, 0 ≤ z → phi2 z ≤ 1 / 2`; (2) `ietGamma c lam dt ≤ (dt / 2) * ∑ j : Fin K, c j`; (3) for every `u : ℂ` with `-1 ≤ u.im` and `u.im ≤ 0`, `0 < (1 - (ietGamma c lam dt : ℂ) * alpha1 (ρ : ℂ) (ν : ℂ) (κ : ℂ) u).re`; and (4) at `u = -Complex.I`, the Citardauq denominator `qLin + principalSqrtPosRe (qLin ^ 2 - 4 * (g * alpha2 (ν : ℂ)) * cRhs) ≠ 0`.",
+      "lean_theorem": "OptionPricingMSARJ.iet_step_guard_strip_and_martingale_denom",
+      "lean_statement_sha256": "7fececee6da4dada187d6ed3a0afdf48af7a308dd9ffaf5c5ae9c25c543b46b7",
+      "nonvacuous_witness": "OptionPricingMSARJ.Sanity.iet_step_guard_strip_and_martingale_denom_nonvacuous",
+      "fidelity": "exact",
+      "counts_as_lean": true
+    },
+    {
       "claim_id": "E1",
-      "is_main": true,
+      "is_main": false,
       "role": "outside_lean_barrier",
       "informal_statement": "Weak/strong existence and non-negativity ($V_t^{\\mathrm{rough}} \\ge 0, V_t^{\\mathrm{fast}} \\ge 0$ a.s.) of the $K$-dimensional lifted Volterra + CIR jump-diffusion SDE system (Abi Jaber & El Euch 2019, Theorem 3.1; Cox–Ingersoll–Ross 1985), semimartingale Itô–Feynman–Kac and global Riccati non-explosion / true-martingale integrability (Duffie–Pan–Singleton 2000), and the risk-neutral $Q$-GKW quadratic-projection minimum-variance hedge derivation (Schweizer 1995; coinciding with the physical $P$-Föllmer–Schweizer locally risk-minimizing hedge when $Q$ is Schweizer's minimal martingale measure (MMM) under Schweizer's structure and square-integrability conditions and either paths are continuous or the jump compensator is preserved across $P \\to Q$; under general pricing measures tilting unspanned Brownian risk or jump intensity, or when a measure change alters the jump law, the two projections can differ) require stochastic integration against Brownian motions and state-dependent Cox Poisson random measures absent from Mathlib `v4.35.0` (documented in the repository barrier notes).",
       "lean_theorem": "",
@@ -733,25 +756,25 @@
     },
     {
       "claim_id": "E2",
-      "is_main": true,
+      "is_main": false,
       "role": "outside_lean_barrier",
-      "informal_statement": "While `C54`–`C57` (Companion paper Lemmas 3.38–3.41) prove exact non-negativity, unit-rescaling invariance, band containment, and fixed-point no-trade characterization of `MV-NTB`, the asymptotic $\\kappa_{\\mathrm{tc}}^{1/3}$ optimality of the cube-root no-trade-band width as proportional transaction cost $\\kappa_{\\mathrm{tc}} \\to 0^+$ (Whalley & Wilmott 1997; Zakamouline 2006; Kallsen & Muhle-Karbe 2015) relies on singular stochastic control and free-boundary HJB PDE asymptotics absent from Mathlib `v4.35.0` (documented in the repository barrier notes).",
+      "informal_statement": "While `C54`–`C57` (Companion paper Lemmas 3.39–3.42) prove exact non-negativity, unit-rescaling invariance, band containment, and fixed-point no-trade characterization of `MV-NTB`, the asymptotic $\\kappa_{\\mathrm{tc}}^{1/3}$ optimality of the cube-root no-trade-band width as proportional transaction cost $\\kappa_{\\mathrm{tc}} \\to 0^+$ (Whalley & Wilmott 1997; Zakamouline 2006; Kallsen & Muhle-Karbe 2015) relies on singular stochastic control and free-boundary HJB PDE asymptotics absent from Mathlib `v4.35.0` (documented in the repository barrier notes).",
       "lean_theorem": "",
       "fidelity": "unformalized",
       "counts_as_lean": false,
       "outside_lean_class": "external_literature_not_in_mathlib",
-      "outside_lean_barrier": "Proposition 3.42 invokes singular stochastic control and free-boundary HJB asymptotics for the optimal cube-root band as proportional transaction cost tends to zero. Mathlib v4.35.0 lacks this theory. C54–C57 (Lemmas 3.38–3.41) establish non-negativity, unit-rescaling invariance, band containment and the no-trade fixed-point characterization."
+      "outside_lean_barrier": "Companion paper Proposition 3.43 invokes singular stochastic control and free-boundary HJB asymptotics for the optimal cube-root band as proportional transaction cost tends to zero. Mathlib v4.35.0 lacks this theory. C54–C57 (Lemmas 3.39–3.42) establish non-negativity, unit-rescaling invariance, band containment and the no-trade fixed-point characterization."
     },
     {
       "claim_id": "E3",
       "is_main": true,
       "role": "outside_lean_barrier",
-      "informal_statement": "Certifying the concrete numerical constants on $(H, t) \\in [0.05, 0.45] \\times [1/365, 1]$ via exact dyadic `Fraction` outward rounding of `mpmath.iv` arbitrary-precision interval endpoints (zero ad-hoc padding) requires outward-rounded arbitrary-precision interval evaluation of $\\Gamma$, digamma $\\psi$, and trigamma $\\psi_1$ across bivariate mean-value-theorem boxes: $K = 3$ over `224` (`8 x 28`) boxes at $(s_0, h) = (-1/5, 51/20)$ (relative $L^\\infty \\le 9.429\\%$, $L^1([0, 1]) \\le 0.110554$), $K = 4$ over `224` (`8 x 28`) boxes at $(s_0, h) = (-13/10, 11/5)$ (relative $L^\\infty \\le 6.869\\%$, $L^1([0, 1]) \\le 0.094762$), and $K = 5$ over `832` (`16 x 52`) boxes at $(s_0, h) = (-6/5, 7/4)$ (relative $L^\\infty \\le 1.866\\%$, $L^1([0, 1]) \\le 0.039371$). Separately, the reported ATM skew scaling ($T^{-0.3873}$ on $[1\\text{d}, 1\\text{y}]$) comes from an 8-maturity COS pricing and OLS log-log fit rather than the bivariate interval-arithmetic proof. Both computations remain absent from Mathlib `v4.35.0` and are audited via reported external Python computations (not included in this standalone package) (documented in the repository barrier notes).",
+      "informal_statement": "Built on the bilateral-Laplace exponential-sum quadrature of Beylkin & Monzón (2010) and one-node moment compression of McLean (2016/2018, §§2–3, Eq. (20)), certifying the concrete numerical constants on $(H, t) \\in [0.05, 0.45] \\times [1/365, 1]$ via exact dyadic `Fraction` outward rounding of `mpmath.iv` arbitrary-precision interval endpoints (zero ad-hoc padding) requires outward-rounded arbitrary-precision interval evaluation of $\\Gamma$, digamma $\\psi$, and trigamma $\\psi_1$ across bivariate mean-value-theorem boxes: $K = 3$ over `224` (`8 x 28`) boxes at $(s_0, h) = (-1/5, 51/20)$ (relative $L^\\infty \\le 9.429\\%$, $L^1([0, 1]) \\le 0.110554$), $K = 4$ over `224` (`8 x 28`) boxes at $(s_0, h) = (-13/10, 11/5)$ (relative $L^\\infty \\le 6.869\\%$, $L^1([0, 1]) \\le 0.094762$), and $K = 5$ over `832` (`16 x 52`) boxes at $(s_0, h) = (-6/5, 7/4)$ (relative $L^\\infty \\le 1.866\\%$, $L^1([0, 1]) \\le 0.039371$ box-width / $\\le 0.035560$ exact-strip). Separately, the reported ATM skew scaling ($T^{-0.3873}$ on $[1\\text{d}, 1\\text{y}]$) comes from an 8-maturity COS pricing and OLS log-log fit rather than the bivariate interval-arithmetic proof. Both computations remain absent from Mathlib `v4.35.0` and are audited via reported external Python computations (not included in this standalone package) (documented in the repository barrier notes).",
       "lean_theorem": "",
       "fidelity": "unformalized",
       "counts_as_lean": false,
       "outside_lean_class": "external_compute_scale",
-      "outside_lean_barrier": "Proposition 3.16 needs certified interval evaluations of Gamma, digamma and trigamma beyond Mathlib v4.35.0. On (H, t) ∈ [0.05, 0.45] × [1/365, 1], the kernel certificate uses exact dyadic Fraction outward rounding of mpmath.iv arbitrary-precision interval endpoints with zero ad-hoc padding. For K = 3, 224 bivariate mean-value-theorem boxes (8 x 28) at (s_0, h) = (-1/5, 51/20) give relative L∞ ≤ 9.429% and L¹([0, 1]) ≤ 0.110554. For K = 4, 224 boxes (8 x 28) at (s_0, h) = (-13/10, 11/5) give relative L∞ ≤ 6.869% and L¹([0, 1]) ≤ 0.094762. For K = 5, 832 boxes (16 x 52) at (s_0, h) = (-6/5, 7/4) give relative L∞ ≤ 1.866% and L¹([0, 1]) ≤ 0.039371. A separate computation uses COS pricing at eight maturities on [1d, 1y] and an OLS log-log fit to obtain the reported ATM skew scaling T^{-0.3873}."
+      "outside_lean_barrier": "Companion paper Proposition 3.16 needs certified interval evaluations of Gamma, digamma and trigamma beyond Mathlib v4.35.0. On (H, t) ∈ [0.05, 0.45] × [1/365, 1], the kernel certificate uses exact dyadic Fraction outward rounding of mpmath.iv arbitrary-precision interval endpoints with zero ad-hoc padding. For K = 3, 224 bivariate mean-value-theorem boxes (8 x 28) at (s_0, h) = (-1/5, 51/20) give relative L∞ ≤ 9.429% and L¹([0, 1]) ≤ 0.110554. For K = 4, 224 boxes (8 x 28) at (s_0, h) = (-13/10, 11/5) give relative L∞ ≤ 6.869% and L¹([0, 1]) ≤ 0.094762. For K = 5, 832 boxes (16 x 52) at (s_0, h) = (-6/5, 7/4) give relative L∞ ≤ 1.866% and L¹([0, 1]) ≤ 0.039371. A separate computation uses COS pricing at eight maturities on [1d, 1y] and an OLS log-log fit to obtain the reported ATM skew scaling T^{-0.3873}."
     },
     {
       "claim_id": "E4",
@@ -762,7 +785,7 @@
       "fidelity": "unformalized",
       "counts_as_lean": false,
       "outside_lean_class": "external_compute_scale",
-      "outside_lean_barrier": "Checking zero violations at 132 synthetic and 492/369 market grid points requires the evaluated raw COS surfaces and the floating-point grid audit. C58–C59 establish the abstract static laws."
+      "outside_lean_barrier": "Companion paper Proposition 3.25. Checking zero violations at 132 synthetic and 492/369 market grid points requires the evaluated raw COS surfaces and the floating-point grid audit. C58–C59 establish the abstract static laws."
     },
     {
       "claim_id": "E5",
@@ -773,29 +796,29 @@
       "fidelity": "unformalized",
       "counts_as_lean": false,
       "outside_lean_class": "external_compute_scale",
-      "outside_lean_barrier": "Four-level Romberg Riccati characteristic-function sweeps give Heston 3.75e-15, Bates-VP 3.85e-15, and 1.09e-12 at the smooth K = 5, H -> (1/2)^- boundary, all < 1.1e-12. The separate Black–Scholes–Merton check measures the absolute call-price residual at strikes 75, 90, 100, 110, and 130 with T = 0.5, 192 COS terms, and a single 16-step solve. Its outward-rounded display is 3.38e-14. Both checks use floating-point computation. C30–C33 supply exact model identities."
+      "outside_lean_barrier": "Companion paper Proposition 3.24. Four-level Romberg Riccati characteristic-function sweeps give Heston 3.75e-15, Bates-VP 3.85e-15, and 1.09e-12 at the smooth K = 5, H -> (1/2)^- boundary, all < 1.1e-12. The separate Black–Scholes–Merton check measures the absolute call-price residual at strikes 75, 90, 100, 110, and 130 with T = 0.5, 192 COS terms, and a single 16-step solve. Its outward-rounded display is 3.38e-14. Both checks use floating-point computation. C30–C33 supply exact model identities."
     },
     {
       "claim_id": "E6",
       "is_main": true,
       "role": "outside_lean_barrier",
-      "informal_statement": "While `C65` (`cosSumPrice_single_solve_accumulators`, Companion paper Lemma 3.37) proves the exact finite COS-sum differentiation identity for the single-solve rough and fast factor-vega accumulators in pure-kernel Lean 4, the numerical `8`-pt vs. `32`-pt Gauss–Laguerre finite-difference cross-checks of MV deltas and factor vegas (`<= 4.73e-6` delta discrepancy across $K = 1$ and $K = 5$ single-scale and two-scale configurations) are deterministic floating-point quadrature verifications reported in external computations (not included in this standalone package) (documented in the repository barrier notes).",
+      "informal_statement": "While `C65` (`cosSumPrice_single_solve_accumulators`, Companion paper Lemma 3.38) proves the exact finite COS-sum differentiation identity for the single-solve rough and fast factor-vega accumulators in pure-kernel Lean 4, the numerical `8`-pt vs. `32`-pt Gauss–Laguerre finite-difference cross-checks of MV deltas and factor vegas (`<= 4.72e-6` live delta discrepancy across $K = 1$ and $K = 5$ single-scale and two-scale configurations) are deterministic floating-point quadrature verifications reported in external computations (not included in this standalone package) (documented in the repository barrier notes).",
       "lean_theorem": "",
       "fidelity": "unformalized",
       "counts_as_lean": false,
       "outside_lean_class": "external_compute_scale",
-      "outside_lean_barrier": "Proposition 3.43 uses 8-point and 32-point Gauss–Laguerre finite-difference checks of MV deltas and factor vegas. The measured delta discrepancy is at most 4.73e-6 across the K = 1 and K = 5 configurations. C65 (Lemma 3.37) establishes the exact finite COS-sum derivatives and rough-factor sum identity."
+      "outside_lean_barrier": "Companion paper Proposition 3.44 uses 8-point and 32-point Gauss–Laguerre finite-difference checks of MV deltas and factor vegas. The measured delta discrepancy is at most 4.72e-6 across the K = 1 and K = 5 configurations. C65 (Lemma 3.38) establishes the exact finite COS-sum derivatives and rough-factor sum identity."
     },
     {
       "claim_id": "E7",
       "is_main": true,
       "role": "outside_lean_barrier",
-      "informal_statement": "Empirical Experiments A–D on the locked `386`-quote, `12`-expiry Deribit BTC option surface (top cross-maturity BIC-form penalized test residual score $n \\log(\\mathrm{MSE}_{\\mathrm{IV}}) + p \\log n = -668.17$, not a formal Gaussian MLE BIC, across `11` models; `1.7503` vol pts CM OOS RMSE), Worlds 1–2 (500-path Monte Carlo hedging stress tests), World 3 (observed 30-day BTC crash replay and constructed mirror path, Oct–Nov 2026), causality perturbation tests, and 20-trial single-core median CPU runtime comparison (`0.7221 ms` vs. `114.01 ms`, `157.9x` median CPU runtime ratio in a distinct-model per-slice cost comparison and `1,197.2x` deterministic op-count ratio vs. `50,000`-path Rough Bergomi MC on a `50`-strike slice) are empirical/numerical computations audited via locked snapshots and reported external Python computations (not included in this standalone package) (documented in the repository barrier notes).",
+      "informal_statement": "Empirical Experiments A–D on the locked `386`-quote, `12`-expiry Deribit BTC option surface (top cross-maturity BIC-form penalized test residual score $n \\log(\\mathrm{MSE}_{\\mathrm{IV}}) + p \\log n = -668.17$, not a formal Gaussian MLE BIC, across `11` models; `1.7503` vol pts CM OOS RMSE; contrasted in §5 against Borvornluck 2026's 20-factor lifted-Heston/Kou SPX pricing benchmark), Worlds 1–2 (500-path Monte Carlo hedging stress tests), World 3 (observed 30-day BTC crash replay and constructed mirror path, Oct–Nov 2026), causality perturbation tests, and 20-trial single-core median CPU runtime comparison (`0.7221 ms` vs. `114.01 ms`, `157.9x` median CPU runtime ratio in a distinct-model per-slice cost comparison and `1,197.2x` deterministic op-count ratio vs. `50,000`-path Rough Bergomi MC on a `50`-strike slice) are empirical/numerical computations audited via locked snapshots and reported external Python computations (not included in this standalone package) (documented in the repository barrier notes; the nonzero-state Volterra input guard and implementable IET pricing-strip step guard are formally proved in Lean 4 as `C66` and `C67`).",
       "lean_theorem": "",
       "fidelity": "unformalized",
       "counts_as_lean": false,
       "outside_lean_class": "external_compute_scale",
-      "outside_lean_barrier": "Proposition 4.1 depends on the locked 386-quote, 12-expiry Deribit BTC option surface, causality perturbation tests and benchmark implementations. Worlds 1–2 use 500-path Monte Carlo hedging stress tests. World 3 uses the observed 30-day BTC crash replay and constructed mirror path, Oct–Nov 2026. The cross-maturity BIC-form penalized test residual score n log(MSE_IV) + p log n = −668.17 ranks first among 11 models and uses held-out residuals without a Gaussian maximum-likelihood fit for that score. The cross-maturity out-of-sample RMSE is 1.7503 volatility points. On a 50-strike slice, 20-trial single-core median CPU times of 0.7221 ms and 114.01 ms give a 157.9x distinct-model per-slice cost ratio against 50,000-path Rough Bergomi MC. The deterministic operation-count ratio is 1,197.2x."
+      "outside_lean_barrier": "Companion paper Proposition 4.1 depends on the locked 386-quote, 12-expiry Deribit BTC option surface, causality perturbation tests and benchmark implementations. Worlds 1–2 use 500-path Monte Carlo hedging stress tests. World 3 uses the observed 30-day BTC crash replay and constructed mirror path, Oct–Nov 2026. The cross-maturity BIC-form penalized test residual score n log(MSE_IV) + p log n = −668.17 ranks first among 11 models and uses held-out residuals without a Gaussian maximum-likelihood fit for that score. The cross-maturity out-of-sample RMSE is 1.7503 volatility points. On a 50-strike slice, 20-trial single-core median CPU times of 0.7221 ms and 114.01 ms give a 157.9x distinct-model per-slice cost ratio against 50,000-path Rough Bergomi MC. The deterministic operation-count ratio is 1,197.2x."
     }
   ],
   "footgun_signoffs": [
@@ -1228,6 +1251,21 @@
       "kind": "nat_truncating_sub",
       "declaration": "OptionPricingMSARJ.riccati_martingale_fixed_point_DE",
       "justification": "K : ℕ indexes Fin K. The guard 1 − μJUp ≠ 0 and the frequency −Complex.I are complex expressions, with no subtraction on the mode count."
+    },
+    {
+      "kind": "division_operator",
+      "declaration": "OptionPricingMSARJ.iet_step_guard_strip_and_martingale_denom",
+      "justification": "The divisions dt / 2 and 1 / 2 are real and 2 is nonzero. At −i the jump-transform and compensator denominators both equal 1 + μJ, excluded from zero by hμ."
+    },
+    {
+      "kind": "nat_truncating_sub",
+      "declaration": "OptionPricingMSARJ.iet_step_guard_strip_and_martingale_denom",
+      "justification": "K indexes Fin K. The step guard subtracts real κ from ρ * ν. The linear term and Citardauq discriminant subtract complex quantities. No difference has type ℕ."
+    },
+    {
+      "kind": "nat_truncating_sub",
+      "declaration": "OptionPricingMSARJ.volterraInputG0_admissible_of_factor_guards",
+      "justification": "K indexes Fin K. The derivative subtracts lam j * Y0 j from κ * θ in ℝ. Negating lam j is real negation. No difference has type ℕ."
     }
   ],
   "discipline": "econ-finance",
@@ -1428,13 +1466,11 @@
       "restriction_excerpts": [
         "exponent applies on the convergent analytic strip where denominators are nonzero",
         "(e.g., $\\mu_J > 0$ and $\\operatorname{Im}(u) < 1/\\mu_J$",
-        "pathwise SDE/Itô-Feynman-Kac derivation remaining outside Lean",
-        "Pathwise SDE existence, singular-control asymptotics, interval bounds, and empirical benchmarks stay outside Lean."
+        "pathwise SDE/Itô-Feynman-Kac derivation remaining outside Lean"
       ],
       "stated_in": [
         "definition",
-        "theorem",
-        "project.description"
+        "theorem"
       ],
       "fidelity": "qualified"
     },
@@ -1520,13 +1556,11 @@
         "probabilistic convergence strip $\\mu_J > 0$, $0 < \\mu_{J,\\mathrm{up}} < 1$, and",
         "$-1 / \\mu_{J,\\mathrm{up}} < \\operatorname{Im}(u) < 1 / \\mu_J$",
         "theorem exp_up_jump_second_moment {μ : ℝ} (hμ0 : 0 < μ) (hμ_half : μ < 1 / 2) :",
-        "pathwise SDE/Itô-Feynman-Kac derivation remaining outside Lean",
-        "Pathwise SDE existence, singular-control asymptotics, interval bounds, and empirical benchmarks stay outside Lean."
+        "pathwise SDE/Itô-Feynman-Kac derivation remaining outside Lean"
       ],
       "stated_in": [
         "definition",
-        "theorem",
-        "project.description"
+        "theorem"
       ],
       "fidelity": "qualified"
     },
@@ -2028,7 +2062,7 @@
     {
       "decl": "OptionPricingMSARJ.ntbHalfWidth",
       "discipline": "econ-finance",
-      "canonical_reference": "Discrete no-trade-band rule motivated by Whalley–Wilmott and Kallsen–Muhle-Karbe, manuscript.tex §3.3, Lemmas 3.38–3.41 and Prop. 3.42.",
+      "canonical_reference": "Discrete no-trade-band rule motivated by Whalley–Wilmott and Kallsen–Muhle-Karbe, manuscript.tex §3.3, Lemmas 3.39–3.42 and Prop. 3.43.",
       "restrictions": [
         "A nonnegative width uses a nonnegative cost and prefactor. The cube-root rule is motivated by external small-cost asymptotics."
       ],
@@ -2046,7 +2080,7 @@
     {
       "decl": "OptionPricingMSARJ.ntbClamp",
       "discipline": "econ-finance",
-      "canonical_reference": "Discrete no-trade-band rule motivated by Whalley–Wilmott and Kallsen–Muhle-Karbe, manuscript.tex §3.3, Lemmas 3.38–3.41 and Prop. 3.42.",
+      "canonical_reference": "Discrete no-trade-band rule motivated by Whalley–Wilmott and Kallsen–Muhle-Karbe, manuscript.tex §3.3, Lemmas 3.39–3.42 and Prop. 3.43.",
       "restrictions": [
         "Projection onto an ordered closed band requires δ≥0. For δ<0 the code returns the upper endpoint of an inverted interval."
       ],
@@ -2121,7 +2155,7 @@
     {
       "decl": "OptionPricingMSARJ.ssviTotalVar",
       "discipline": "econ-finance",
-      "canonical_reference": "Gatheral–Jacquier SSVI total variance at log-moneyness k, manuscript.tex §2.3, Lemmas 2.24–2.25 and Theorems 2.26, 2.28.",
+      "canonical_reference": "Gatheral–Jacquier SSVI total variance at log-moneyness k, manuscript.tex §2.3, Lemmas 2.25–2.26 and Theorems 2.27, 2.29.",
       "restrictions": [
         "The financial SSVI slice uses θ>0, φ>0 and |ρ|<1. The totalized square root also gives values for inadmissible parameters."
       ],
@@ -2137,7 +2171,7 @@
     {
       "decl": "OptionPricingMSARJ.ssviTotalVarDeriv",
       "discipline": "econ-finance",
-      "canonical_reference": "Gatheral–Jacquier SSVI total variance at log-moneyness k, manuscript.tex §2.3, Lemmas 2.24–2.25 and Theorems 2.26, 2.28.",
+      "canonical_reference": "Gatheral–Jacquier SSVI total variance at log-moneyness k, manuscript.tex §2.3, Lemmas 2.25–2.26 and Theorems 2.27, 2.29.",
       "restrictions": [
         "The smooth-slice derivative is compared on |ρ| < 1, where the divisor is positive. At |ρ| = 1 with θφ ≠ 0, total variance has a kink at k = -ρ/φ. When θφ = 0 the slice is constant in k."
       ],
@@ -2153,7 +2187,7 @@
     {
       "decl": "OptionPricingMSARJ.ssviRad",
       "discipline": "econ-finance",
-      "canonical_reference": "Gatheral–Jacquier SSVI total variance at log-moneyness k, manuscript.tex §2.3, Lemmas 2.24–2.25 and Theorems 2.26, 2.28.",
+      "canonical_reference": "Gatheral–Jacquier SSVI total variance at log-moneyness k, manuscript.tex §2.3, Lemmas 2.25–2.26 and Theorems 2.27, 2.29.",
       "restrictions": [
         "The smooth SSVI correlation domain |ρ|<1 makes the radical strictly positive. For inadmissible correlations Lean returns a real value even for negative radicand."
       ],
@@ -2170,7 +2204,7 @@
     {
       "decl": "OptionPricingMSARJ.ssviTotalVarSecondDeriv",
       "discipline": "econ-finance",
-      "canonical_reference": "Gatheral–Jacquier SSVI total variance at log-moneyness k, manuscript.tex §2.3, Lemmas 2.24–2.25 and Theorems 2.26, 2.28.",
+      "canonical_reference": "Gatheral–Jacquier SSVI total variance at log-moneyness k, manuscript.tex §2.3, Lemmas 2.25–2.26 and Theorems 2.27, 2.29.",
       "restrictions": [
         "The smooth-slice derivative is compared on |ρ| < 1, where the divisor is positive. At |ρ| = 1 with θφ ≠ 0, total variance has a kink at k = -ρ/φ. When θφ = 0 the slice is constant in k."
       ],
@@ -2186,7 +2220,7 @@
     {
       "decl": "OptionPricingMSARJ.ssviTotalVarThetaDeriv",
       "discipline": "econ-finance",
-      "canonical_reference": "Gatheral–Jacquier SSVI total variance at log-moneyness k, manuscript.tex §2.3, Lemmas 2.24–2.25 and Theorems 2.26, 2.28.",
+      "canonical_reference": "Gatheral–Jacquier SSVI total variance at log-moneyness k, manuscript.tex §2.3, Lemmas 2.25–2.26 and Theorems 2.27, 2.29.",
       "restrictions": [
         "The scalar slope argument must be the derivative of φ at θ, on a smooth slice. A maturity-monotonicity interpretation additionally uses nondecreasing θ(T)."
       ],
@@ -2202,7 +2236,7 @@
     {
       "decl": "OptionPricingMSARJ.ssviDurrlemanG",
       "discipline": "econ-finance",
-      "canonical_reference": "Gatheral–Jacquier SSVI total variance at log-moneyness k, manuscript.tex §2.3, Lemmas 2.24–2.25 and Theorems 2.26, 2.28.",
+      "canonical_reference": "Gatheral–Jacquier SSVI total variance at log-moneyness k, manuscript.tex §2.3, Lemmas 2.25–2.26 and Theorems 2.27, 2.29.",
       "restrictions": [
         "The density factor requires positive total variance and a smooth slice. Pointwise positivity under the weak caps leaves the separate right-tail condition for full butterfly absence."
       ],
@@ -2218,7 +2252,7 @@
     {
       "decl": "OptionPricingMSARJ.cosSumPrice",
       "discipline": "econ-finance",
-      "canonical_reference": "Fang–Oosterlee finite Fourier-cosine pricing sum, manuscript.tex §3.3, Lemma 3.37 and its frozen-grid convention.",
+      "canonical_reference": "Fang–Oosterlee finite Fourier-cosine pricing sum, manuscript.tex §3.3, Lemma 3.38 and its frozen-grid convention.",
       "restrictions": [
         "The function is a finite sum on a frozen grid, with supplied phases, Riccati outputs and payoff weights including the zero-mode half-weight. Differentiation holds these inputs fixed."
       ],
@@ -2229,6 +2263,24 @@
       ],
       "stated_in": [
         "definition",
+        "theorem"
+      ],
+      "fidelity": "qualified"
+    },
+    {
+      "decl": "OptionPricingMSARJ.volterraInputG0",
+      "discipline": "econ-finance",
+      "canonical_reference": "Companion paper Lemma 2.7, Section 2.1, deterministic finite-factor Volterra input obtained by variation of constants.",
+      "restrictions": [
+        "Monotonicity and nonnegativity on nonnegative times follow under nonnegative weights c j, nonnegative initial input vBase + ∑ j, c j * Y0 j and the pointwise factor guard lam j * Y0 j ≤ κ * θ."
+      ],
+      "restriction_excerpts": [
+        "∀ j, 0 ≤ c j",
+        "0 ≤ vBase + ∑ j : Fin K, c j * Y0 j",
+        "∀ j, lam j * Y0 j ≤ κ * θ",
+        "∀ t : ℝ, 0 ≤ t → 0 ≤ volterraInputG0 vBase κ θ c lam Y0 t"
+      ],
+      "stated_in": [
         "theorem"
       ],
       "fidelity": "qualified"

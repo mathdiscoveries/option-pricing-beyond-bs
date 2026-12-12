@@ -19,10 +19,10 @@ public import Mathlib.MeasureTheory.Function.ConditionalExpectation.Basic
 public import Mathlib.Probability.ProbabilityMassFunction.Basic
 /-!
 # Palomar Challenge: Multi-Scale Affine Rough-Jump (`MS-ARJ`) Option Pricing and Minimum-Variance Hedging
-Standalone challenge specification declaring the 63 primary specification definitions/structures and all 65 compared theorems of `OptionPricingMSARJ` across four pillars (auxiliary library definitions outside `Defs.lean`, such as `LiftGridSpec`, `specK3`, `kernelLiftSpec`, and `discCallPrice`, live in their respective proof modules):
+Standalone challenge specification declaring the 64 primary specification definitions/structures and all 67 compared theorems of `OptionPricingMSARJ` across four pillars (auxiliary library definitions outside `Defs.lean`, such as `LiftGridSpec`, `specK3`, `kernelLiftSpec`, and `discCallPrice`, live in their respective proof modules):
 1. Theorem 1.1: Geometric-tail-summed log-trapezoid rough kernel lift (positivity, strict rate monotonicity, left-tail `HasSum` moments, strict complete monotonicity, pointwise and uniform $H \to (1/2)^-$ Heston limit, Euler reflection pole cancellation, and 3-way $L^1([0,1])$ split).
-2. Theorem 1.2: Two-scale affine `MS-ARJ` and `MS-ARJ-DE` Riccati ODEs, exact algebraic $Y$-basis drift-residual cancellation (stochastic Itô interpretation applies separately on the convergent strip), martingale fixed points, closed-form CIR fast factor, Citardauq scalar-quadratic IET integrator conservation, unconditional A-stability for the split scalar linear test equation, and exact nested limits/identities (Heston 1993, Black–Scholes–Merton 1973 constant-term φ-ODE identity, Bates-SVJ-VP).
-3. Theorem 1.3: risk-neutral Q-GKW minimum-variance delta (single-scale $V_t$-cancellation, constant-intensity contrast, two-scale variance-share affine combination under $F \ne 0$, $V_{\mathrm{rough}} + V_{\mathrm{fast}} \ne 0$, and $1 + \lambda_v E_{J^2} \ne 0$ — convex for nonnegative variances with positive sum, degree-0 homogeneity, bias law, fixed-Greeks partial derivative with respect to rough variance at fixed fast variance and conditional non-vanishing of its coefficient), Lebesgue exponential jump moments, single-solve affine characteristic-function factor derivatives, and scale-invariant cube-root no-trade band.
+2. Theorem 1.2: Two-scale affine `MS-ARJ` and `MS-ARJ-DE` Riccati ODEs, exact algebraic $Y$-basis drift-residual cancellation (stochastic Itô interpretation applies separately on the convergent strip), martingale fixed points, closed-form CIR fast factor, Citardauq scalar-quadratic IET integrator conservation, guarded IET pricing-strip step bound (`iet_step_guard_strip_and_martingale_denom`), guarded nonzero-state Volterra input monotonicity and $t \ge 0$ nonnegativity (`volterraInputG0_admissible_of_factor_guards`), unconditional A-stability for the split scalar linear test equation, and exact nested limits/identities (Heston 1993, Black–Scholes–Merton 1973 constant-term φ-ODE identity, Bates-SVJ-VP).
+3. Theorem 1.3: scalar rational bracket-ratio identities (`mvDeltaRaw`, identified with the risk-neutral Q-GKW hedge only under external smooth $L^2$ independent-block stochastic hypotheses: two-scale variance-share affine combination under $F \ne 0$, $V_{\mathrm{rough}} + V_{\mathrm{fast}} \ne 0$, and $1 + \lambda_v E_{J^2} \ne 0$, single-scale $V_t$-cancellation specialization, constant-intensity contrast, degree-0 homogeneity, bias law, fixed-Greeks partial derivative with respect to rough variance), Lebesgue exponential jump moments, single-solve affine characteristic-function factor derivatives, frozen-grid COS-sum accumulators, and scale-invariant cube-root no-trade band.
 4. Measure-theoretic 6-law martingale static no-arbitrage over arbitrary probability spaces and the pointwise $\theta$-derivative non-negativity, uniform wing-slope, and pointwise Durrleman density-positivity components of Gatheral–Jacquier (2014) SSVI Theorems 4.1 and 4.2 (calendar monotonicity across maturities additionally requires non-decreasing $\theta(T)$, and full absence of butterfly arbitrage additionally requires the right-tail limit $d_+ \to -\infty$).
 Generated and checked by AI systems. No human mathematician has yet refereed the proof.
 -/
@@ -352,6 +352,10 @@ for the split linear test equation $\dot{y} = -\lambda y + \alpha y$ ($z = \lamb
 $\zeta = \alpha \Delta t$). -/
 noncomputable def ietAmplification (z : ℝ) (ζ : ℂ) : ℂ :=
   ((Real.exp (-z) : ℂ) + ζ * ((phi1 z - phi2 z : ℝ) : ℂ)) / (1 - ζ * ((phi2 z : ℝ) : ℂ))
+/-- Deterministic Volterra input $g_0(t) = v_{\mathrm{base}} + \sum_j c_j(e^{-\lambda_j t} Y_0^{(j)} + \kappa\theta t\varphi_1(\lambda_j t))$. -/
+noncomputable def volterraInputG0 {K : ℕ} (vBase κ θ : ℝ)
+    (c lam Y0 : Fin K → ℝ) (t : ℝ) : ℝ :=
+  vBase + ∑ j : Fin K, c j * (Real.exp (-(lam j) * t) * Y0 j + κ * θ * (t * phi1 (lam j * t)))
 -- Algebraic initial-value identity `cirFastD ... 0 = 0` over all of `ℂ` (including via totalized division at singular parameters; classical trap evaluation requires the three nonzero CIR denominators and, for active jumps, the convergent jump strip).
 theorem cirFastD_zero_tau (lamV μJ ρ ν γFast u : ℂ) :
     cirFastD lamV μJ ρ ν γFast u 0 = 0 := by
@@ -439,6 +443,32 @@ theorem cirFastD_neg_I (lamV ρ ν γFast τ : ℂ) {μJ : ℂ}
 theorem ietGamma_pos {K : ℕ} (hK : 1 ≤ K) {c lam : Fin K → ℝ} {dt : ℝ}
     (hc : ∀ j, 0 < c j) (hlam : ∀ j, 0 ≤ lam j) (hdt : 0 < dt) :
     0 < ietGamma c lam dt := by
+  sorry
+/-- Implementable IET step guard: for real $\rho,\nu$, $c_j \ge 0$, $\lambda_j \ge 0$, $\Delta\tau \ge 0$, $\kappa \ge 0$, complex $\lambda_v, \mu_J$ with $1 + \mu_J \ne 0$, and $\frac{\Delta\tau}{2}(\sum_j c_j)(\rho\nu - \kappa) < 1$, we have $\varphi_2(z) \le 1/2$ for $z \ge 0$, $\Gamma_{\mathrm{IET}} \le \frac{\Delta\tau}{2}\sum_j c_j$, $\operatorname{Re}(1 - \Gamma_{\mathrm{IET}}\alpha_1(u)) > 0$ on $\operatorname{Im}(u) \in [-1, 0]$, and nonzero Citardauq denominator at $u = -i$. -/
+theorem iet_step_guard_strip_and_martingale_denom {K : ℕ} (c lam : Fin K → ℝ)
+    (ρ ν κ dt : ℝ) (lamV : ℂ) {μJ : ℂ}
+    (hc : ∀ j, 0 ≤ c j) (hlam : ∀ j, 0 ≤ lam j) (hdt : 0 ≤ dt) (hκ : 0 ≤ κ)
+    (hstep : (dt / 2) * (∑ j : Fin K, c j) * (ρ * ν - κ) < 1) (hμ : 1 + μJ ≠ 0) :
+    (∀ z : ℝ, 0 ≤ z → phi2 z ≤ 1 / 2) ∧
+    ietGamma c lam dt ≤ (dt / 2) * ∑ j : Fin K, c j ∧
+    (∀ u : ℂ, -1 ≤ u.im → u.im ≤ 0 →
+      0 < (1 - (ietGamma c lam dt : ℂ) * alpha1 (ρ : ℂ) (ν : ℂ) (κ : ℂ) u).re) ∧
+    (let g : ℂ := (ietGamma c lam dt : ℂ)
+     let qLin : ℂ := 1 - g * alpha1 (ρ : ℂ) (ν : ℂ) (κ : ℂ) (-Complex.I)
+     let cRhs : ℂ := g * alpha0 lamV μJ (-Complex.I)
+     qLin + principalSqrtPosRe (qLin ^ 2 - 4 * (g * alpha2 (ν : ℂ)) * cRhs) ≠ 0) := by
+  sorry
+/-- Sufficient nonzero-state admissibility for deterministic Volterra input $g_0(t)$: $c_j \ge 0$, $v_{\mathrm{base}} + \sum_j c_j Y_0^{(j)} \ge 0$, and $\lambda_j Y_0^{(j)} \le \kappa\theta$ imply $g_0(0) = v_{\mathrm{base}} + \sum_j c_j Y_0^{(j)}$, $g_0'(t) = \sum_j c_j e^{-\lambda_j t}(\kappa\theta - \lambda_j Y_0^{(j)})$, monotonicity on $\mathbb{R}$, and $g_0(t) \ge 0$ for all $t \ge 0$. -/
+theorem volterraInputG0_admissible_of_factor_guards {K : ℕ} (vBase κ θ : ℝ)
+    (c lam Y0 : Fin K → ℝ)
+    (hc : ∀ j, 0 ≤ c j)
+    (hinit : 0 ≤ vBase + ∑ j : Fin K, c j * Y0 j)
+    (hguard : ∀ j, lam j * Y0 j ≤ κ * θ) :
+    volterraInputG0 vBase κ θ c lam Y0 0 = vBase + ∑ j : Fin K, c j * Y0 j ∧
+    (∀ t : ℝ, HasDerivAt (volterraInputG0 vBase κ θ c lam Y0)
+      (∑ j : Fin K, c j * Real.exp (-(lam j) * t) * (κ * θ - lam j * Y0 j)) t) ∧
+    Monotone (volterraInputG0 vBase κ θ c lam Y0) ∧
+    (∀ t : ℝ, 0 ≤ t → 0 ≤ volterraInputG0 vBase κ θ c lam Y0 t) := by
   sorry
 /-- **Theorem 1.2(3) — Exact Scalar-Quadratic Collapse:**
 At every IET step where the Citardauq denominator $q_{\mathrm{lin}} + \mathrm{disc} \ne 0$,
@@ -554,19 +584,15 @@ open Finset MeasureTheory
 /-- Summed $Y$-basis rough-factor vega $\mathcal{V}_t^{\mathrm{rough}} = \sum_{j=0}^{K-1} \partial_{Y^{(j)}} C$. -/
 def vegaRoughSum {K : ℕ} (dCY : Fin K → ℝ) : ℝ :=
   ∑ j : Fin K, dCY j
-/-- Instantaneous forward quadratic variation density $d\langle F, F\rangle_t / dt$ under
-two-scale variance $V_t = V_t^{\mathrm{rough}} + V_t^{\mathrm{fast}}$ and variance-proportional
-jump intensity $\lambda_t = \lambda_v V_t$. -/
+/-- Algebraic scalar expression matching forward quadratic variation density under the separately assumed two-scale model. -/
 def quadCovFF (F Vrough Vfast lamV Ej2 : ℝ) : ℝ :=
   F ^ 2 * (Vrough + Vfast) * (1 + lamV * Ej2)
-/-- Instantaneous option-forward quadratic covariation density $d\langle C, F\rangle_t / dt$ in
-the standardized $Y$-basis. -/
+/-- Algebraic scalar expression matching option-forward quadratic covariation density under the separately assumed model. -/
 def quadCovCF (F Vrough Vfast CF vegaRough vegaFast ρ ν lamV EjC : ℝ) : ℝ :=
   CF * F ^ 2 * (Vrough + Vfast) +
     ρ * ν * F * (Vrough * vegaRough + Vfast * vegaFast) +
     F * lamV * (Vrough + Vfast) * EjC
-/-- Raw risk-neutral Q-GKW minimum-variance hedge ratio
-$\Delta_t^{\mathrm{MV}} = d\langle C, F\rangle_t / d\langle F, F\rangle_t$. -/
+/-- Real scalar rational expression `quadCovCF / quadCovFF` (stochastic $\mathbb{Q}$-GKW identification $d\langle C,F\rangle/d\langle F,F\rangle$ rests on external hypotheses outside Lean). -/
 noncomputable def mvDeltaRaw (F Vrough Vfast CF vegaRough vegaFast ρ ν lamV EjC Ej2 : ℝ) : ℝ :=
   quadCovCF F Vrough Vfast CF vegaRough vegaFast ρ ν lamV EjC /
     quadCovFF F Vrough Vfast lamV Ej2
@@ -604,27 +630,20 @@ noncomputable def ntbHalfWidth (cNtb κTc F Γ : ℝ) : ℝ :=
 /-- Causal no-trade-band hedge clamp $h_t = \operatorname{clip}(h_{t^-}, \Delta - \delta, \Delta + \delta)$. -/
 def ntbClamp (hPrev Δ δ : ℝ) : ℝ :=
   min (max hPrev (Δ - δ)) (Δ + δ)
-/-- **Theorem 1.3(a) — Exact $V_t$-Cancellation on the Single-Scale Lifted Submodel:**
-When $V_t^{\mathrm{fast}} = 0$ and $V_t = V_t^{\mathrm{rough}} \ne 0$, holding the Greeks and jump moments $(C_F, \mathcal{V}^{\mathrm{rough}}, \mathcal{V}^{\mathrm{fast}}, E_{JC}, E_{J^2})$ fixed (repricing an option while varying state variance also alters these Greeks implicitly), the explicit
-instantaneous-variance factor $V_t$ cancels identically from the bracket ratio
-$\Delta_t^{\mathrm{MV}} = d\langle C, F\rangle_t / d\langle F, F\rangle_t$. -/
+/-- Single-scale explicit-$V$ cancellation for the scalar rational expression `mvDeltaRaw` (holding scalar inputs fixed; stochastic $\mathbb{Q}$-GKW ratio identification $d\langle C, F\rangle_t / d\langle F, F\rangle_t$ rests on external smooth $L^2$ independent-block model hypotheses outside Lean). -/
 theorem mv_delta_single_scale_vt_independent {F V : ℝ} (hF : F ≠ 0) (hV : V ≠ 0)
     (CF vegaRough vegaFast ρ ν lamV EjC Ej2 : ℝ) (hden : 1 + lamV * Ej2 ≠ 0) :
     mvDeltaRaw F V 0 CF vegaRough vegaFast ρ ν lamV EjC Ej2 =
       mvDeltaRough F CF vegaRough ρ ν lamV EjC Ej2 := by
   sorry
-/-- $K$-factor $Y$-basis corollary: holding the Greeks and jump moments $(C_F, \partial_{Y^{(j)}} C, \mathcal{V}^{\mathrm{fast}}, E_{JC}, E_{J^2})$ fixed (repricing an option while varying state variance also alters these Greeks implicitly),
-$\Delta_t^{\mathrm{MV}}$ takes the same value at every $V_t \ne 0$ and depends on factor vegas solely
-through $\sum_{j=0}^{K-1} \partial_{Y^{(j)}} C$. -/
+/-- $K$-factor $Y$-basis scalar invariance for `mvDeltaRawY` at $V^{\mathrm{fast}} = 0$ (fixed scalar inputs; stochastic $\mathbb{Q}$-GKW identification is external). -/
 theorem mv_delta_single_scale_Y_vt_independent {K : ℕ} {F V₁ V₂ : ℝ}
     (hF : F ≠ 0) (hV₁ : V₁ ≠ 0) (hV₂ : V₂ ≠ 0)
     (CF : ℝ) (dCY : Fin K → ℝ) (vegaFast ρ ν lamV EjC Ej2 : ℝ) (hden : 1 + lamV * Ej2 ≠ 0) :
     mvDeltaRawY F V₁ 0 CF dCY vegaFast ρ ν lamV EjC Ej2 =
       mvDeltaRawY F V₂ 0 CF dCY vegaFast ρ ν lamV EjC Ej2 := by
   sorry
-/-- **Theorem 1.3(a) — Exact Zero Partial Derivative w.r.t. $V_t$:**
-$\frac{\partial \Delta_t^{\mathrm{MV}}}{\partial V_t} \equiv 0$ at every $V_t > 0$ on the
-single-scale submodel, holding the Greeks and jump moments $(C_F, \mathcal{V}^{\mathrm{rough}}, \mathcal{V}^{\mathrm{fast}}, E_{JC}, E_{J^2})$ fixed (repricing an option while varying state variance also alters these Greeks implicitly). -/
+/-- Zero partial derivative of the single-scale scalar expression `mvDeltaRaw` w.r.t. $V > 0$ (holding scalar inputs fixed). -/
 theorem mv_delta_single_scale_deriv_V_zero {F V : ℝ} (hF : F ≠ 0) (hV : 0 < V)
     (CF vegaRough vegaFast ρ ν lamV EjC Ej2 : ℝ) (hden : 1 + lamV * Ej2 ≠ 0) :
     HasDerivAt (fun v : ℝ => mvDeltaRaw F v 0 CF vegaRough vegaFast ρ ν lamV EjC Ej2) 0 V := by
@@ -661,14 +680,7 @@ theorem varShare_mem_Icc {Vrough Vfast : ℝ} (hVr : 0 ≤ Vrough) (hVf : 0 ≤ 
     (hVtot : 0 < Vrough + Vfast) :
     varShare Vrough Vfast ∈ Set.Icc (0 : ℝ) 1 := by
   sorry
-/-- **Theorem 1.3(b) — Exact Two-Scale Variance-Share Affine Combination:**
-Holding the Greeks and jump moments $(C_F, \mathcal{V}^{\mathrm{rough}}, \mathcal{V}^{\mathrm{fast}}, E_{JC}, E_{J^2})$ fixed
-on the full Lean domain $F \ne 0$, $V^{\mathrm{rough}} + V^{\mathrm{fast}} \ne 0$, and $1 + \lambda_v E_{J^2} \ne 0$
-(becoming a convex combination when $V^{\mathrm{rough}}, V^{\mathrm{fast}} \ge 0$ and $V^{\mathrm{rough}} + V^{\mathrm{fast}} > 0$
-via `varShare_mem_Icc`),
-$$\Delta_t^{\mathrm{MV}}(V^{\mathrm{rough}}, V^{\mathrm{fast}})
-  = w_t\,\Delta^{\mathrm{MV,rough}} + (1 - w_t)\,\Delta^{\mathrm{MV,fast}},
-  \qquad w_t = \frac{V^{\mathrm{rough}}}{V^{\mathrm{rough}} + V^{\mathrm{fast}}}.$$ -/
+/-- Two-scale variance-share affine combination for the scalar expression `mvDeltaRaw` at fixed scalar inputs (convex when $V^{\mathrm{rough}}, V^{\mathrm{fast}} \ge 0$ via `varShare_mem_Icc`; stochastic $\mathbb{Q}$-GKW interpretation is external). -/
 theorem mv_delta_two_scale_convex_combination {F Vrough Vfast : ℝ}
     (hF : F ≠ 0) (hVtot : Vrough + Vfast ≠ 0)
     (CF vegaRough vegaFast ρ ν lamV EjC Ej2 : ℝ) (hden : 1 + lamV * Ej2 ≠ 0) :
@@ -940,24 +952,7 @@ noncomputable def cosSumPrice {N K : ℕ} (v : Fin N → ℝ) (phase φ Dfast : 
     (c : Fin K → ℂ) (ψ : Fin N → Fin K → ℂ) (Y : Fin K → ℝ) (Vfast : ℝ) : ℝ :=
   ∑ m : Fin N, v m *
     (phase m * affineCharFunc (φ m) (Dfast m) c (ψ m) (fun j => (Y j : ℂ)) (Vfast : ℂ)).re
-/-- **Section 3.3 — Single-Solve Differentiated COS-Sum Accumulator Identity:**
-For every finite COS truncation order $N \in \mathbb{N}$, mode count $K \in \mathbb{N}$, fixed
-real cosine payoff weights $v : \mathrm{Fin}\,N \to \mathbb{R}$, complex phases
-$\mathrm{phase} : \mathrm{Fin}\,N \to \mathbb{C}$, Riccati outputs
-$\phi, D_{\mathrm{fast}} : \mathrm{Fin}\,N \to \mathbb{C}$ and
-$\psi : \mathrm{Fin}\,N \to \mathrm{Fin}\,K \to \mathbb{C}$, lift weights
-$c : \mathrm{Fin}\,K \to \mathbb{C}$, and real factor states $Y : \mathrm{Fin}\,K \to \mathbb{R}$,
-$V^{\mathrm{fast}} : \mathbb{R}$:
-1. For each $k \in \mathrm{Fin}\,K$, the partial derivative $\partial_{Y^{(k)}} C_{\mathrm{COS}}$
-   exists and equals
-   $\sum_{m=0}^{N-1} v_m \operatorname{Re}(\mathrm{phase}_m \cdot c_k \psi_{m,k}\,\varphi_m)$.
-2. Summing those $K$ partial derivatives over $k \in \mathrm{Fin}\,K$ collapses identically into the
-   single rough-factor COS accumulator
-   $\sum_{m=0}^{N-1} v_m \operatorname{Re}(\mathrm{phase}_m \cdot W_m\,\varphi_m)$
-   where $W_m = \sum_{k=0}^{K-1} c_k \psi_{m,k} = \mathrm{weightedSum}\,c\,(\psi\,m)$.
-3. The partial derivative $\partial_{V^{\mathrm{fast}}} C_{\mathrm{COS}}$ exists and equals the
-   single fast-factor COS accumulator
-   $\sum_{m=0}^{N-1} v_m \operatorname{Re}(\mathrm{phase}_m \cdot D_{\mathrm{fast},m}\,\varphi_m)$. -/
+/-- Single-solve frozen-grid finite COS-sum partial derivatives w.r.t. $Y^{(k)}$ (summing to the $W_m$ accumulator) and $V^{\mathrm{fast}}$ ($D_{\mathrm{fast},m}$ accumulator). -/
 theorem cosSumPrice_single_solve_accumulators {N K : ℕ} (v : Fin N → ℝ)
     (phase φ Dfast : Fin N → ℂ) (c : Fin K → ℂ) (ψ : Fin N → Fin K → ℂ)
     (Y : Fin K → ℝ) (Vfast : ℝ) :

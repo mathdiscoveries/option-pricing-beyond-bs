@@ -6,7 +6,7 @@
     }
   ],
   "title": "Multi-Scale Affine Rough-Jump Option Pricing and Minimum-Variance Hedging",
-  "description": "Lean 4 + Mathlib formalization (option-pricing-beyond-bs; 65 compared theorems, 226 declarations explicitly listed in OptionPricingMSARJ/Verify.lean; Solution.lean and the OptionPricingMSARJ proof library use zero sorry, zero native_decide, and standard axioms only, while Challenge.lean intentionally holds 65 sorry specification placeholders; local Lean 4 kernel and specification checks are recorded in OptionPricingMSARJ/receipt.json, and independent Palomar Comparator replay is pending submission). Generated and checked by AI systems. No human mathematician has yet refereed the proof.",
+  "description": "Lean 4 + Mathlib formalization (option-pricing-beyond-bs; 67 compared theorems, 232 declarations explicitly listed in OptionPricingMSARJ/Verify.lean; Solution.lean and the OptionPricingMSARJ proof library use zero sorry, zero native_decide, and standard axioms only, while Challenge.lean intentionally holds 67 sorry specification placeholders; local Lean 4 kernel and specification checks are recorded in OptionPricingMSARJ/receipt.json, and independent Palomar Comparator replay is pending submission). Generated and checked by AI systems. No human mathematician has yet refereed the proof.",
   "upload_type": "software",
   "access_right": "open",
   "license": "apache-2.0",
@@ -99,6 +99,96 @@
       "identifier": "https://arxiv.org/abs/2609.08541",
       "relation": "references",
       "resource_type": "publication-preprint"
+    },
+    {
+      "identifier": "https://doi.org/10.1111/1468-0262.00164",
+      "relation": "references",
+      "resource_type": "publication-article"
+    },
+    {
+      "identifier": "https://doi.org/10.1080/07362999508809418",
+      "relation": "references",
+      "resource_type": "publication-article"
+    },
+    {
+      "identifier": "https://so09.tci-thaijo.org/index.php/PMR/article/view/9883",
+      "relation": "references",
+      "resource_type": "publication-article"
+    },
+    {
+      "identifier": "https://arxiv.org/abs/2309.07023",
+      "relation": "references",
+      "resource_type": "publication-preprint"
+    },
+    {
+      "identifier": "https://doi.org/10.2307/1911242",
+      "relation": "references",
+      "resource_type": "publication-article"
+    },
+    {
+      "identifier": "https://doi.org/10.1007/s00780-009-0112-1",
+      "relation": "references",
+      "resource_type": "publication-article"
+    },
+    {
+      "identifier": "https://doi.org/10.1016/S0304-405X(01)00088-5",
+      "relation": "references",
+      "resource_type": "publication-article"
+    },
+    {
+      "identifier": "https://arxiv.org/abs/2503.04674",
+      "relation": "references",
+      "resource_type": "publication-preprint"
+    },
+    {
+      "identifier": "https://doi.org/10.1016/j.apnum.2004.08.005",
+      "relation": "references",
+      "resource_type": "publication-article"
+    },
+    {
+      "identifier": "https://doi.org/10.1080/14697688.2019.1615113",
+      "relation": "references",
+      "resource_type": "publication-article"
+    },
+    {
+      "identifier": "https://doi.org/10.1080/14697688.2022.2139193",
+      "relation": "references",
+      "resource_type": "publication-article"
+    },
+    {
+      "identifier": "https://papers.ssrn.com/sol3/papers.cfm?abstract_id=282110",
+      "relation": "references",
+      "resource_type": "publication-workingpaper"
+    },
+    {
+      "identifier": "https://doi.org/10.1016/j.jedc.2004.11.002",
+      "relation": "references",
+      "resource_type": "publication-article"
+    },
+    {
+      "identifier": "https://doi.org/10.1287/mnsc.48.8.1086.166",
+      "relation": "references",
+      "resource_type": "publication-article"
+    },
+    {
+      "identifier": "https://doi.org/10.1214/009117906000000872",
+      "relation": "references",
+      "resource_type": "publication-article"
+    },
+    {
+      "identifier": "https://doi.org/10.1016/j.jbankfin.2006.11.011",
+      "relation": "references",
+      "resource_type": "publication-article"
+    },
+    {
+      "identifier": "https://doi.org/10.1080/14697680902852738",
+      "relation": "references",
+      "resource_type": "publication-article"
+    },
+    {
+      "identifier": "https://doi.org/10.1080/14697688.2017.1393551",
+      "relation": "references",
+      "resource_type": "publication-article"
     }
   ],
   "notes": "Unrefereed AI-assisted Lean 4 formalization. No human mathematician has yet refereed the proof."

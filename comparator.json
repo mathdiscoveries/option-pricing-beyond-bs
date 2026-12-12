@@ -66,7 +66,9 @@
     "OptionPricingMSARJ.ssvi_thm41_calendar_hasDerivAt_nonneg",
     "OptionPricingMSARJ.ssvi_wing_slope_bound",
     "OptionPricingMSARJ.ssvi_thm42_durrleman_pos",
-    "OptionPricingMSARJ.cosSumPrice_single_solve_accumulators"
+    "OptionPricingMSARJ.cosSumPrice_single_solve_accumulators",
+    "OptionPricingMSARJ.volterraInputG0_admissible_of_factor_guards",
+    "OptionPricingMSARJ.iet_step_guard_strip_and_martingale_denom"
   ],
   "definition_names": [],
   "permitted_axioms": [

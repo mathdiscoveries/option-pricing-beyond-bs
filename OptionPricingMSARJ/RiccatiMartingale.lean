@@ -8,6 +8,7 @@ module
 public import OptionPricingMSARJ.Basic
 public import Mathlib.Analysis.SpecialFunctions.Complex.Analytic
 
+import Mathlib.Analysis.Calculus.Deriv.MeanValue
 import Mathlib.Tactic
 
 /-!
@@ -411,6 +412,76 @@ theorem ietGamma_pos {K : ℕ} (hK : 1 ≤ K) {c lam : Fin K → ℝ} {dt : ℝ}
   have hne : (Finset.univ : Finset (Fin K)).Nonempty := ⟨⟨0, by omega⟩, Finset.mem_univ _⟩
   exact Finset.sum_pos (fun j _ => mul_pos (hc j) (ietW2_pos hdt (hlam j))) hne
 
+theorem ietGamma_le_half_sum {K : ℕ} {c lam : Fin K → ℝ} {dt : ℝ}
+    (hc : ∀ j, 0 ≤ c j) (hlam : ∀ j, 0 ≤ lam j) (hdt : 0 ≤ dt) :
+    ietGamma c lam dt ≤ (dt / 2) * ∑ j : Fin K, c j := by
+  unfold ietGamma ietW2
+  rw [Finset.mul_sum]
+  refine Finset.sum_le_sum (fun j _ => ?_)
+  have hphi : phi2 (lam j * dt) ≤ 1 / 2 := phi2_le_half (mul_nonneg (hlam j) hdt)
+  have hmul : dt * phi2 (lam j * dt) ≤ dt / 2 := by
+    have := mul_le_mul_of_nonneg_left hphi hdt
+    linarith
+  have := mul_le_mul_of_nonneg_left hmul (hc j)
+  linarith
+
+/-- **Sufficient Nonzero-State Volterra Input Admissibility (`volterraInputG0_admissible_of_factor_guards`):**
+For any finite factor count $K \in \mathbb{N}$ with non-negative weights $c_j \ge 0$, the deterministic
+Volterra input curve $g_0(t) = v_{\mathrm{base}} + \sum_{j=0}^{K-1} c_j (e^{-\lambda_j t} Y_0^{(j)} + \kappa\theta\,t\,\varphi_1(\lambda_j t))$
+satisfies $g_0(0) = v_{\mathrm{base}} + \sum_j c_j Y_0^{(j)}$ and
+$g_0'(t) = \sum_{j=0}^{K-1} c_j e^{-\lambda_j t} (\kappa\theta - \lambda_j Y_0^{(j)})$ at every $t \in \mathbb{R}$.
+Consequently, under $v_{\mathrm{base}} + \sum_j c_j Y_0^{(j)} \ge 0$ and $\lambda_j Y_0^{(j)} \le \kappa\theta$
+for every $j$, $g_0$ is monotone non-decreasing on $\mathbb{R}$ and $g_0(t) \ge 0$ for all $t \ge 0$. -/
+theorem volterraInputG0_admissible_of_factor_guards {K : ℕ} (vBase κ θ : ℝ)
+    (c lam Y0 : Fin K → ℝ)
+    (hc : ∀ j, 0 ≤ c j)
+    (hinit : 0 ≤ vBase + ∑ j : Fin K, c j * Y0 j)
+    (hguard : ∀ j, lam j * Y0 j ≤ κ * θ) :
+    volterraInputG0 vBase κ θ c lam Y0 0 = vBase + ∑ j : Fin K, c j * Y0 j ∧
+    (∀ t : ℝ, HasDerivAt (volterraInputG0 vBase κ θ c lam Y0)
+      (∑ j : Fin K, c j * Real.exp (-(lam j) * t) * (κ * θ - lam j * Y0 j)) t) ∧
+    Monotone (volterraInputG0 vBase κ θ c lam Y0) ∧
+    (∀ t : ℝ, 0 ≤ t → 0 ≤ volterraInputG0 vBase κ θ c lam Y0 t) := by
+  have h0 : volterraInputG0 vBase κ θ c lam Y0 0 = vBase + ∑ j : Fin K, c j * Y0 j := by
+    simp [volterraInputG0]
+  have hderiv : ∀ t : ℝ, HasDerivAt (volterraInputG0 vBase κ θ c lam Y0)
+      (∑ j : Fin K, c j * Real.exp (-(lam j) * t) * (κ * θ - lam j * Y0 j)) t := by
+    intro t
+    have hterm : ∀ j : Fin K,
+        HasDerivAt
+          (fun s : ℝ => c j * (Real.exp (-(lam j) * s) * Y0 j + κ * θ * (s * phi1 (lam j * s))))
+          (c j * Real.exp (-(lam j) * t) * (κ * θ - lam j * Y0 j)) t := by
+      intro j
+      have hlin : HasDerivAt (fun s : ℝ => -(lam j) * s) (-(lam j)) t := by
+        simpa using (hasDerivAt_id' t).const_mul (-(lam j))
+      have hexp : HasDerivAt (fun s : ℝ => Real.exp (-(lam j) * s) * Y0 j)
+          ((Real.exp (-(lam j) * t) * (-(lam j))) * Y0 j) t :=
+        (hlin.exp).mul_const (Y0 j)
+      have hphi : HasDerivAt (fun s : ℝ => κ * θ * (s * phi1 (lam j * s)))
+          (κ * θ * Real.exp (-(lam j) * t)) t :=
+        (mul_phi1_hasDerivAt (lam j) t).const_mul (κ * θ)
+      convert (hexp.fun_add hphi).const_mul (c j) using 1
+      ring
+    have hsum : HasDerivAt
+        (fun s : ℝ => ∑ j : Fin K,
+          c j * (Real.exp (-(lam j) * s) * Y0 j + κ * θ * (s * phi1 (lam j * s))))
+        (∑ j : Fin K, c j * Real.exp (-(lam j) * t) * (κ * θ - lam j * Y0 j)) t :=
+      HasDerivAt.fun_sum (fun j _ => hterm j)
+    have htot := (hasDerivAt_const t vBase).fun_add hsum
+    rw [zero_add] at htot
+    exact htot
+  have hmono : Monotone (volterraInputG0 vBase κ θ c lam Y0) := by
+    apply monotone_of_deriv_nonneg (fun t => (hderiv t).differentiableAt)
+    intro t
+    rw [(hderiv t).deriv]
+    exact Finset.sum_nonneg (fun j _ =>
+      mul_nonneg (mul_nonneg (hc j) (Real.exp_nonneg _)) (sub_nonneg.mpr (hguard j)))
+  refine ⟨h0, hderiv, hmono, fun t ht => ?_⟩
+  calc
+    0 ≤ vBase + ∑ j : Fin K, c j * Y0 j := hinit
+    _ = volterraInputG0 vBase κ θ c lam Y0 0 := h0.symm
+    _ ≤ volterraInputG0 vBase κ θ c lam Y0 t := hmono ht
+
 /-- **Exact Scalar-Quadratic Collapse (`ietStep_satisfies_quadratic`):**
 At every IET step where the Citardauq denominator $q_{\mathrm{lin}} + \mathrm{disc} \ne 0$,
 $W^{n+1}$ solves the scalar quadratic
@@ -508,6 +579,73 @@ theorem iet_step_martingale_denom_ne_zero {K : ℕ} (c lam : Fin K → ℝ)
   have hre := congr_arg Complex.re h
   rw [Complex.add_re, Complex.zero_re] at hre
   linarith
+
+/-- **Implementable IET Step Guard (Pricing Strip & Martingale Denominator):**
+For real $\rho, \nu$, nonnegative $c_j \ge 0$, $\lambda_j \ge 0$, $\Delta\tau \ge 0$, $\kappa \ge 0$,
+complex $\lambda_v, \mu_J$ with $1 + \mu_J \ne 0$, and strict step guard
+$\frac{\Delta\tau}{2}(\sum_j c_j)(\rho\nu - \kappa) < 1$ (automatic for $\rho\nu \le \kappa$):
+$\varphi_2(z) \le 1/2$ for all $z \ge 0$, $\Gamma_{\mathrm{IET}} \le \frac{\Delta\tau}{2}\sum_j c_j$,
+every frequency $u$ on the closed pricing strip $\operatorname{Im}(u) \in [-1, 0]$ satisfies
+$\operatorname{Re}(1 - \Gamma_{\mathrm{IET}} \alpha_1(u)) > 0$, and at $u = -i$ the Citardauq
+denominator is strictly non-zero. -/
+theorem iet_step_guard_strip_and_martingale_denom {K : ℕ} (c lam : Fin K → ℝ)
+    (ρ ν κ dt : ℝ) (lamV : ℂ) {μJ : ℂ}
+    (hc : ∀ j, 0 ≤ c j) (hlam : ∀ j, 0 ≤ lam j) (hdt : 0 ≤ dt) (hκ : 0 ≤ κ)
+    (hstep : (dt / 2) * (∑ j : Fin K, c j) * (ρ * ν - κ) < 1) (hμ : 1 + μJ ≠ 0) :
+    (∀ z : ℝ, 0 ≤ z → phi2 z ≤ 1 / 2) ∧
+    ietGamma c lam dt ≤ (dt / 2) * ∑ j : Fin K, c j ∧
+    (∀ u : ℂ, -1 ≤ u.im → u.im ≤ 0 →
+      0 < (1 - (ietGamma c lam dt : ℂ) * alpha1 (ρ : ℂ) (ν : ℂ) (κ : ℂ) u).re) ∧
+    (let g : ℂ := (ietGamma c lam dt : ℂ)
+     let qLin : ℂ := 1 - g * alpha1 (ρ : ℂ) (ν : ℂ) (κ : ℂ) (-Complex.I)
+     let cRhs : ℂ := g * alpha0 lamV μJ (-Complex.I)
+     qLin + principalSqrtPosRe (qLin ^ 2 - 4 * (g * alpha2 (ν : ℂ)) * cRhs) ≠ 0) := by
+  have hγ_nonneg : 0 ≤ ietGamma c lam dt := by
+    unfold ietGamma ietW2
+    exact Finset.sum_nonneg (fun j _ =>
+      mul_nonneg (hc j) (mul_nonneg hdt (phi2_pos (mul_nonneg (hlam j) hdt)).le))
+  have hγ_ub : ietGamma c lam dt ≤ (dt / 2) * ∑ j : Fin K, c j :=
+    ietGamma_le_half_sum hc hlam hdt
+  have hstrip : ∀ u : ℂ, -1 ≤ u.im → u.im ≤ 0 →
+      0 < (1 - (ietGamma c lam dt : ℂ) * alpha1 (ρ : ℂ) (ν : ℂ) (κ : ℂ) u).re := by
+    intro u him_lo him_hi
+    have hre :
+        (1 - (ietGamma c lam dt : ℂ) * alpha1 (ρ : ℂ) (ν : ℂ) (κ : ℂ) u).re =
+          1 - ietGamma c lam dt * ((-u.im) * (ρ * ν) - κ) := by
+      simp only [alpha1, Complex.sub_re, Complex.one_re, Complex.mul_re, Complex.ofReal_re,
+        Complex.ofReal_im, Complex.I_re, Complex.I_im, zero_mul, one_mul, mul_zero, sub_zero,
+        zero_sub, Complex.sub_im, Complex.mul_im]
+      ring
+    rw [hre]
+    have hσ0 : 0 ≤ -u.im := by linarith
+    have hσ1 : -u.im ≤ 1 := by linarith
+    by_cases hρν : 0 ≤ ρ * ν
+    · have h1 : (-u.im) * (ρ * ν) - κ ≤ ρ * ν - κ := by nlinarith
+      by_cases hd : 0 ≤ ρ * ν - κ
+      · have h2 : ietGamma c lam dt * ((-u.im) * (ρ * ν) - κ) ≤
+            ietGamma c lam dt * (ρ * ν - κ) := mul_le_mul_of_nonneg_left h1 hγ_nonneg
+        have h3 : ietGamma c lam dt * (ρ * ν - κ) ≤
+            ((dt / 2) * ∑ j : Fin K, c j) * (ρ * ν - κ) := mul_le_mul_of_nonneg_right hγ_ub hd
+        linarith
+      · have hneg : (-u.im) * (ρ * ν) - κ ≤ 0 := by linarith
+        have hprod : ietGamma c lam dt * ((-u.im) * (ρ * ν) - κ) ≤ 0 :=
+          mul_nonpos_of_nonneg_of_nonpos hγ_nonneg hneg
+        linarith
+    · have hneg : (-u.im) * (ρ * ν) - κ ≤ 0 := by nlinarith
+      have hprod : ietGamma c lam dt * ((-u.im) * (ρ * ν) - κ) ≤ 0 :=
+        mul_nonpos_of_nonneg_of_nonpos hγ_nonneg hneg
+      linarith
+  refine ⟨fun z hz => phi2_le_half hz, hγ_ub, hstrip, ?_⟩
+  have hq_negI : 0 < (1 - (ietGamma c lam dt : ℂ) * ((ρ : ℂ) * (ν : ℂ) - (κ : ℂ))).re := by
+    have h := hstrip (-Complex.I) (by simp) (by simp)
+    have hI : Complex.I * (-Complex.I) = 1 := by
+      rw [mul_neg, Complex.I_mul_I, neg_neg]
+    have hα1 : alpha1 (ρ : ℂ) (ν : ℂ) (κ : ℂ) (-Complex.I) = (ρ : ℂ) * (ν : ℂ) - (κ : ℂ) := by
+      unfold alpha1
+      rw [show Complex.I * -Complex.I * (ρ : ℂ) * (ν : ℂ) =
+          (Complex.I * -Complex.I) * ((ρ : ℂ) * (ν : ℂ)) by ring, hI, one_mul]
+    rwa [hα1] at h
+  exact iet_step_martingale_denom_ne_zero c lam lamV (ρ : ℂ) (ν : ℂ) (κ : ℂ) dt hμ hq_negI
 
 /-- **Discrete IET Step Preserves Martingale Fixed Point (totalized division, `1 + μJ ≠ 0`):**
 At $u = -i$ ($1 + \mu_J \ne 0$), one step of the exact scalar-quadratic IET integrator maps

@@ -3,40 +3,22 @@
   "note": "Digests printed in the paper or companion dossier identify the audited source files as of that document's build. Each entry maps a shipped file to its source digest and exact shipped bytes; `dossier_sha256`, when present, is the digest the dossier printed for a Lean file whose comments changed afterwards with its code unchanged.",
   "files": [
     {
-      "path": "Challenge.lean",
-      "source_sha256": "8731b660210445cbdd1121f41053b8b9e1bf86599eeb6a335106064a2610f063",
-      "source_lines": 985,
-      "reader_sha256": "8731b660210445cbdd1121f41053b8b9e1bf86599eeb6a335106064a2610f063",
-      "reader_lines": 985,
-      "summary": "Comments edited after the companion dossier was built; Lean code unchanged.",
-      "dossier_sha256": "f80598815aeeda1fc9e8f667194a9fff2f32863c6ff71a2ccaa19f86149bd3b2"
-    },
-    {
-      "path": "OptionPricingMSARJ/Defs.lean",
-      "source_sha256": "5524d356dd8b4de021839800abb65c9c08c053c111aad6be171659ee1cd0092c",
-      "source_lines": 464,
-      "reader_sha256": "5524d356dd8b4de021839800abb65c9c08c053c111aad6be171659ee1cd0092c",
-      "reader_lines": 464,
-      "summary": "Comments edited after the companion dossier was built; Lean code unchanged.",
-      "dossier_sha256": "5fb842829325f3b2c078294fd0aaee2f735487dc88b765f95758ad33c35c2d84"
+      "path": "CITATION.cff",
+      "source_sha256": "8027db87dc14d7f9cab55166f2c70fba09fabfc09ba5ac498d5764ba0208a23f",
+      "source_lines": 11,
+      "reader_sha256": "62ec33503f1247b0138f938d823a7591d16b8482dedd897bb3112e86db1c5421",
+      "reader_lines": 10,
+      "summary": "standalone reader metadata export"
     },
     {
       "path": "OptionPricingMSARJ/MinVarianceDelta.lean",
-      "source_sha256": "392f911a37cc25bb85bda74e27514ebc253a8bed7e200a09338e3207415dee24",
-      "source_lines": 809,
-      "reader_sha256": "392f911a37cc25bb85bda74e27514ebc253a8bed7e200a09338e3207415dee24",
-      "reader_lines": 809,
+      "source_sha256": "7ab91c49ddf2a24b83ecd72aa3ea19ea1524c03da7efc5fd46f8a6ae138b1789",
+      "source_lines": 812,
+      "reader_sha256": "7ab91c49ddf2a24b83ecd72aa3ea19ea1524c03da7efc5fd46f8a6ae138b1789",
+      "reader_lines": 812,
       "summary": "Comments edited after the companion dossier was built; Lean code unchanged.",
-      "dossier_sha256": "0a08c86f8ae8fe6bc428783c432f79e23f78b6278ce14b3d968e1c8c2c3b0d3f"
-    },
-    {
-      "path": "OptionPricingMSARJ/RiccatiMartingale.lean",
-      "source_sha256": "ff3e4d945b2386852e3e61a4d36232968e4c44eb3e76e71cad692dc1d55e5c9b",
-      "source_lines": 701,
-      "reader_sha256": "ff3e4d945b2386852e3e61a4d36232968e4c44eb3e76e71cad692dc1d55e5c9b",
-      "reader_lines": 701,
-      "summary": "Comments edited after the companion dossier was built; Lean code unchanged.",
-      "dossier_sha256": "d7d3bd2e6533b238ffb72db6cf10bce0a021f571bacd0f9e6569c3835965f5b4"
+      "dossier_sha256": "0a08c86f8ae8fe6bc428783c432f79e23f78b6278ce14b3d968e1c8c2c3b0d3f",
+      "dossier_code_sha256": "959d37b3634d8f4cb814f04ba7b924edc075a7c1feb0bd9f63f645bceb0edfad"
     },
     {
       "path": "OptionPricingMSARJ/StaticNoArbitrage.lean",
@@ -45,55 +27,39 @@
       "reader_sha256": "2ffe00a2ec5cdf4cb5276775f19f2c90050bfdbe65626a4432b5e591d4082a9b",
       "reader_lines": 893,
       "summary": "Comments edited after the companion dossier was built; Lean code unchanged.",
-      "dossier_sha256": "5ea9c22d672a04ee486033c90afffc83c3a2f2d0e4a4406bbd98fdb239e2e798"
-    },
-    {
-      "path": "OptionPricingMSARJ/Verify.lean",
-      "source_sha256": "571a66de5f17f30906f5d20e64db88e53bb478f74903f6ac7e8361e71b7ec3d0",
-      "source_lines": 487,
-      "reader_sha256": "571a66de5f17f30906f5d20e64db88e53bb478f74903f6ac7e8361e71b7ec3d0",
-      "reader_lines": 487,
-      "summary": "Comments edited after the companion dossier was built; Lean code unchanged.",
-      "dossier_sha256": "ad1793d2ab40211ffcaaaa2869edf97a9426769b85b4973c9fb20e375d5f9ea9"
-    },
-    {
-      "path": "OptionPricingMSARJ/fidelity-packet.json",
-      "source_sha256": "16163996e85d795191113682e441d1aad4b39a93c94e4ef05585f90e5f9381c0",
-      "source_lines": 1413,
-      "reader_sha256": "97a660a80d98cb584237e714ab0b2aee9477ec9f3caa70c83cd16bfc679eaa8f",
-      "reader_lines": 1413,
-      "summary": "standalone reader metadata export"
+      "dossier_sha256": "5ea9c22d672a04ee486033c90afffc83c3a2f2d0e4a4406bbd98fdb239e2e798",
+      "dossier_code_sha256": "e8682dcc8ecb933336ea0c54866c527888658de574dfc55f441255199c14ba41"
     },
     {
       "path": "OptionPricingMSARJ/fidelity.json",
-      "source_sha256": "d37db4177d6d1038eebd62f28f1bed21c4bfb23caee2914590fed387ffbd9487",
-      "source_lines": 2541,
-      "reader_sha256": "dcc824702f4fa38367bf1c368618f1184bc9933d13535c48b7033bcedc43427c",
-      "reader_lines": 2237,
+      "source_sha256": "a9172d6c8765d98589320f999ae015ac75267e7cf70312a693e7a4da6cdaec5b",
+      "source_lines": 2617,
+      "reader_sha256": "ac762758bfd3c238cd9725e4f701f447295daddd0a28b94559aa5223d4279604",
+      "reader_lines": 2289,
       "summary": "standalone reader metadata export"
     },
     {
       "path": "OptionPricingMSARJ/receipt.json",
-      "source_sha256": "af7d6b86f010d81eb7d0ae7501866275aec3902759157b2048b35f7635e04137",
-      "source_lines": 7993,
-      "reader_sha256": "416aad0510859a244aae2c0ab8e994534e520653344fdfc0b54d8c150403f7b3",
-      "reader_lines": 7057,
+      "source_sha256": "cdbb42c31097f9017790f9ef369291c06ce5035ddd11e374c94dacc1a35aec93",
+      "source_lines": 8151,
+      "reader_sha256": "4c0b9db10cb4420d4aec9bbbb55905198ad770c04f4841176eb72b9124f0bbdc",
+      "reader_lines": 7206,
       "summary": "standalone reader metadata export"
     },
     {
       "path": "README.md",
-      "source_sha256": "498ca721bc39d6c7176ee7c3555ac767de70935aea2363b975109513128f8364",
-      "source_lines": 63,
-      "reader_sha256": "c92d51e9ceaff9e434496266e9cc1b80f6e210287b896b1be194db55c1c2cad9",
-      "reader_lines": 65,
+      "source_sha256": "0823b2d8ac9b0f1f017f4a0986d135969da1b87fe0d81a097a4451b08f661e3d",
+      "source_lines": 80,
+      "reader_sha256": "17b83b3c4842b0f5c2d352ec4d7f58ee5dd44c0999c6bb59bbb4b628b3af1ce6",
+      "reader_lines": 82,
       "summary": "reader checksum note added"
     },
     {
       "path": "formalization.yaml",
-      "source_sha256": "af6bf1da88ac7c3430a9b9d2d52c65155634072062dad1c5e404eb36e463f4ed",
-      "source_lines": 361,
-      "reader_sha256": "0aaa70a9a4f3840d798eefcd0adb9235c9655bb95c4476c52cc0bcb3f4270e00",
-      "reader_lines": 358,
+      "source_sha256": "06f64c65b8a979dd8db28d1c2f9d6d78533aa1bb8af5c3ac77062946a7c9a8ba",
+      "source_lines": 532,
+      "reader_sha256": "c532068963cc82311baecc1b1cab550166d129ff039352f1a4ae1cc0817b3175",
+      "reader_lines": 529,
       "summary": "standalone reader metadata export"
     }
   ]

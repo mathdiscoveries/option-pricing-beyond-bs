@@ -18,6 +18,9 @@ OptionPricingMSARJ.exp_neg_add_mul_phi1 : ∀ (z : ℝ), Real.exp (-z) + z * Opt
   0 < z → OptionPricingMSARJ.phi1 z - OptionPricingMSARJ.phi2 z < OptionPricingMSARJ.phi2 z
 @OptionPricingMSARJ.phi1_sub_phi2_le_phi2 : ∀ {z : ℝ},
   0 ≤ z → OptionPricingMSARJ.phi1 z - OptionPricingMSARJ.phi2 z ≤ OptionPricingMSARJ.phi2 z
+@OptionPricingMSARJ.phi2_le_half : ∀ {z : ℝ}, 0 ≤ z → OptionPricingMSARJ.phi2 z ≤ 1 / 2
+OptionPricingMSARJ.mul_phi1_hasDerivAt : ∀ (lam t : ℝ),
+  HasDerivAt (fun s => s * OptionPricingMSARJ.phi1 (lam * s)) (Real.exp (-lam * t)) t
 OptionPricingMSARJ.principalSqrtPosRe : ℂ → ℂ
 OptionPricingMSARJ.principalSqrtPosRe_re_nonneg : ∀ (z : ℂ), 0 ≤ (OptionPricingMSARJ.principalSqrtPosRe z).re
 OptionPricingMSARJ.principalSqrtPosRe_sq : ∀ (z : ℂ), OptionPricingMSARJ.principalSqrtPosRe z ^ 2 = z
@@ -48,6 +51,8 @@ OptionPricingMSARJ.specK5 : OptionPricingMSARJ.LiftGridSpec
 'OptionPricingMSARJ.phi2_lt_phi1' depends on axioms: [propext, Classical.choice, Quot.sound]
 'OptionPricingMSARJ.phi1_sub_phi2_lt_phi2' depends on axioms: [propext, Classical.choice, Quot.sound]
 'OptionPricingMSARJ.phi1_sub_phi2_le_phi2' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OptionPricingMSARJ.phi2_le_half' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OptionPricingMSARJ.mul_phi1_hasDerivAt' depends on axioms: [propext, Classical.choice, Quot.sound]
 'OptionPricingMSARJ.principalSqrtPosRe' depends on axioms: [propext, Classical.choice, Quot.sound]
 'OptionPricingMSARJ.principalSqrtPosRe_re_nonneg' depends on axioms: [propext, Classical.choice, Quot.sound]
 'OptionPricingMSARJ.principalSqrtPosRe_sq' depends on axioms: [propext, Classical.choice, Quot.sound]
@@ -372,6 +377,44 @@ OptionPricingMSARJ.ietW1 : ℝ → ℝ → ℝ
   1 ≤ K →
     ∀ {c lam : Fin K → ℝ} {dt : ℝ},
       (∀ (j : Fin K), 0 < c j) → (∀ (j : Fin K), 0 ≤ lam j) → 0 < dt → 0 < OptionPricingMSARJ.ietGamma c lam dt
+@OptionPricingMSARJ.ietGamma_le_half_sum : ∀ {K : ℕ} {c lam : Fin K → ℝ} {dt : ℝ},
+  (∀ (j : Fin K), 0 ≤ c j) →
+    (∀ (j : Fin K), 0 ≤ lam j) → 0 ≤ dt → OptionPricingMSARJ.ietGamma c lam dt ≤ dt / 2 * ∑ j, c j
+@OptionPricingMSARJ.iet_step_guard_strip_and_martingale_denom : ∀ {K : ℕ} (c lam : Fin K → ℝ) (ρ ν κ dt : ℝ) (lamV : ℂ)
+  {μJ : ℂ},
+  (∀ (j : Fin K), 0 ≤ c j) →
+    (∀ (j : Fin K), 0 ≤ lam j) →
+      0 ≤ dt →
+        0 ≤ κ →
+          (dt / 2 * ∑ j, c j) * (ρ * ν - κ) < 1 →
+            1 + μJ ≠ 0 →
+              (∀ (z : ℝ), 0 ≤ z → OptionPricingMSARJ.phi2 z ≤ 1 / 2) ∧
+                OptionPricingMSARJ.ietGamma c lam dt ≤ dt / 2 * ∑ j, c j ∧
+                  (∀ (u : ℂ),
+                      -1 ≤ u.im →
+                        u.im ≤ 0 →
+                          0 <
+                            (1 -
+                                ↑(OptionPricingMSARJ.ietGamma c lam dt) *
+                                  OptionPricingMSARJ.alpha1 (↑ρ) (↑ν) (↑κ) u).re) ∧
+                    have g := ↑(OptionPricingMSARJ.ietGamma c lam dt);
+                    have qLin := 1 - g * OptionPricingMSARJ.alpha1 (↑ρ) (↑ν) (↑κ) (-Complex.I);
+                    have cRhs := g * OptionPricingMSARJ.alpha0 lamV μJ (-Complex.I);
+                    qLin +
+                        OptionPricingMSARJ.principalSqrtPosRe
+                          (qLin ^ 2 - 4 * (g * OptionPricingMSARJ.alpha2 ↑ν) * cRhs) ≠
+                      0
+@OptionPricingMSARJ.volterraInputG0 : {K : ℕ} → ℝ → ℝ → ℝ → (Fin K → ℝ) → (Fin K → ℝ) → (Fin K → ℝ) → ℝ → ℝ
+@OptionPricingMSARJ.volterraInputG0_admissible_of_factor_guards : ∀ {K : ℕ} (vBase κ θ : ℝ) (c lam Y0 : Fin K → ℝ),
+  (∀ (j : Fin K), 0 ≤ c j) →
+    0 ≤ vBase + ∑ j, c j * Y0 j →
+      (∀ (j : Fin K), lam j * Y0 j ≤ κ * θ) →
+        OptionPricingMSARJ.volterraInputG0 vBase κ θ c lam Y0 0 = vBase + ∑ j, c j * Y0 j ∧
+          (∀ (t : ℝ),
+              HasDerivAt (OptionPricingMSARJ.volterraInputG0 vBase κ θ c lam Y0)
+                (∑ j, c j * Real.exp (-lam j * t) * (κ * θ - lam j * Y0 j)) t) ∧
+            Monotone (OptionPricingMSARJ.volterraInputG0 vBase κ θ c lam Y0) ∧
+              ∀ (t : ℝ), 0 ≤ t → 0 ≤ OptionPricingMSARJ.volterraInputG0 vBase κ θ c lam Y0 t
 OptionPricingMSARJ.IETState : ℕ → Type
 OptionPricingMSARJ.ietZeroState : (K : ℕ) → OptionPricingMSARJ.IETState K
 OptionPricingMSARJ.ietInitState : (K : ℕ) → ℂ → ℂ → ℂ → OptionPricingMSARJ.IETState K
@@ -499,6 +542,14 @@ OptionPricingMSARJ.ietAmplification : ℝ → ℂ → ℂ
 'OptionPricingMSARJ.ietW2_pos' depends on axioms: [propext, Classical.choice, Quot.sound]
 'OptionPricingMSARJ.ietW1_pos' depends on axioms: [propext, Classical.choice, Quot.sound]
 'OptionPricingMSARJ.ietGamma_pos' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OptionPricingMSARJ.ietGamma_le_half_sum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OptionPricingMSARJ.iet_step_guard_strip_and_martingale_denom' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'OptionPricingMSARJ.volterraInputG0' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OptionPricingMSARJ.volterraInputG0_admissible_of_factor_guards' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
 'OptionPricingMSARJ.IETState' depends on axioms: [propext, Classical.choice, Quot.sound]
 'OptionPricingMSARJ.ietZeroState' depends on axioms: [propext, Classical.choice, Quot.sound]
 'OptionPricingMSARJ.ietInitState' depends on axioms: [propext, Classical.choice, Quot.sound]
